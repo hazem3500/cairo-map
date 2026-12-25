@@ -21,7 +21,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, "..")
 const area = JSON.parse(fs.readFileSync(path.join(here, "area.json"), "utf8"))
 const lock = JSON.parse(fs.readFileSync(path.join(here, "osm.lock.json"), "utf8"))
-const cache = path.join(root, ".cache", "osm")
+const cache = process.env.CAIRO_MAP_CACHE || path.join(root, ".cache", "osm")
 
 // Exactly the pinned data, or nothing.
 const osm = {}

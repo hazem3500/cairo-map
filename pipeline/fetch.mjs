@@ -16,7 +16,7 @@ import { queries } from "./queries.mjs"
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, "..")
 const area = JSON.parse(fs.readFileSync(path.join(here, "area.json"), "utf8"))
-const cache = path.join(root, ".cache", "osm")
+const cache = process.env.CAIRO_MAP_CACHE || path.join(root, ".cache", "osm")
 const lockFile = path.join(here, "osm.lock.json")
 const update = process.argv.includes("--update")
 const lock = !update && fs.existsSync(lockFile) ? JSON.parse(fs.readFileSync(lockFile, "utf8")) : { osmDate: area.osmDate, bbox: area.bbox, layers: {} }
