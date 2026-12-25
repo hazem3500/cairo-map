@@ -29,7 +29,7 @@ export class CairoMap extends THREE.Group {
     /**
      * @param {string} url the data folder (with manifest.json), ending in a slash
      * @param {object} [opts] radius: metres around the camera to keep loaded (default 2200); showFiller: draw the
-     *   invented filler blocks (default true); colourBySource: colour buildings by where their height came from;
+     *   invented filler blocks (default true); colourBySource: colour buildings by where their height came from; colourByDistrict: one flat colour per district (see `districtColours`);
      *   palette: colours (see defaultPalette); ground: false to ignore the ground layer and lie everything flat;
      *   models: false to skip the hand-built models (the Citadel; what they replace stays out of the tiles either way);
      *   far: false to skip the far landmarks (the Giza pyramids); haze: the sky colour they fade into (default 0xe9d9bd);
@@ -57,7 +57,7 @@ export class CairoMap extends THREE.Group {
         this.name = "cairo-map"
         this.url = url
         this.manifest = manifest
-        this.opts = { radius: 2200, showFiller: true, colourBySource: false, palette: defaultPalette, ...opts, ground: typeof opts.ground === "object" ? opts.ground : null }
+        this.opts = { radius: 2200, showFiller: true, colourBySource: false, colourByDistrict: false, palette: defaultPalette, ...opts, ground: typeof opts.ground === "object" ? opts.ground : null }
         this.tiles = new Map() // key -> { state, group, data }
         this.landmarks = manifest.landmarks
         this.models = new Map() // id -> THREE.Group
@@ -165,6 +165,12 @@ export class CairoMap extends THREE.Group {
         }
         const b = ranges[lo].building
         return { building: b, district: this.manifest.districts[b.district], point: hit.point }
+    }
+
+    /** The colour each district takes under colourByDistrict: [{ id, name, colour }], for a legend. */
+    districtColours() {
+        const pal = this.opts.palette.district
+        return this.manifest.districts.map((d, i) => ({ id: d.id, name: d.name, colour: pal[i % pal.length] }))
     }
 
     /** Metres on the map's plane for a latitude and longitude, and back. */

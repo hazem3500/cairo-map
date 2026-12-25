@@ -11,6 +11,10 @@ export const defaultPalette = {
         khedivial: 0xe6d3b1, brick: 0xb9704f, plaster: 0xd8b98c, modern: 0xa9b4b8, villa: 0xefe5d2,
         stone: 0xd9c29a, deco: 0xe8cfb8, museum: 0xc96f4a,
     },
+    /** What OSM says a building is made of (building:material), when it says. */
+    material: { brick: 0xb9704f, stone: 0xd9c29a, concrete: 0xb4b3aa, plaster: 0xe0cfae, glass: 0x9db2b8, wood: 0x9a7650, metal: 0x9a9fa3 },
+    /** Colours for colourByDistrict: one per district, in manifest order. */
+    district: [0xe6a23c, 0x6fb06a, 0x4f9fb8, 0xd05a5a, 0x9a7fd0, 0xd0a05a, 0x5a7fd0, 0xb85a9a, 0x8aa84a, 0x4aa89a, 0xa8794a, 0x888888],
     use: { worship: 0xeadbc0, historic: 0xd3b98d, museum: 0xc96f4a, tower: 0x9fb0b8 },
     roof: 0xc9b597,
     dome: 0xb7a27f,
@@ -42,10 +46,18 @@ function roofSteps(shape, rise) {
     }
 }
 
+const hexOf = s => parseInt(String(s).slice(1), 16)
+/** A district's character from the manifest (1.3): its wall palette and roof colour, as numbers. */
+const characters = new WeakMap()
+function characterOf(manifest) {
+    if (!characters.has(manifest)) characters.set(manifest, manifest.districts.map(d => ({ walls: (d.walls ?? []).map(hexOf), roof: d.roof ? hexOf(d.roof) : null })))
+    return characters.get(manifest)
+}
+
 /**
  * @param tile decoded tile (see format.js)
  * @param manifest the map's manifest (for district styles)
- * @param opts { palette, showFiller, colourBySource, ground } where `ground` is a Ground (see ground.js); without
+ * @param opts { palette, showFiller, colourBySource, colourByDistrict, ground } where `ground` is a Ground (see ground.js); without
  *   one everything stands on the flat plane, as in format 1.0
  */
 export function buildTile(tile, manifest, opts = {}) {
@@ -72,14 +84,20 @@ export function buildTile(tile, manifest, opts = {}) {
         } else ground.ribbon(r.pts, r.half, r.cls === "footway" ? 0.16 : 0.2 + r.half * 0.01, col, onGround)
     }
 
+    const character = characterOf(manifest)
     const sourceCol = b => rgb(b.outline === "filler" ? pal.source.filler : b.heightFrom === "guessed" ? pal.source.guessed : pal.source.real)
     for (const b of tile.buildings) {
         if (b.outline === "filler" && opts.showFiller === false) continue
         const start = walls.triangles
         const style = manifest.districts[b.district]?.style ?? "plaster"
         const t = hash((b.osm ? Number(b.osm.slice(1)) : 0) ^ Math.round(b.pts[0] * 10))
-        const base = opts.colourBySource ? sourceCol(b) : rgb(pal.use[b.use] ?? pal.style[style] ?? pal.style.plaster)
+        // Walls: what OSM tags (colour, then material) beats the use (a mosque, a museum), which beats the district's palette.
+        const dc = character[b.district]
+        const swatch = dc?.walls.length ? dc.walls[Math.floor(hash(Math.round(b.pts[0] * 10) ^ 0x55aa) * dc.walls.length)] : null
+        const tagged = b.paint && b.paint.wall >= 0 ? b.paint.wall : b.paint?.material ? pal.material[b.paint.material] : null
+        const base = opts.colourBySource ? sourceCol(b) : opts.colourByDistrict ? rgb(pal.district[b.district % pal.district.length]) : rgb(tagged ?? pal.use[b.use] ?? swatch ?? pal.style[style] ?? pal.style.plaster)
         const col = vary(base, t)
+        const roofBase = opts.colourByDistrict ? base : rgb(b.paint && b.paint.roof >= 0 ? b.paint.roof : dc?.roof ?? pal.roof)
         const steps = roofSteps(b.roof, 0)
         let top = b.height
         let rise = 0
@@ -101,8 +119,8 @@ export function buildTile(tile, manifest, opts = {}) {
         }
         top += high
         walls.walls(b.pts, b.base > 0 ? b.base + high : low - 0.6, top, col, b.base > 0 ? 0.9 : 0.72)
-        if (steps) walls.shrinkRoof(b.pts, top, roofSteps(b.roof, rise), vary(rgb(b.roof === "dome" || b.roof === "onion" ? pal.dome : pal.roof), t))
-        else walls.cap(b.pts, top, vary(opts.colourBySource ? base : rgb(pal.roof), t, 0.06))
+        if (steps) walls.shrinkRoof(b.pts, top, roofSteps(b.roof, rise), vary(b.roof === "dome" || b.roof === "onion" ? rgb(pal.dome) : roofBase, t))
+        else walls.cap(b.pts, top, vary(opts.colourBySource ? base : roofBase, t, 0.06))
         ranges.push({ end: walls.triangles, building: b, start })
     }
 

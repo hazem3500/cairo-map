@@ -1,20 +1,20 @@
 {
-  "total": 49918,
+  "total": 49946,
   "realOutlines": 46831,
   "realHeights": 40089,
-  "invented": 3087,
+  "invented": 3115,
   "outline": {
     "osm": 10162,
     "open-buildings": 36669,
     "by-hand": 0,
-    "filler": 3087
+    "filler": 3115
   },
   "height": {
     "osm-height": 77,
     "osm-levels": 233,
     "open-buildings": 39779,
     "by-hand": 0,
-    "guessed": 9829
+    "guessed": 9857
   },
   "heightCheck": {
     "known": 310,
@@ -29,9 +29,9 @@
     },
     "districtGuess": {
       "n": 295,
-      "mae": 13.5,
-      "median": 8.9,
-      "bias": 2.2
+      "mae": 13.6,
+      "median": 8.8,
+      "bias": 0.5
     }
   },
   "ground": {

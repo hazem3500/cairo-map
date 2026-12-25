@@ -51,6 +51,10 @@ export const views = {
     museum: { from: [-120, 40, -212], target: [-197, 11, -340], fov: 44, agl: true },
     // The Sultan Hassan and Al-Rifai mosques from the Citadel side, the way the old photographs take them (the model in models/sultan-hassan).
     mosques: { from: [2242, 70, 1485], target: [2037, 38, 1294], fov: 38, agl: true },
+    // Khedival Downtown from above Talaat Harb Street, looking north-east over the Beaux-Arts blocks toward Ezbekiya.
+    downtown: { from: [-120, 190, 360], target: [90, 0, 40] },
+    // Garden City's curving streets and villas from over the Nile corniche, looking south-east.
+    gardencity: { from: [-120, 190, 640], target: [330, 0, 1010] },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)
@@ -86,12 +90,23 @@ function flyTo(l) {
     flight = { t: 0, fromT: controls.target.clone(), toT: to, fromP: camera.position.clone(), toP: to.clone().add(dir).setY(to.y + 300) }
 }
 
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
 const bySource = document.getElementById("by-source")
 document.getElementById("legend").hidden = !bySource.checked
 bySource.onchange = () => {
     document.getElementById("legend").hidden = !bySource.checked
     city.restyle({ colourBySource: bySource.checked })
 }
+const byDistrict = document.getElementById("by-district"), districtLegend = document.getElementById("district-legend")
+const hex6 = n => `#${n.toString(16).padStart(6, "0")}`
+districtLegend.innerHTML = city.districtColours().filter(d => d.id !== "other").map(d => `<span><i style="--c:${hex6(d.colour)}"></i>${esc(d.name)}</span>`).join("")
+const showDistricts = on => {
+    byDistrict.checked = on
+    districtLegend.hidden = !on
+    city.restyle({ colourByDistrict: on })
+}
+byDistrict.onchange = () => showDistricts(byDistrict.checked)
+if (query.get("districts") === "1") showDistricts(true)
 const filler = document.getElementById("filler")
 filler.onchange = () => city.restyle({ showFiller: filler.checked })
 
@@ -99,7 +114,6 @@ filler.onchange = () => city.restyle({ showFiller: filler.checked })
 const card = document.getElementById("card")
 const heightWords = { "osm-height": "mapped height in OpenStreetMap", "osm-levels": "floor count in OpenStreetMap", "open-buildings": "Open Buildings", "by-hand": "set by hand", guessed: "guessed from the district" }
 const outlineWords = { osm: "OpenStreetMap", "open-buildings": "Open Buildings", "by-hand": "drawn by hand", filler: "invented to fill the street" }
-const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
 let down = null
 canvas.addEventListener("pointerdown", e => (down = [e.clientX, e.clientY]))
 canvas.addEventListener("pointerup", e => {
@@ -115,7 +129,7 @@ canvas.addEventListener("pointerup", e => {
         (b.nameAr ? `<p class="ar" lang="ar" dir="rtl">${esc(b.nameAr)}</p>` : "") +
         `<dl><dt>Height</dt><dd>${(b.height - b.base).toFixed(0)} m, ${heightWords[b.heightFrom]}</dd>` +
         `<dt>Outline</dt><dd>${outlineWords[b.outline]}</dd>` +
-        `<dt>District</dt><dd>${esc(hit.district?.name ?? "")}</dd>` +
+        `<dt>District</dt><dd>${esc(hit.district?.name ?? "")}${hit.district?.era ? `, ${esc(hit.district.era.split(":")[0])}` : ""}</dd>` +
         (osmUrl ? `<dt>OSM</dt><dd><a href="${osmUrl}" target="_blank" rel="noopener">${b.osm}</a> (fix it there)</dd>` : "") +
         `</dl>`
     card.hidden = false

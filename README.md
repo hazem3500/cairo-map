@@ -58,13 +58,13 @@ height of the ground anywhere (metres above Tahrir Square's street), for putting
 Every building in the tiles says where its outline and its height came from. Today:
 
 <!-- stats:start (written by npm run build, don't edit by hand) -->
-| Of 49,918 buildings | Count | Share |
+| Of 49,946 buildings | Count | Share |
 | --- | ---: | ---: |
 | Real outlines (OpenStreetMap, Open Buildings or added by hand) | 46,831 | 93.8% |
 | Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 40,089 | 80.3% |
-| Invented (filler blocks along real streets) | 3,087 | 6.2% |
+| Invented (filler blocks along real streets) | 3,115 | 6.2% |
 
-Of the real heights, 310 are mapped or set by hand and 39,779 are read from the raster. **Checked against 295 Cairo buildings with a mapped height or floor count, the raster's heights are off by 6.9 m on average (median 4.5 m, bias +2.2 m); the district guess they replace was off by 13.5 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
+Of the real heights, 310 are mapped or set by hand and 39,779 are read from the raster. **Checked against 295 Cairo buildings with a mapped height or floor count, the raster's heights are off by 6.9 m on average (median 4.5 m, bias +2.2 m); the district guess they replace was off by 13.6 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
 
 OpenStreetMap as of 2026-12-01, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.
 

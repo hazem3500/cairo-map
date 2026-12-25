@@ -10,7 +10,7 @@ Google measured a mean absolute error of 1.5 m for the raster in North America, 
 | | Buildings | Mean absolute error | Median absolute error | Bias |
 | --- | ---: | ---: | ---: | ---: |
 | Raster height (median of the building's cells) | 295 | 6.9 m | 4.5 m | +2.2 m |
-| For comparison: the district guess it replaces | 295 | 13.5 m | 8.9 m | +2.2 m |
+| For comparison: the district guess it replaces | 295 | 13.6 m | 8.8 m | +0.5 m |
 
 Bias is the mean of raster minus mapped height: a plus means the raster reads taller than OSM says.
 

@@ -10,16 +10,18 @@ Add `building:levels` (floors above ground) or `height` (metres) to buildings yo
 
 | District | Mapped buildings | With a height or floor count |
 | --- | ---: | ---: |
-| Downtown | 1643 | 109 (7%) |
-| Abdeen | 185 | 0 (0%) |
-| Garden City | 1271 | 48 (4%) |
-| Zamalek | 767 | 48 (6%) |
-| Gezira | 292 | 8 (3%) |
-| Bulaq | 1216 | 0 (0%) |
-| Islamic Cairo | 1130 | 4 (0%) |
-| Sayyida Zeinab | 1011 | 9 (1%) |
-| Dokki and Agouza | 2446 | 83 (3%) |
-| Ramses and Azbakeya | 201 | 1 (0%) |
+| Gezira | 172 | 8 (5%) |
+| Zamalek | 538 | 40 (7%) |
+| Manial and Roda Island | 233 | 22 (9%) |
+| Downtown (Khedival Cairo) | 581 | 64 (11%) |
+| Garden City | 437 | 23 (5%) |
+| Abdeen | 93 | 0 (0%) |
+| Bulaq | 1786 | 16 (1%) |
+| Islamic Cairo | 1189 | 1 (0%) |
+| Sayyida Zeinab | 1702 | 13 (1%) |
+| Dokki and Agouza | 2564 | 82 (3%) |
+| Ramses and Azbakeya | 867 | 41 (5%) |
+| Rest of the map | 0 | 0 (–) |
 
 ## Streets with the most frontage and no building outlines
 
@@ -27,31 +29,31 @@ Here the map invents plain blocks. Drawing the real buildings along these street
 
 | Street | Invented blocks | An OSM way of it |
 | --- | ---: | --- |
-| Ramsis Street | 66 | [w28848135](https://www.openstreetmap.org/way/28848135) |
-| Al Banhawy Street | 43 | [w34206045](https://www.openstreetmap.org/way/34206045) |
-| 26th July Street | 42 | [w174550363](https://www.openstreetmap.org/way/174550363) |
-| Port Said Street | 36 | [w25026332](https://www.openstreetmap.org/way/25026332) |
-| Al Sabteya Street | 33 | [w305775077](https://www.openstreetmap.org/way/305775077) |
+| Ramsis Street | 64 | [w28848135](https://www.openstreetmap.org/way/28848135) |
+| 26th July Street | 50 | [w174550363](https://www.openstreetmap.org/way/174550363) |
+| Port Said Street | 40 | [w25026332](https://www.openstreetmap.org/way/25026332) |
+| Al Sabteya Street | 35 | [w305775077](https://www.openstreetmap.org/way/305775077) |
+| Salah Salem Street | 33 | [w49714707](https://www.openstreetmap.org/way/49714707) |
+| Helwan Street | 32 | [w29974749](https://www.openstreetmap.org/way/29974749) |
+| Al Banhawy Street | 30 | [w34206045](https://www.openstreetmap.org/way/34206045) |
+| Salah Al Din Western Street | 29 | [w29974201](https://www.openstreetmap.org/way/29974201) |
 | Roxy Ramsis Axis | 28 | [w819401959](https://www.openstreetmap.org/way/819401959) |
-| Al Geish Street | 28 | [w25026232](https://www.openstreetmap.org/way/25026232) |
 | Mahmasha Street | 27 | [w699682922](https://www.openstreetmap.org/way/699682922) |
 | Mahmoud Khalil Al Hosary Street | 27 | [w305790194](https://www.openstreetmap.org/way/305790194) |
 | Al Gala' Street | 26 | [w29181336](https://www.openstreetmap.org/way/29181336) |
+| Al Nil Street | 26 | [w153834046](https://www.openstreetmap.org/way/153834046) |
 | Ahmed Helmy Street | 24 | [w28822171](https://www.openstreetmap.org/way/28822171) |
+| Salah Al Din Eastern Street | 24 | [w24690615](https://www.openstreetmap.org/way/24690615) |
 | Al Sheikh Al Maraghy Street | 24 | [w32125232](https://www.openstreetmap.org/way/32125232) |
 | Al Sharikat Street | 23 | [w361257796](https://www.openstreetmap.org/way/361257796) |
-| Orabi Street | 22 | [w305980146](https://www.openstreetmap.org/way/305980146) |
-| Kolot Bek Street | 22 | [w690710144](https://www.openstreetmap.org/way/690710144) |
-| Al Sultan Hassan Street | 21 | [w25049202](https://www.openstreetmap.org/way/25049202) |
 | Al Markz Al Hadary Street | 21 | [w47513679](https://www.openstreetmap.org/way/47513679) |
 | Al Mansoureya Street | 20 | [w53224232](https://www.openstreetmap.org/way/53224232) |
+| Orabi Street | 20 | [w305980146](https://www.openstreetmap.org/way/305980146) |
 | Wasem Hassn Street | 20 | [w10873195](https://www.openstreetmap.org/way/10873195) |
-| Al Nil Street | 19 | [w153834046](https://www.openstreetmap.org/way/153834046) |
 | Gawhar Al Qa'ed Street | 18 | [w24748900](https://www.openstreetmap.org/way/24748900) |
-| Al Refaei Street | 18 | [w25049172](https://www.openstreetmap.org/way/25049172) |
-| Salah Salem Street | 16 | [w49714707](https://www.openstreetmap.org/way/49714707) |
-| Al Gemhoureya Street | 16 | [w28718825](https://www.openstreetmap.org/way/28718825) |
-| Al Dokki Street | 16 | [w50220395](https://www.openstreetmap.org/way/50220395) |
+| Kornish Al Nil Street | 17 | [w29183957](https://www.openstreetmap.org/way/29183957) |
+| Zain Ibn Hatem Street | 17 | [w47513626](https://www.openstreetmap.org/way/47513626) |
+| Al Tahrir Street | 16 | [w24749289](https://www.openstreetmap.org/way/24749289) |
 
 ## Street names
 
