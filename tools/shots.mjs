@@ -15,8 +15,10 @@ for (const v of views) {
     await page.waitForFunction(() => window.cairoReady, null, { timeout: 60000 })
     await page.evaluate(() => window.cairoReady)
     await page.waitForTimeout(500)
-    await page.screenshot({ path: `${outDir}/${v}.png` })
-    console.log(`${outDir}/${v}.png`)
+    const jpg = process.env.SHOT_EXT === "jpg"
+    const file = `${outDir}/${process.env.SHOT_PREFIX ?? ""}${v}.${jpg ? "jpg" : "png"}`
+    await page.screenshot({ path: file, ...(jpg ? { type: "jpeg", quality: 86 } : {}) })
+    console.log(file)
     await page.close()
 }
 await browser.close()
