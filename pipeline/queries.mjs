@@ -19,9 +19,9 @@ export function queries(area) {
             `nwr["place"="square"];nwr["area:highway"];way["highway"="pedestrian"]["area"="yes"];` +
             `);${clip}`,
         nile: `${head}(relation["natural"="water"]["water"="river"];relation["waterway"="riverbank"];);way(r);${clip}`,
-        // Borders: the neighbourhood (shiakha) and island polygons OSM has here. There are no qism boundaries in OSM for
+        // Borders: the neighbourhood (shiakha) and island polygons OSM has here (a few are mapped as named residential land). There are no qism boundaries in OSM for
         // this area, so districts are built from these (corrections/districts.json says which belong together).
-        districts: `${head}(way["place"~"^(suburb|neighbourhood|quarter|island)$"];relation["place"~"^(suburb|neighbourhood|quarter|island)$"];);${clip}`,
+        districts: `${head}(way["place"~"^(suburb|neighbourhood|quarter|island)$"];relation["place"~"^(suburb|neighbourhood|quarter|island)$"];way["landuse"="residential"]["name"];);${clip}`,
         places:
             `${head}(` +
             `nwr["name"]["tourism"~"^(attraction|museum|hotel|viewpoint)$"];` +
