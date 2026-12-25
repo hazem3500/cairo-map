@@ -48,7 +48,7 @@ not repeated).
 
 | Type | Field | Meaning |
 | --- | --- | --- |
-| uint8 | outline | where the footprint came from: 0 `osm`, 1 `open-buildings` (reserved for roadmap step 2), 2 `by-hand`, 3 `filler` (invented) |
+| uint8 | outline | where the footprint came from: 0 `osm`, 1 `open-buildings` (Google Open Buildings, ODbL), 2 `by-hand`, 3 `filler` (invented) |
 | uint8 | heightFrom | where the height came from: 0 `osm-height`, 1 `osm-levels`, 2 `open-buildings` (reserved for roadmap step 3), 3 `by-hand`, 4 `guessed` |
 | uint8 | roof | 0 flat, 1 gabled, 2 hipped, 3 pyramidal, 4 dome, 5 onion, 6 skillion, 7 round |
 | uint8 | use | 0 building, 1 worship, 2 historic, 3 tower, 4 civic, 5 museum, 6 bridge, 7 kiosk |

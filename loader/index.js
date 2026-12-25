@@ -6,7 +6,8 @@
 //   // every frame (or when the camera moves):
 //   city.update(camera)
 //
-// Map data © OpenStreetMap contributors, ODbL 1.0: show that credit wherever the map is seen.
+// Map data © OpenStreetMap contributors and Open Buildings by Google, both under ODbL 1.0: show that credit wherever
+// the map is seen.
 
 import * as THREE from "three"
 import { decodeTile } from "./format.js"
@@ -14,7 +15,7 @@ import { buildBase, buildTile, defaultPalette } from "./tile.js"
 
 export { decodeTile, encodeTile, FORMAT } from "./format.js"
 export { buildTile, buildBase, defaultPalette } from "./tile.js"
-export const CREDIT = "© OpenStreetMap contributors"
+export const CREDIT = "© OpenStreetMap contributors · Open Buildings by Google"
 
 export class CairoMap extends THREE.Group {
     /**

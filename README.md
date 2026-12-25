@@ -1,12 +1,12 @@
 # cairo-map
 
-**An open 3D map of central Cairo for the browser**, built from OpenStreetMap: about 10,000 real building outlines, every street,
+**An open 3D map of central Cairo for the browser**, built from OpenStreetMap and Google's Open Buildings: about 47,000 real building outlines, every street,
 the Nile and its bridges, parks, minarets and the landmarks people know, from Tahrir to the Citadel. Clone it and
 fly around in a minute, or load it into your own three.js scene.
 
 ![Downtown Cairo from above Tahrir Square, looking north-east toward the old city](docs/images/cairo.jpg)
 
-<sub>Rendered from the map. Map data © OpenStreetMap contributors.</sub>
+<sub>Rendered from the map. Map data © OpenStreetMap contributors, Open Buildings by Google.</sub>
 
 **[Fly around the live demo](https://hazem3500.github.io/cairo-map/demo/)**
 
@@ -40,7 +40,7 @@ renderer.setAnimationLoop(() => {
     city.update(camera) // loads the tiles near the camera, drops far ones
     renderer.render(scene, camera)
 })
-// Show CREDIT ("© OpenStreetMap contributors") on screen wherever the map is seen.
+// Show CREDIT ("© OpenStreetMap contributors · Open Buildings by Google") on screen wherever the map is seen.
 ```
 
 The map lies on the ground plane in metres: x east, z south, y up, with Tahrir Square at the origin
@@ -54,13 +54,13 @@ kilometres. Options: `radius` (metres kept loaded around the camera), `showFille
 Every building in the tiles says where its outline and its height came from. Today:
 
 <!-- stats:start (written by npm run build, don't edit by hand) -->
-| Of 23,201 buildings | Count | Share |
+| Of 49,912 buildings | Count | Share |
 | --- | ---: | ---: |
-| Real outlines (OpenStreetMap or added by hand) | 10,166 | 43.8% |
-| Real heights (a mapped height or floor count, or set by hand) | 312 | 1.3% |
-| Invented (filler blocks along real streets) | 13,035 | 56.2% |
+| Real outlines (OpenStreetMap, Open Buildings or added by hand) | 46,849 | 93.9% |
+| Real heights (a mapped height or floor count, or set by hand) | 312 | 0.6% |
+| Invented (filler blocks along real streets) | 3,063 | 6.1% |
 
-OpenStreetMap as of 2026-12-01. Every building in the tiles says where its outline and its height came from.
+OpenStreetMap as of 2026-12-01, Open Buildings v3. Every building in the tiles says where its outline and its height came from.
 <!-- stats:end -->
 
 ![The same view coloured by source: green real height, amber real outline with a guessed height, red invented](docs/images/cairo-sources.jpg)
@@ -70,9 +70,12 @@ The honest list of what's wrong or made up:
 - **Most heights are guessed.** OpenStreetMap has a height or floor count for few buildings here, so the rest take
   a value from their district's usual range ([`corrections/districts.json`](corrections/districts.json)). The
   districts themselves are a rough sketch, not real borders.
-- **More than half the buildings are invented.** Where OSM has no outlines yet, plain blocks fill the street frontage so
-  the city doesn't look bombed out. They're marked `filler`, can be hidden, and are the first thing the roadmap
-  replaces.
+- **Open Buildings outlines are satellite-traced, not surveyed.** Where OSM has no building, the map takes Google's
+  [Open Buildings](https://sites.research.google/gr/open-buildings/) outline (confidence 0.70 or more), cut back from
+  OSM buildings and streets. In packed blocks neighbours can merge into one shape, and a small shed or a courtyard
+  wall can be missing or added. They're marked `open-buildings`, and their heights are still guessed.
+- **A few blocks are still invented.** Where neither source has a building, plain blocks fill the street frontage.
+  They're marked `filler` and can be hidden.
 - **Minarets are guessed** where a mosque has none mapped: one thin minaret near a corner.
 - **The ground is flat**, except the Citadel's hill, which is a hand-made plateau.
 - **Roofs are mostly flat** (right for most of Cairo); domes and pyramids only where OSM maps a roof shape.
@@ -92,7 +95,9 @@ npm run map
 
 It fetches the area from OpenStreetMap as it was on a pinned date (`pipeline/area.json`), checks every layer against
 the checksums in `pipeline/osm.lock.json`, applies the hand corrections in [`corrections/`](corrections/README.md),
-and writes `data/`, the numbers above and the OSM gaps list. The same date and corrections always give the same
+and writes `data/`, the numbers above and the OSM gaps list. Open Buildings' polygons come as one 1.3 GB file per S2
+cell; `npm run fetch` streams the one cell over Cairo, keeps the footprints inside the area (about 12 MB of text), and
+checks them against `pipeline/open-buildings.lock.json`. Set `CAIRO_MAP_OB_CACHE` to keep them outside the checkout. The same date and corrections always give the same
 tiles. To move to newer OSM data, change `osmDate` and run `node pipeline/fetch.mjs --update`. It takes about a
 minute and has no dependencies beyond Node.
 
@@ -116,9 +121,10 @@ traced from Google Maps or any other source whose licence doesn't allow it.
 
 Two licences, kept apart:
 
-- **Map data** (`data/`, `corrections/`): © OpenStreetMap contributors, under the
-  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Credit "© OpenStreetMap contributors"
-  wherever the map is seen, and share changed versions of the database under the same licence. Sources per layer
+- **Map data** (`data/`, `corrections/`): © OpenStreetMap contributors and [Open Buildings](https://sites.research.google/gr/open-buildings/)
+  by Google (offered under CC BY 4.0 or ODbL; we take ODbL), all under the
+  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Credit "© OpenStreetMap contributors ·
+  Open Buildings by Google" wherever the map is seen, and share changed versions of the database under the same licence. Sources per layer
   are in [`data/LICENSE.md`](data/LICENSE.md).
 - **Code** (the pipeline, the loader, the demo): [MIT](LICENSE).
 
