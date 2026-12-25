@@ -54,12 +54,12 @@
    "name": "The Citadel of Cairo: the Mosque of Muhammad Ali, its courtyard, and the curtain wall on the rock spur",
    "ar": "مسجد محمد علي وقلعة صلاح الدين",
    "file": "models/citadel.json",
-   "bytes": 23086,
-   "sha256": "48b2a302fbfb8486a710d2a3e41116936352860658f7bf74d4910494b8538c80",
+   "bytes": 23082,
+   "sha256": "76a8f20020f1db09861cef25234968d6b89542f1d71a8e53d6eef452ba97994b",
    "x": 2325.43,
    "z": 1713.7,
    "heading": 132,
-   "triangles": 36598,
+   "triangles": 36238,
    "replaces": [
     "r446128",
     "w1104471451",
@@ -408,9 +408,9 @@
    "col": 2,
    "row": 1,
    "file": "tiles/2_1.bin",
-   "bytes": 108297,
-   "sha256": "1b9a238e4552b608cc8437caa77544ef7c1025b08af578e89a460554dbf99228",
-   "buildings": 1328
+   "bytes": 108033,
+   "sha256": "20b4ceea7cbfdba19401bef02126ac0197b86f58da9b5e03165628f4ff22c73b",
+   "buildings": 1324
   },
   {
    "id": "2_2",
@@ -741,22 +741,22 @@
   }
  ],
  "stats": {
-  "total": 49915,
-  "realOutlines": 46852,
-  "realHeights": 40103,
+  "total": 49911,
+  "realOutlines": 46848,
+  "realHeights": 40100,
   "invented": 3063,
   "outline": {
    "osm": 10165,
-   "open-buildings": 36687,
+   "open-buildings": 36683,
    "by-hand": 0,
    "filler": 3063
   },
   "height": {
    "osm-height": 78,
    "osm-levels": 233,
-   "open-buildings": 39792,
+   "open-buildings": 39789,
    "by-hand": 0,
-   "guessed": 9812
+   "guessed": 9811
   },
   "heightCheck": {
    "known": 311,

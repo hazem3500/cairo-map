@@ -39,8 +39,8 @@ export const views = {
     corniche: { from: [-520, 17, 75], target: [-260, 12, -1100] }, // the east bank corniche from Qasr el-Nil bridge
     citadel: { from: [1650, 150, 250], target: [2450, 60, 1600] }, // the Citadel over the old city
     slope: { from: [2000, 110, 1050], target: [2540, 66, 1690] }, // the Citadel up close, to see its walls on the Muqattam slope
-    // The Muhammad Ali Mosque from the courtyard side, low, as visitors see it. `agl`: heights count from the ground there.
-    mosque: { from: [2238, 14, 1686], target: [2327, 24, 1716], agl: true },
+    // The Muhammad Ali Mosque from the qibla side, low, the way most photographs take it. `agl`: heights count from the ground there.
+    mosque: { from: [2343, 17, 1844], target: [2318, 28, 1707], agl: true },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)

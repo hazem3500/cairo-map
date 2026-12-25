@@ -23,7 +23,7 @@ import { applyHeights, readGrid } from "./heights.mjs"
 import { utm } from "./utm.mjs"
 import { checkHeights, writeHeightCheck } from "./height-check.mjs"
 import { buildGround, readDsm } from "./ground.mjs"
-import { buildModels } from "./models.mjs"
+import { buildModels, clearRing } from "./models.mjs"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, "..")
@@ -70,6 +70,7 @@ const areas = buildAreas(osm, ctx)
 const net = buildRoads(osm, ctx)
 const bld = buildBuildings(osm, ctx)
 const obLock = JSON.parse(fs.readFileSync(path.join(here, "open-buildings.lock.json"), "utf8"))
+ctx.clear = corr.models.map(m => clearRing(m, project)).filter(Boolean)
 const open = buildOpenBuildings(readFootprints(root, obLock), bld.buildings, net.roads, ctx)
 console.log(`Open Buildings: ${open.stat.kept} footprints added of ${open.stat.read} (${open.stat.onOsm} on OSM buildings, ${open.stat.onWater} in water, ${open.stat.inPark} in parks, ${open.stat.slivers} slivers dropped, ${open.stat.cutBack} cut back from buildings or streets)`)
 const filler = buildFiller(net.roads, ctx)

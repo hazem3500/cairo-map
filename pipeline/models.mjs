@@ -17,6 +17,13 @@ export function placement(m, project, ground) {
     return { x, z, y, yaw, terrain }
 }
 
+/** The rectangle a model clears of Open Buildings footprints, as a ring in map metres (empty if it names none). */
+export function clearRing(m, project) {
+    if (!m.clear) return null
+    const [x, z] = project(...m.at), yaw = (180 - m.heading) * RAD, [[x0, x1], [z0, z1]] = [m.clear.x, m.clear.z]
+    return [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(([lx, lz]) => [x + lx * Math.cos(yaw) + lz * Math.sin(yaw), z - lx * Math.sin(yaw) + lz * Math.cos(yaw)])
+}
+
 export function buildModels(models, { root, dir, project, groundData }) {
     const ground = new Ground(groundData), out = []
     fs.rmSync(path.join(dir, "models"), { recursive: true, force: true })

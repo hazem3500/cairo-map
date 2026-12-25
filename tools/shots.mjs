@@ -17,7 +17,7 @@ for (const v of views) {
     await page.waitForTimeout(500)
     const jpg = process.env.SHOT_EXT === "jpg"
     const file = `${outDir}/${process.env.SHOT_PREFIX ?? ""}${v}.${jpg ? "jpg" : "png"}`
-    await page.screenshot({ path: file, ...(jpg ? { type: "jpeg", quality: 86 } : {}) })
+    await page.screenshot({ path: file, timeout: 120000, ...(jpg ? { type: "jpeg", quality: 86 } : {}) })
     console.log(file)
     await page.close()
 }

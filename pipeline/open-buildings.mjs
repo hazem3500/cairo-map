@@ -94,6 +94,7 @@ export function buildOpenBuildings(rows, osmBuildings, roads, ctx) {
         if (grid.get(cx, cz) & Bit.water) return void stat.onWater++
         // Parks, gardens and squares hold kiosks and shelters, not the blocks a district guess would raise there.
         if (grid.get(cx, cz) & Bit.open) return void stat.inPark++
+        if (ctx.clear?.some(r => inside(r, cx, cz))) return void stat.onOsm++ // under a hand-built model
         const others = osm.near(box).filter(o => touches(o.box, box))
         if (others.some(o => inside(o.pts, cx, cz))) return void stat.onOsm++
         // Share of the footprint lying on OSM buildings, by sampling it every metre or so.

@@ -1,5 +1,5 @@
 {
-  "about": "Hand-built 3D models that replace what OpenStreetMap has for the same place. Each entry names a parts file under models/ (see docs/MODELLING.md and docs/FORMAT.md), where the model's origin goes (at: latitude, longitude), which way its +z axis points (heading: compass degrees), and the OpenStreetMap elements it replaces: those are dropped from the tiles when the map is built, so nothing is drawn twice.",
+  "about": "Hand-built 3D models that replace what OpenStreetMap has for the same place. Each entry names a parts file under models/ (see docs/MODELLING.md and docs/FORMAT.md), where the model's origin goes (at: latitude, longitude), which way its +z axis points (heading: compass degrees), and the OpenStreetMap elements it replaces: those are dropped from the tiles when the map is built, so nothing is drawn twice. `clear` is a rectangle in the model's own frame (x and z, metres): Open Buildings footprints whose middle falls inside it are dropped too, because they would otherwise fill the place the OSM shapes left.",
   "models": [
     {
       "id": "citadel",
@@ -34,7 +34,17 @@
         "w1104471469",
         "w1104471470"
       ],
-      "replacesNote": "r446128 is the mosque, w1104471451 to w1104471470 are its mapped parts (domes, minarets, the stepped masses)"
+      "replacesNote": "r446128 is the mosque, w1104471451 to w1104471470 are its mapped parts (domes, minarets, the stepped masses)",
+      "clear": {
+        "x": [
+          -42,
+          42
+        ],
+        "z": [
+          -78,
+          32
+        ]
+      }
     }
   ]
 }
