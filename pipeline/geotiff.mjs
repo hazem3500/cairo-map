@@ -1,5 +1,5 @@
-// A small GeoTIFF reader for exactly what Open Buildings 2.5D Temporal uses and nothing else: little-endian classic
-// TIFF, 512 x 512 tiles, one band per plane (PlanarConfiguration 2), 32-bit floats, deflate with the floating-point
+// A small GeoTIFF reader for exactly what Open Buildings 2.5D Temporal and the Copernicus DEM use and nothing else:
+// little-endian classic TIFF, square tiles, one band per plane, 32-bit floats, deflate with the floating-point
 // predictor. Anything different throws, so a changed file format never gives silently wrong heights.
 // Reads only the pieces it is asked for (HTTP range requests), never a whole 1.5 GB file.
 
@@ -43,8 +43,12 @@ async function values(url, head, type, count, field) {
     return out
 }
 
+/** Open Buildings: three bands, one plane each. Copernicus DEM: one band (a single plane either way). */
+export const OPEN_BUILDINGS = { 258: 32, 259: 8, 277: 3, 284: 2, 317: 3, 339: 3 }
+export const COPERNICUS_DEM = { 258: 32, 259: 8, 277: 1, 317: 3, 339: 3 }
+
 /** The layout of a tile-per-plane float GeoTIFF: size, tile size, where every tile is, and where the map origin is. */
-export async function openTiff(url) {
+export async function openTiff(url, want = OPEN_BUILDINGS) {
     const head = await range(url, 0, 65536)
     if (head.toString("latin1", 0, 4) !== "II*\0") throw new Error(`${url} is not a little-endian classic TIFF`)
     const ifd = head.readUInt32LE(4)
@@ -55,11 +59,11 @@ export async function openTiff(url) {
         tag[head.readUInt16LE(e)] = await values(url, head, head.readUInt16LE(e + 2), head.readUInt32LE(e + 4), e + 8)
     }
     const one = k => tag[k][0]
-    const want = { 258: 32, 259: 8, 277: 3, 284: 2, 317: 3, 339: 3 }
     for (const [k, v] of Object.entries(want)) if (one(k) !== v) throw new Error(`${url}: unsupported TIFF (tag ${k} is ${one(k)}, expected ${v})`)
     const [scaleX, scaleY] = tag[33550], [, , , originX, originY] = tag[33922]
-    const tiff = { url, width: one(256), height: one(257), tile: one(322), offsets: tag[324], counts: tag[325], bands: one(277), originX, originY, pixel: scaleX }
-    if (one(323) !== tiff.tile || scaleX !== scaleY) throw new Error(`${url}: tiles or pixels are not square`)
+    const tiff = { url, width: one(256), height: one(257), tile: one(322), offsets: tag[324], counts: tag[325], bands: one(277), originX, originY, pixel: scaleX, pixelY: scaleY, geoKeys: tag[34735], raw: tag }
+    if (one(323) !== tiff.tile) throw new Error(`${url}: tiles are not square`)
+    if (want[284] === 2 && scaleX !== scaleY) throw new Error(`${url}: pixels are not square`)
     tiff.across = Math.ceil(tiff.width / tiff.tile)
     tiff.down = Math.ceil(tiff.height / tiff.tile)
     return tiff
@@ -90,7 +94,7 @@ export function unpredict(buf, w, h) {
 
 /** One tile of one band as a Float32Array of tile x tile values (edge tiles are padded by the file itself). */
 export async function readTile(tiff, band, tx, ty) {
-    const k = band * tiff.across * tiff.down + ty * tiff.across + tx
+    const k = (tiff.bands > 1 ? band * tiff.across * tiff.down : 0) + ty * tiff.across + tx
     const bytes = zlib.inflateSync(await range(tiff.url, tiff.offsets[k], tiff.counts[k]))
     if (bytes.length !== tiff.tile * tiff.tile * 4) throw new Error(`${tiff.url}: tile ${tx},${ty} is ${bytes.length} bytes after inflating`)
     return unpredict(bytes, tiff.tile, tiff.tile)

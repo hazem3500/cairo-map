@@ -1,0 +1,28 @@
+{
+  "dataset": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED, 2021 release), Digital Surface Model, metres above EGM2008",
+  "licence": "Copernicus WorldDEM-30 licence (free, open; credit and no-liability notice required): see data/LICENSE.md",
+  "fetched": "2026-12-25",
+  "bbox": {
+    "south": 30.024,
+    "west": 31.21,
+    "north": 30.07,
+    "east": 31.268
+  },
+  "crs": "EPSG:4326, pixels are points",
+  "source": {
+    "url": "Copernicus_DSM_COG_10_N30_00_E031_00_DEM/Copernicus_DSM_COG_10_N30_00_E031_00_DEM.tif",
+    "bytes": 49536822,
+    "etag": "\"65da170d004a9089881b7cfbf399bb33\"",
+    "modified": "2022-05-09"
+  },
+  "grid": {
+    "file": "dsm.bin",
+    "step": 0.0002777777777777778,
+    "width": 298,
+    "height": 254,
+    "west": 31.197777777777777,
+    "north": 30.08222222222222,
+    "format": "float32 metres, rows from the north",
+    "sha256": "f2fe4950f83e4eac7df8cc62f54690bde7eb58b39a67bde5bffef6f44d8f1f40"
+  }
+}
