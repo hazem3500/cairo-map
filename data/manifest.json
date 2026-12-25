@@ -333,8 +333,8 @@
    "col": 2,
    "row": -3,
    "file": "tiles/2_-3.bin",
-   "bytes": 106359,
-   "sha256": "5c4222edd17dde70a4d842899b6bf7704cefe8372c220863f5823b2d008bec4f",
+   "bytes": 106355,
+   "sha256": "4a258f0e41eaba175a4606434985e835788036f0b057e695deae9737b86d3cd5",
    "buildings": 1612
   },
   {
@@ -351,8 +351,8 @@
    "col": 2,
    "row": 0,
    "file": "tiles/2_0.bin",
-   "bytes": 177137,
-   "sha256": "ed5844b8a8f8fdcd39d53ec69090801fe0e1dcd4cc90413ff3218382bb6fa90e",
+   "bytes": 177129,
+   "sha256": "62de0b49827c62f0033f37eddec13faf663a30a4c7b94c81b21545b606a294b3",
    "buildings": 2695
   },
   {
