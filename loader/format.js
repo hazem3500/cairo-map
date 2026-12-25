@@ -81,6 +81,14 @@ const osmRef = (type, id) => (type ? `${"nwr"[type - 1]}${id}` : null)
 const osmType = ref => (ref ? "nwr".indexOf(ref[0]) + 1 : 0)
 const osmId = ref => (ref ? Number(ref.slice(1)) : 0)
 
+/** Rings are stored open: drop a last point that repeats the first (after rounding to quarter metres). */
+function openRing(pts) {
+    const q = p => `${Math.round(p[0] * Q)},${Math.round(p[1] * Q)}`
+    let out = pts
+    while (out.length > 3 && q(out[0]) === q(out[out.length - 1])) out = out.slice(0, -1)
+    return out
+}
+
 /** Writes one tile. `tile` is { col, row, buildings, roads, areas, poles } with names as plain strings. */
 export function encodeTile(tile) {
     const strings = [], index = new Map()
@@ -94,7 +102,7 @@ export function encodeTile(tile) {
         body.u8(OutlineSource.indexOf(b.outline)); body.u8(HeightSource.indexOf(b.heightFrom))
         body.u8(Roof.indexOf(b.roof)); body.u8(Use.indexOf(b.use)); body.u8(b.district); body.u8(b.flags ?? 0)
         body.u16(Math.round(b.height * 10)); body.u16(Math.round((b.base ?? 0) * 10)); body.u8(b.levels ?? 0)
-        body.u8(osmType(b.osm)); body.f64(osmId(b.osm)); body.u16(str(b.name)); body.u16(str(b.nameAr)); body.pts(b.pts)
+        body.u8(osmType(b.osm)); body.f64(osmId(b.osm)); body.u16(str(b.name)); body.u16(str(b.nameAr)); body.pts(openRing(b.pts))
     }
     for (const r of tile.roads) {
         body.u8(RoadClass.indexOf(r.cls)); body.u8(r.flags ?? 0); body.u8(Math.round(r.half * 4)); body.i16(Math.round((r.deck ?? 0) * 10))
@@ -102,7 +110,7 @@ export function encodeTile(tile) {
     }
     for (const a of tile.areas) {
         body.u8(AreaType.indexOf(a.type)); body.u8(a.line ? 1 : 0); body.u16(Math.round((a.height ?? 0) * 10))
-        body.u8(osmType(a.osm)); body.f64(osmId(a.osm)); body.u16(str(a.name)); body.u16(str(a.nameAr)); body.pts(a.pts)
+        body.u8(osmType(a.osm)); body.f64(osmId(a.osm)); body.u16(str(a.name)); body.u16(str(a.nameAr)); body.pts(a.line ? a.pts : openRing(a.pts))
     }
     for (const p of tile.poles) {
         body.u8(PoleKind.indexOf(p.kind)); body.i32(Math.round(p.x * Q)); body.i32(Math.round(p.z * Q))

@@ -48,8 +48,8 @@ Names are indexes into `strings` (`0xffff` means none). An OSM reference is a ty
 3 relation) and the id as a float64, shown as `n123`, `w123` or `r123`.
 
 A **polyline** (a footprint ring or a street) is a uint16 point count, then the first point as two int32, then every
-next point as two int16 deltas from the one before, all in quarter metres. Rings are not closed (the last point is
-not repeated).
+next point as two int16 deltas from the one before, all in quarter metres. Rings are always open: the last point never
+repeats the first, so close them yourself when drawing (the writer guarantees this for every source).
 
 ### Building
 

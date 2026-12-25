@@ -30,3 +30,11 @@ test("corrections CSV handles quotes and empty cells", () => {
     const rows = parseCsv('osm,height,note\nw1,30,"measured, by eye"\nw2,,"said ""tall"""\n')
     assert.deepEqual(rows, [{ osm: "w1", height: "30", note: "measured, by eye" }, { osm: "w2", height: "", note: 'said "tall"' }])
 })
+
+test("rings are written open even when the source closes them", () => {
+    const ring = [[0, 0], [10, 0], [10, 10], [0.05, 0.02]]
+    const tile = { col: 0, row: 0, buildings: [{ pts: ring, height: 10, base: 0, roof: "flat", use: "building", outline: "open-buildings", heightFrom: "guessed", district: 0, osm: null }], roads: [], areas: [{ pts: [[0, 0], [5, 0], [5, 5], [0, 0]], type: "park" }], poles: [] }
+    const back = decodeTile(encodeTile(tile))
+    assert.equal(back.buildings[0].pts.length, 6)
+    assert.equal(back.areas[0].pts.length, 6)
+})
