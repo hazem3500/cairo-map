@@ -37,6 +37,7 @@ export const views = {
     tahrir: { from: [60, 520, 420], target: [0, 0, -40] }, // Tahrir Square from above
     corniche: { from: [-520, 17, 75], target: [-260, 12, -1100] }, // the east bank corniche from Qasr el-Nil bridge
     citadel: { from: [1650, 150, 250], target: [2450, 60, 1600] }, // the Citadel over the old city
+    bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)
 const view = views[query.get("view")] ?? views.home
