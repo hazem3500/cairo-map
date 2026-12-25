@@ -1,7 +1,7 @@
 # cairo-map
 
 **An open 3D map of central Cairo for the browser**, built from OpenStreetMap, Google's Open Buildings and Copernicus's elevation model: about 47,000 real building outlines, every street,
-the real ground from the Nile up to the Citadel's slope, the Nile and its bridges, parks, minarets and the landmarks people know, from Tahrir to the Citadel. Clone it and
+the real ground from the Nile up to the Citadel's slope, the Nile and its bridges, parks, minarets and the landmarks people know, from Tahrir to the Citadel, and the Giza pyramids on the horizon, 12 km away where they really are. Clone it and
 fly around in a minute, or load it into your own three.js scene.
 
 ![Downtown Cairo from above Tahrir Square, looking north-east toward the old city](docs/images/cairo.jpg)
@@ -138,7 +138,7 @@ traced from Google Maps or any other source whose licence doesn't allow it.
 
 ## Licences
 
-Three licences, kept apart (the hand-built models, like the Citadel, are part of the ODbL database; their sources are in `models/*/SOURCES.md`):
+Three licences, kept apart (the hand-built models, like the Citadel and the Giza pyramids, are part of the ODbL database; their sources, with each reference photo's author and licence, are in `models/*/SOURCES.md`):
 
 - **Map data** (`data/`, `corrections/`): © OpenStreetMap contributors and [Open Buildings](https://sites.research.google/gr/open-buildings/)
   by Google (offered under CC BY 4.0 or ODbL; we take ODbL), all under the

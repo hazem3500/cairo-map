@@ -16,7 +16,7 @@ whole map unusable for everyone.
 | --- | --- |
 | `features.csv` | One row per OSM element (`w123` way, `r456` relation, `n789` node): a better `height` or `min_height` in metres, `levels`, a `roof` (`flat`, `gabled`, `hipped`, `pyramidal`, `dome`, `onion`, `skillion`, `round`), a `use` (`building`, `worship`, `historic`, `tower`, `civic`, `museum`, `kiosk`), `name_en`, `name_ar`, `hide` (`yes` drops it), and a `note` saying how you know. Leave a cell empty to keep the OSM value. |
 | `added.geojson` | Buildings OSM doesn't have yet: polygons in longitude/latitude with `height` (metres), and optionally `roof`, `use`, `name_en`, `name_ar`, `source` (how you know). Draw them in any GeoJSON editor. |
-| `models.json` | Hand-built 3D models (parts files under `models/`): where each stands, its heading, and the OSM elements it replaces (they are hidden when the map is built). |
+| `models.json` | Hand-built 3D models (parts files under `models/`): where each stands, its heading, and the OSM elements it replaces (they are hidden when the map is built). `far` lists models outside the tiles (the Giza pyramids) with the height of their ground above Tahrir, and `farGround` the valley floor under them. |
 | `ground.json` | Plateaus: a ring from OSM inside which the ground is one level, with a skirt that blends back to the DEM (the Citadel's rock spur). |
 | `landmarks.json` | The named places the map points at, and the extras some of them need (the Cairo Tower's shaft). |
 | `districts.json` | The height guess: for each district its usual range of heights, how fully its street frontage is built, and where it is. |

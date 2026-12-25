@@ -9,7 +9,7 @@ items are ranked; each round takes the top one that isn't done, ships it, and mo
   build. A round that doesn't move one of them, or the error below, has to show why it's still worth it.
 - **Same three views, before and after**, next to a freely licensed photo of the real place (Wikimedia Commons, with
   author and licence noted): Tahrir from above, the corniche from Qasr el-Nil bridge, the Citadel over the old city.
-  Render them with `bash tools/shots.sh tahrir corniche citadel`.
+  Render them with `bash tools/shots.sh tahrir corniche citadel` (and `giza` for the pyramids on the horizon).
 - **Record every new source** in the table in [`data/LICENSE.md`](data/LICENSE.md): what, where from, licence, date.
 - **Never** trace or copy from Google Maps, Street View, Google Earth or Google's 3D Tiles (their terms forbid it),
   nor from any other map or photo whose licence doesn't allow it. Google *Open Buildings* is a separate open dataset
@@ -109,8 +109,12 @@ underpasses still lie on the surface.
   the mosque's interior, then Sultan Hassan and Al-Rifai across the square, Al-Azhar, Bab Zuweila.
 - Minarets with their real shapes and heights, mapped in OSM where missing.
 - The Nile bridges and the corniche: decks, railings, lamp rhythm, the river walls.
-- The pyramids at their real distance as the default (with the Giza tiles, step 7); a pulled-in version can be an
-  option for games.
+- **Done: the pyramids at their real distance** (`models/giza/`): Khufu, Khafre, Menkaure and the Sphinx, 12.15 km from
+  Tahrir (12.17 km on the globe), on the horizon of the default view and the `giza` view, as a *far landmark* (no tiles
+  needed there; `docs/FORMAT.md`, Far landmarks). Next: the Giza tiles (step 7), the queens' pyramids and the causeways,
+  a real ground model under the plateau, and a pulled-in version as an option for games.
+- **Mosque, round 6:** smooth pale ribbed domes, plain sandstone minarets, a window band on the drums. Still to do: carved
+  wall panels, window surrounds, the mihrab apse and the interior.
 
 ## 6. Street level, from what OSM already tags
 

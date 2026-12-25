@@ -8,11 +8,11 @@ const VIEWS = JSON.parse(fs.readFileSync(file.replace(/parts\.json$/, "views.jso
 fs.mkdirSync(outDir, { recursive: true })
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] })
 for (const v of names.length ? names : Object.keys(VIEWS)) {
-    const { from, to, fov = 45, w = 1200, h = 800 } = VIEWS[v]
+    const { from, to, fov = 45, w = 1200, h = 800, fog, floor } = VIEWS[v]
     const page = await browser.newPage({ viewport: { width: w, height: h } })
     page.on("pageerror", e => console.error(`${v}: ${e.message}`))
     page.on("console", m => m.type() === "error" && console.error(`${v}: ${m.text()}`))
-    await page.goto(`${base}?file=../${file}&from=${from}&to=${to}&fov=${fov}&w=${w}&h=${h}`)
+    await page.goto(`${base}?file=../${file}&from=${from}&to=${to}&fov=${fov}&w=${w}&h=${h}${fog ? `&fog=${fog}` : ""}${floor ? `&floor=${floor}` : ""}`)
     await page.waitForFunction(() => window.cairoReady, null, { timeout: 60000 })
     await page.evaluate(() => window.cairoReady)
     await page.waitForTimeout(300)

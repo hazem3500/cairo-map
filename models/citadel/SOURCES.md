@@ -40,6 +40,6 @@ change and the worst thing fixed first, and the check script (`npm run check-mod
 Rounds, worst thing each time: (1) plain box hall and over-tall minaret bases, so bases cut to 20 m and windows and
 portal added; (2) clock tower too dark and blocky, wall and domes too heavy, speckled texture, so lighter iron, wall
 raised, flatter domes, a coarser texture cell; (3) hall front bare, so the colonnade; (4) the curtain wall with 33
-round towers on the rock; (5) against the exterior photo: minarets too fat, corner turrets buried in the roof, domes too dark, so slimmer shafts, turrets standing on the raised square, lighter lead. Still wrong: the semi-domes have no window band, the hall walls no carved panels, the mihrab apse and the interior are missing.
+round towers on the rock; (5) against the exterior photo: minarets too fat, corner turrets buried in the roof, domes too dark, so slimmer shafts, turrets standing on the raised square, lighter lead. (6) against the same photo again: domes too dark and blotchy, minarets checkered, so smooth pale lead with fine ribs (the metal sheen was making it dark with nothing to reflect, and the blocky texture was the blotches), a faint grain instead of blocks on alabaster and a plain sandstone colour on the minarets, a window band on the four semi-dome drums and the corner turrets. Still wrong: the hall walls have no carved panels, the semi-domes' windows are plain dark slots without surrounds, the mihrab apse and the interior are missing.
 
-Budget: 80,000 triangles. Result: 36,238 triangles, 265 parts, no gaps, cuts or floating parts (also on the real ground, at every build).
+Budget: 80,000 triangles. Result: 41,854 triangles, 317 parts, no gaps, cuts or floating parts (also on the real ground, at every build).
