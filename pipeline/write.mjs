@@ -96,7 +96,7 @@ export function countSources(buildings) {
 const pct = (n, d) => `${((100 * n) / d).toFixed(1)}%`
 export function updateReadme(file, stats, date) {
     if (!fs.existsSync(file)) return
-    const s = stats
+    const s = stats, e = s.heightCheck.raster
     const block = [
         "<!-- stats:start (written by npm run build, don't edit by hand) -->",
         `| Of ${s.total.toLocaleString("en")} buildings | Count | Share |`,
@@ -105,9 +105,9 @@ export function updateReadme(file, stats, date) {
         `| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | ${s.realHeights.toLocaleString("en")} | ${pct(s.realHeights, s.total)} |`,
         `| Invented (filler blocks along real streets) | ${s.invented.toLocaleString("en")} | ${pct(s.invented, s.total)} |`,
         "",
-        `Of the real heights, ${(s.height["osm-height"] + s.height["osm-levels"] + s.height["by-hand"]).toLocaleString("en")} are mapped or set by hand and ${s.height["open-buildings"].toLocaleString("en")} are read from the raster. **Checked against ${s.heightCheck.raster.n} Cairo buildings with a mapped height or floor count, the raster's heights are off by ${s.heightCheck.raster.mae} m on average (median ${s.heightCheck.raster.median} m, bias ${s.heightCheck.raster.bias > 0 ? "+" : "−"}${Math.abs(s.heightCheck.raster.bias)} m, the district guess it replaces: ${s.heightCheck.districtGuess.mae} m)**, and the mapped buildings lean toward big landmarks: see [docs/height-check.md](docs/height-check.md).`,
+        `Of the real heights, ${(s.height["osm-height"] + s.height["osm-levels"] + s.height["by-hand"]).toLocaleString("en")} are mapped or set by hand and ${s.height["open-buildings"].toLocaleString("en")} are read from the raster. **Checked against ${e.n} Cairo buildings with a mapped height or floor count, the raster's heights are off by ${e.mae.toFixed(1)} m on average (median ${e.median.toFixed(1)} m, bias ${e.bias < 0 ? "−" : "+"}${Math.abs(e.bias).toFixed(1)} m); the district guess they replace was off by ${s.heightCheck.districtGuess.mae.toFixed(1)} m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).`,
         "",
-        `OpenStreetMap as of ${date.slice(0, 10)}, Open Buildings v3. Every building in the tiles says where its outline and its height came from.`,
+        `OpenStreetMap as of ${date.slice(0, 10)}, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.`,
         "<!-- stats:end -->",
     ].join("\n")
     const text = fs.readFileSync(file, "utf8")
