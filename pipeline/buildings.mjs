@@ -12,6 +12,14 @@ export const names = t => ({
     nameAr: t["name:ar"] || (arabic(t.name) ? t.name : null),
 })
 const ref = e => `${e.type[0]}${e.id}`
+/** A min_height at or above the height is a tagging slip in OSM: the walls start on the ground instead. */
+export const sane = b => {
+    if (b.base >= b.height) {
+        console.warn(`  ${b.osm}: min_height ${b.base} is not below height ${b.height.toFixed(1)}, starting it at the ground`)
+        b.base = 0
+    }
+    return b.height > 0
+}
 
 function useOf(t) {
     if (t.building === "mosque" || t.building === "church" || t.amenity === "place_of_worship" || t.religion) return "worship"
@@ -89,7 +97,7 @@ export function buildBuildings(osm, ctx) {
             continue
         }
         const b = { pts: ring, height, base: num(t.min_height) || 0, levels: num(t["building:levels"]) || 0, roof: ROOF[t["roof:shape"]] ?? "flat", use: useOf(t), outline: "osm", heightFrom, district: districtAt(cx, cz).index, flags: 1, osm: ref(e), ...names(t) }
-        if (apply(b, e)) out.push(b)
+        if (apply(b, e) && sane(b)) out.push(b)
     }
 
     for (const e of osm.buildings) {
@@ -108,6 +116,7 @@ export function buildBuildings(osm, ctx) {
         const b = { pts: ring, height, base: num(t.min_height) || 0, levels: num(t["building:levels"]) || 0, roof: ROOF[t["roof:shape"]] ?? "flat", use, outline: "osm", heightFrom, district: d.index, flags: 0, osm: ref(e), ...names(t) }
         if (!apply(b, e)) continue
         b.height = clamp(b.height, 2.5, 250)
+        if (!sane(b)) continue
         out.push(b)
         grid.fill([ring], 1)
     }
