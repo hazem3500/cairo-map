@@ -61,8 +61,8 @@ model that includes rooftops: smooth it down to the ground before use.
 
 - Districts from their real borders and age (not today's nearest-seed sketch), each with the building types it
   really has: Khedivial downtown, Garden City's villas and towers, the Mamluk and Ottoman old city, Bulaq's brick.
-- Landmarks modelled one by one from freely licensed photos and drawings, with the source noted (Wikimedia Commons,
-  checked per file): the Cairo Tower, Qasr el-Nil bridge and its lions, the Egyptian Museum, Talaat Harb Square, the
+- Landmarks modelled one by one, the way [`docs/MODELLING.md`](docs/MODELLING.md) describes, from freely licensed
+  photos and drawings with the source noted (Wikimedia Commons, checked per file): the Cairo Tower, Qasr el-Nil bridge and its lions, the Egyptian Museum, Talaat Harb Square, the
   Ramses Hilton and Maspero silhouettes, Al-Azhar, Sultan Hassan, Muhammad Ali's mosque, Bab Zuweila.
 - Minarets with their real shapes and heights, mapped in OSM where missing.
 - The Nile bridges and the corniche: decks, railings, lamp rhythm, the river walls.
@@ -79,6 +79,20 @@ both languages everywhere.
 
 Zamalek and Dokki complete, then Old Cairo, Heliopolis, Maadi, and Giza out to the pyramids. The tiles and the
 loader already stream; growing is a bigger area in `pipeline/area.json` plus the checks above.
+
+## What street-level games need
+
+Asked for by a ground-level ride through Cairo, folded into the steps above:
+
+- Streets: width, lanes, one-way, surface (asphalt, cobble, paving), pedestrian-only and access tags; kerbs and
+  sidewalks where mapped; speed bumps and other `traffic_calming` points (step 6).
+- Buildings: entrances, and shop or amenity hints from the building or the nearest node; floors and the source of
+  each height, kept per building (done: `levels`, `heightFrom`).
+- Points of interest: mosques with each minaret's position, cafés, bakeries, koshary shops, pharmacies, street lamps,
+  trees (step 6).
+- Open Buildings 2.5D heights where OSM has none, flagged per building (step 3).
+- Coverage from the Nile through Zamalek and downtown to Al-Azhar Park and the Citadel first, then Giza (step 7).
+- Small, stable tile ids, a version and per-tile checksums for caching (done in 0.1).
 
 ## Contributing back to OpenStreetMap
 

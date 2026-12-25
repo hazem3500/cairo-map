@@ -12,6 +12,13 @@ Everything lives in `data/`:
 `loader/format.js` reads and writes it with no dependencies (`decodeTile(bytes)`), in browsers and in Node. If you'd
 rather have GeoJSON, `npm run geojson` writes `out/cairo-map.geojson` in longitude and latitude.
 
+## Tile ids, versions and checksums
+
+A tile's id is `<col>_<row>` (for example `-1_0`) and never changes for the same place: a bigger area only adds
+tiles. Each manifest entry has the tile's `sha256`, so a game can cache tiles and refetch only the ones whose
+checksum changed. `manifest.version` is the map's release (the package version), and `osmDate` the OpenStreetMap
+snapshot it was built from.
+
 ## Coordinates
 
 Positions are metres on a flat plane around `manifest.origin` (Tahrir Square): **x grows east, z grows south**, so in
