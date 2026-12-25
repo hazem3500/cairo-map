@@ -10,7 +10,7 @@ Add `building:levels` (floors above ground) or `height` (metres) to buildings yo
 
 | District | Mapped buildings | With a height or floor count |
 | --- | ---: | ---: |
-| Downtown | 1644 | 110 (7%) |
+| Downtown | 1643 | 109 (7%) |
 | Abdeen | 185 | 0 (0%) |
 | Garden City | 1271 | 48 (4%) |
 | Zamalek | 767 | 48 (6%) |

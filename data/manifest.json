@@ -105,6 +105,26 @@
    ],
    "licence": "ODbL-1.0",
    "sources": "models/cairo-tower/SOURCES.md"
+  },
+  {
+   "id": "egyptian-museum",
+   "name": "The Egyptian Museum",
+   "ar": "المتحف المصري",
+   "file": "models/egyptian-museum.json",
+   "bytes": 69758,
+   "sha256": "0c0c7f53ebb84d5c00c7c71810ff0412612b684ad2fc24f2c0423a2064ea6336",
+   "x": -202.36,
+   "z": -375.84,
+   "heading": 180,
+   "triangles": 21936,
+   "replaces": [
+    "w10873198",
+    "w1426262310",
+    "w1426262311",
+    "w1426262312"
+   ],
+   "licence": "ODbL-1.0",
+   "sources": "models/egyptian-museum/SOURCES.md"
   }
  ],
  "far": [
@@ -151,9 +171,9 @@
    "col": -1,
    "row": -1,
    "file": "tiles/-1_-1.bin",
-   "bytes": 42277,
-   "sha256": "9b2bcff09e43d922058485037f8ddb6145bbd408d001cb648bcd11e3db3ab35a",
-   "buildings": 393
+   "bytes": 41507,
+   "sha256": "a292f86704d7878963b0b075dbdc0d5e3964ed6c3f6225025d1e2b90dbcae613",
+   "buildings": 381
   },
   {
    "id": "-1_-2",
@@ -799,36 +819,36 @@
   }
  ],
  "stats": {
-  "total": 49911,
-  "realOutlines": 46848,
-  "realHeights": 40100,
+  "total": 49902,
+  "realOutlines": 46839,
+  "realHeights": 40095,
   "invented": 3063,
   "outline": {
-   "osm": 10165,
-   "open-buildings": 36683,
+   "osm": 10164,
+   "open-buildings": 36675,
    "by-hand": 0,
    "filler": 3063
   },
   "height": {
-   "osm-height": 78,
+   "osm-height": 77,
    "osm-levels": 233,
-   "open-buildings": 39789,
+   "open-buildings": 39785,
    "by-hand": 0,
-   "guessed": 9811
+   "guessed": 9807
   },
   "heightCheck": {
-   "known": 311,
-   "compared": 296,
+   "known": 310,
+   "compared": 295,
    "noSignal": 6,
    "atCap": 9,
    "raster": {
-    "n": 296,
-    "mae": 7,
+    "n": 295,
+    "mae": 6.9,
     "median": 4.5,
     "bias": 2.2
    },
    "districtGuess": {
-    "n": 296,
+    "n": 295,
     "mae": 13.5,
     "median": 8.9,
     "bias": 2.2

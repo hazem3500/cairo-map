@@ -47,6 +47,8 @@ export const views = {
     giza: { from: [-520, 130, 75], target: [-757, 95, 258], fov: 22 },
     // The Cairo Tower from the river, a little above the water: the way most photographs take it (the model in models/cairo-tower).
     tower: { from: [-900, 28, 110], target: [-1097, 92, -180], fov: 38, agl: true },
+    // The Egyptian Museum from the garden in front, low, the way most photographs take it (the model in models/egyptian-museum).
+    museum: { from: [-182, 38, -214], target: [-197, 11, -340], fov: 44, agl: true },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)

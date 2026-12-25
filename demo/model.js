@@ -18,7 +18,7 @@ const [fogNear, fogFar] = nums("fog", "400,1500") // fog=near,far in metres: a b
 scene.fog = new THREE.Fog(0xe9d9bd, fogNear, fogFar)
 scene.add(new THREE.HemisphereLight(0xfff4e0, 0x8a6f50, 1.3))
 const sun = new THREE.DirectionalLight(0xffe2b8, 2.4)
-sun.position.set(-120, 180, -60)
+sun.position.set(...nums("sun", "-120,180,-60")) // sun=x,y,z: where the light comes from (a model facing north needs it moved)
 sun.castShadow = true
 sun.shadow.mapSize.set(2048, 2048)
 Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 600 })

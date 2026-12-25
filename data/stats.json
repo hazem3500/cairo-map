@@ -1,34 +1,34 @@
 {
-  "total": 49911,
-  "realOutlines": 46848,
-  "realHeights": 40100,
+  "total": 49902,
+  "realOutlines": 46839,
+  "realHeights": 40095,
   "invented": 3063,
   "outline": {
-    "osm": 10165,
-    "open-buildings": 36683,
+    "osm": 10164,
+    "open-buildings": 36675,
     "by-hand": 0,
     "filler": 3063
   },
   "height": {
-    "osm-height": 78,
+    "osm-height": 77,
     "osm-levels": 233,
-    "open-buildings": 39789,
+    "open-buildings": 39785,
     "by-hand": 0,
-    "guessed": 9811
+    "guessed": 9807
   },
   "heightCheck": {
-    "known": 311,
-    "compared": 296,
+    "known": 310,
+    "compared": 295,
     "noSignal": 6,
     "atCap": 9,
     "raster": {
-      "n": 296,
-      "mae": 7,
+      "n": 295,
+      "mae": 6.9,
       "median": 4.5,
       "bias": 2.2
     },
     "districtGuess": {
-      "n": 296,
+      "n": 295,
       "mae": 13.5,
       "median": 8.9,
       "bias": 2.2

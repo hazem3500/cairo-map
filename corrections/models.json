@@ -73,6 +73,34 @@
           14
         ]
       }
+    },
+    {
+      "id": "egyptian-museum",
+      "name": "The Egyptian Museum",
+      "ar": "المتحف المصري",
+      "file": "models/egyptian-museum/parts.json",
+      "at": [
+        30.0478,
+        31.2336
+      ],
+      "heading": 180,
+      "replaces": [
+        "w10873198",
+        "w1426262310",
+        "w1426262311",
+        "w1426262312"
+      ],
+      "replacesNote": "w10873198 is the museum's outline, the other three its building parts (the front wings, the long gabled roof, the dome)",
+      "clear": {
+        "x": [
+          -66,
+          66
+        ],
+        "z": [
+          -72,
+          62
+        ]
+      }
     }
   ],
   "far": [

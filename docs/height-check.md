@@ -5,18 +5,18 @@ the only Cairo buildings with a known height we have, so each is read from the G
 (2023) the way every guessed building is, and compared. Floors count as floors × 3.3 + 1.8 m, as everywhere in the pipeline.
 Google measured a mean absolute error of 1.5 m for the raster in North America, Europe and Japan; this is Cairo's.
 
-**311 buildings are mapped with a height or floor count here; 296 could be compared.** 6 had no building in the raster, and 9 read at its 100 m cap (these are the real towers, which stay with OSM): they are listed but not in the numbers.
+**310 buildings are mapped with a height or floor count here; 295 could be compared.** 6 had no building in the raster, and 9 read at its 100 m cap (these are the real towers, which stay with OSM): they are listed but not in the numbers.
 
 | | Buildings | Mean absolute error | Median absolute error | Bias |
 | --- | ---: | ---: | ---: | ---: |
-| Raster height (median of the building's cells) | 296 | 7.0 m | 4.5 m | +2.2 m |
-| For comparison: the district guess it replaces | 296 | 13.5 m | 8.9 m | +2.2 m |
+| Raster height (median of the building's cells) | 295 | 6.9 m | 4.5 m | +2.2 m |
+| For comparison: the district guess it replaces | 295 | 13.5 m | 8.9 m | +2.2 m |
 
 Bias is the mean of raster minus mapped height: a plus means the raster reads taller than OSM says.
 
 ## Who is in the sample
 
-The mapped buildings are not a fair sample of Cairo. Their median footprint is 759 m² against 190 m² for all OSM buildings here, and 35% of them are larger than 1,000 m²: mappers add heights to landmarks, hotels, offices and large blocks first. The error on small houses and informal buildings, where most guesses are made, is not measured by this. OSM floor counts can also be off (a ground floor taller than 3.3 m, a missed mezzanine), so part of what shows as error is the reference's.
+The mapped buildings are not a fair sample of Cairo. Their median footprint is 758 m² against 190 m² for all OSM buildings here, and 35% of them are larger than 1,000 m²: mappers add heights to landmarks, hotels, offices and large blocks first. The error on small houses and informal buildings, where most guesses are made, is not measured by this. OSM floor counts can also be off (a ground floor taller than 3.3 m, a missed mezzanine), so part of what shows as error is the reference's.
 
 ## By size, tagging and height
 
@@ -24,11 +24,11 @@ The mapped buildings are not a fair sample of Cairo. Their median footprint is 7
 | --- | ---: | ---: | ---: | ---: |
 | Footprint under 300 m² | 36 | 3.6 m | 2.7 m | +1.1 m |
 | 300 to 1,000 m² | 160 | 6.8 m | 4.5 m | +2.9 m |
-| Over 1,000 m² | 100 | 8.5 m | 5.9 m | +1.6 m |
-| Mapped `height` | 72 | 5.9 m | 5.5 m | +4.3 m |
+| Over 1,000 m² | 99 | 8.5 m | 5.8 m | +1.5 m |
+| Mapped `height` | 71 | 5.9 m | 5.5 m | +4.2 m |
 | Mapped floors | 224 | 7.3 m | 4.3 m | +1.5 m |
 | Mapped under 15 m | 80 | 4.6 m | 2.9 m | +3.9 m |
-| Mapped 15 to 30 m | 139 | 6.8 m | 5.1 m | +5.2 m |
+| Mapped 15 to 30 m | 138 | 6.8 m | 5.0 m | +5.2 m |
 | Mapped 30 m and over | 77 | 9.7 m | 5.8 m | −5.0 m |
 
 ## Why the median of the cells
@@ -37,16 +37,15 @@ A higher value of the cells inside the outline (the 90th percentile, say) reads 
 
 | Percentile of the cells | Buildings | Mean absolute error | Median absolute error | Bias |
 | --- | ---: | ---: | ---: | ---: |
-| 25th | 302 | 7.5 m | 4.7 m | −0.5 m |
-| 50th (used) | 296 | 7.0 m | 4.5 m | +2.2 m |
-| 75th | 296 | 7.9 m | 5.2 m | +4.3 m |
-| 90th | 295 | 8.6 m | 6.0 m | +5.6 m |
+| 25th | 301 | 7.5 m | 4.7 m | −0.5 m |
+| 50th (used) | 295 | 6.9 m | 4.5 m | +2.2 m |
+| 75th | 295 | 7.9 m | 5.2 m | +4.3 m |
+| 90th | 294 | 8.6 m | 6.0 m | +5.6 m |
 
 ## Every building compared
 
 | OSM | Use | Footprint | Mapped | Raster | Error |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [w10873198](https://www.openstreetmap.org/way/10873198) | museum | 11086 m² | 16.0 m (height) | 23.5 m | +7.5 m |
 | [w28845672](https://www.openstreetmap.org/way/28845672) | civic | 3669 m² | 8.4 m (2 floors) | 17.0 m | +8.6 m |
 | [w30918279](https://www.openstreetmap.org/way/30918279) | building | 3416 m² | 8.4 m (2 floors) | 20.0 m | +11.6 m |
 | [w30925785](https://www.openstreetmap.org/way/30925785) | tower | 11413 m² | 11.7 m (3 floors) | 23.5 m | +11.8 m |
