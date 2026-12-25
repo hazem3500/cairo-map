@@ -23,4 +23,8 @@ http.createServer((req, res) => {
         res.writeHead(200, { "content-type": types[path.extname(file)] ?? "application/octet-stream", "cache-control": "no-cache" })
         res.end(body)
     })
+}).on("error", err => {
+    if (err.code !== "EADDRINUSE") throw err
+    console.error(`Port ${port} is already in use. Try another: PORT=${port + 1} npm run demo`)
+    process.exit(1)
 }).listen(port, "0.0.0.0", () => console.log(`Cairo demo: http://localhost:${port}/demo/`))

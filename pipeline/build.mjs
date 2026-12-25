@@ -72,6 +72,7 @@ const nearTower = b => b.height > 100 && towers.some(t => Math.hypot(centroid(b.
 const poles = [...net.poles, ...bld.poles, ...places.poles]
 const buildings = liftOntoHills(places.hills, [...bld.buildings.filter(b => !nearTower(b)), ...filler], poles)
 
+if (gaps.slips.length) console.warn(`  ${gaps.slips.length} OSM buildings have min_height at or above height; read as the part's own height (listed in docs/osm-gaps.md)`)
 for (const id of corr.features.keys()) if (!corr.used.has(id)) console.warn(`  correction for ${id} matched nothing in this area`)
 const map = { buildings, roads: net.roads, areas, water, banks, hills: places.hills, poles, landmarks: places.landmarks }
 const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts })

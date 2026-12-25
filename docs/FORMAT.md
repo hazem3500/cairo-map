@@ -48,8 +48,8 @@ not repeated).
 
 | Type | Field | Meaning |
 | --- | --- | --- |
-| uint8 | outline | where the footprint came from: 0 `osm`, 1 `open-buildings`, 2 `by-hand`, 3 `filler` (invented) |
-| uint8 | heightFrom | where the height came from: 0 `osm-height`, 1 `osm-levels`, 2 `open-buildings`, 3 `by-hand`, 4 `guessed` |
+| uint8 | outline | where the footprint came from: 0 `osm`, 1 `open-buildings` (reserved for roadmap step 2), 2 `by-hand`, 3 `filler` (invented) |
+| uint8 | heightFrom | where the height came from: 0 `osm-height`, 1 `osm-levels`, 2 `open-buildings` (reserved for roadmap step 3), 3 `by-hand`, 4 `guessed` |
 | uint8 | roof | 0 flat, 1 gabled, 2 hipped, 3 pyramidal, 4 dome, 5 onion, 6 skillion, 7 round |
 | uint8 | use | 0 building, 1 worship, 2 historic, 3 tower, 4 civic, 5 museum, 6 bridge, 7 kiosk |
 | uint8 | district | index into `manifest.districts` |
@@ -67,7 +67,7 @@ The building's own height is `height - base`. When the roof isn't flat, `height`
 
 | Type | Field | Meaning |
 | --- | --- | --- |
-| uint8 | cls | 1 motorway, 2 trunk, 3 primary, 4 secondary, 5 tertiary, 6 unclassified, 7 residential, 8 living_street, 9 pedestrian, 10 service, 11 footway |
+| uint8 | cls | 1 motorway, 2 trunk, 3 primary, 4 secondary, 5 tertiary, 6 unclassified, 7 residential, 8 living_street, 9 pedestrian, 10 service, 11 footway, 12 rail |
 | uint8 | flags | 1 a bridge deck, 2 one way |
 | uint8 | half | half the width, quarter metres |
 | int16 | deck | height of a bridge deck, decimetres (0 on the ground) |

@@ -16,7 +16,6 @@ const ref = e => `${e.type[0]}${e.id}`
 export const gaps = { slips: [] }
 export const sane = b => {
     if (b.base >= b.height) {
-        console.warn(`  ${b.osm}: min_height ${b.base} is not below height ${b.height.toFixed(1)}; reading height as the part's own`)
         b.height += b.base
         gaps.slips.push(b.osm)
     }
