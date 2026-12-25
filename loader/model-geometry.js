@@ -135,8 +135,11 @@ const boxRings = ({ size: [w, h, d], bevel = 0 }) => {
     return { rings: [lift(inner, 0), lift(full, b), lift(full, h - b), lift(inner, h)], smooth: false, caps: [[0, false], [3, true]] }
 }
 
-const latheRings = ({ profile, seg = 16, sweep = [0, 360], smooth = "around" }) => ({
-    rings: profile.map(([r, y]) => lift(circle(r, seg, ...sweep).map(([x, z]) => [x, z]), y)),
+/** Ribs: the radius swells by `depth` (a fraction of it) in `ribs` evenly spaced ridges around a full turn. */
+const ribbed = (pts, ribs, depth) => (ribs ? pts.map(([x, z]) => { const k = 1 + depth * (0.5 + 0.5 * Math.cos(ribs * Math.atan2(x, -z))); return [x * k, z * k] }) : pts)
+
+const latheRings = ({ profile, seg = 16, sweep = [0, 360], smooth = "around", ribs = 0, ribDepth = 0.02 }) => ({
+    rings: profile.map(([r, y]) => lift(ribbed(circle(r, seg, ...sweep), ribs, ribDepth), y)),
     smooth,
     caps: [...(profile[0][0] > 0 ? [[0, false]] : []), ...(profile.at(-1)[0] > 0 ? [[profile.length - 1, true]] : [])],
 })
@@ -162,8 +165,8 @@ const KINDS = {
     box: boxRings,
     cyl: ({ r, rTop = r, h, seg = 16, sweep }) => latheRings({ profile: [[r, 0], [rTop, h]], seg, sweep }),
     lathe: latheRings,
-    dome: ({ r, rise, seg = 24, steps = 8, sweep }) =>
-        latheRings({ profile: Array.from({ length: steps + 1 }, (_, i) => [r * Math.cos(((90 * i) / steps) * RAD), rise * Math.sin(((90 * i) / steps) * RAD)]), seg, sweep, smooth: true }),
+    dome: ({ r, rise, seg = 24, steps = 8, sweep, ribs, ribDepth }) =>
+        latheRings({ profile: Array.from({ length: steps + 1 }, (_, i) => [r * Math.cos(((90 * i) / steps) * RAD), rise * Math.sin(((90 * i) / steps) * RAD)]), seg, sweep, smooth: true, ribs, ribDepth }),
     arch: archRings,
     archwall: archwallRings,
 }

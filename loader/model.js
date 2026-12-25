@@ -11,16 +11,19 @@ const hash = n => {
 }
 const idHash = id => [...id].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261)
 
+/** The surface textures a material can name. `fine` is for smooth lead and alabaster: a faint grain, no visible blocks. */
+const TEXTURES = { ashlar: { courses: true }, soft: {}, fine: { size: 64, cell: 8, amp: 0.05 } }
+
 /** A small tileable noise texture: `courses` draws the thin dark joints of ashlar stone. Used for colour and roughness. */
-function noiseTexture(seed, { courses = false, size = 128 } = {}) {
-    const data = new Uint8Array(size * size * 4), cell = 32
+function noiseTexture(seed, { courses = false, size = 128, cell = 32, amp = 0.3 } = {}) {
+    const data = new Uint8Array(size * size * 4)
     const value = (x, y) => hash(seed + (((x % (size / cell)) + size / cell) % (size / cell)) * 7919 + (((y % (size / cell)) + size / cell) % (size / cell)) * 104729)
     for (let y = 0; y < size; y++)
         for (let x = 0; x < size; x++) {
             const fx = x / cell, fy = y / cell, [ix, iy] = [Math.floor(fx), Math.floor(fy)], [tx, ty] = [fx - ix, fy - iy]
             const [sx, sy] = [tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)]
             let v = (value(ix, iy) * (1 - sx) + value(ix + 1, iy) * sx) * (1 - sy) + (value(ix, iy + 1) * (1 - sx) + value(ix + 1, iy + 1) * sx) * sy
-            v = 0.7 + 0.3 * v + (hash(seed + x * 31 + y * 17) - 0.5) * 0.03
+            v = 1 - amp + amp * v + (hash(seed + x * 31 + y * 17) - 0.5) * amp * 0.1
             if (courses) {
                 const row = Math.floor(y / 16), joint = y % 16 < 1 || (x + (row % 2) * 16) % 32 < 1
                 if (joint) v *= 0.8
@@ -77,7 +80,7 @@ export function buildModel(spec, opts = {}) {
         g.setAttribute("uv", new THREE.BufferAttribute(uv, 2))
         g.setAttribute("color", new THREE.BufferAttribute(col, 3))
         g.computeBoundingSphere()
-        const tex = m.texture ? noiseTexture(seed++ * 977, { courses: m.texture === "ashlar" }) : null
+        const tex = m.texture ? noiseTexture(seed++ * 977, TEXTURES[m.texture]) : null
         const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
             vertexColors: true, roughness: m.roughness ?? 0.8, metalness: m.metalness ?? 0, roughnessMap: tex, map: tex,
             emissive: m.emissive ? new THREE.Color(m.emissive) : undefined, emissiveIntensity: m.emissive ? 0.35 : 0, side: m.double ? THREE.DoubleSide : THREE.FrontSide,
