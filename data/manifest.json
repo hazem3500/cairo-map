@@ -1,0 +1,609 @@
+{
+ "format": "cairo-map/1",
+ "name": "Central Cairo",
+ "about": "About 5.6 by 5.1 km around Tahrir Square: Downtown, Garden City, Zamalek, Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo to the Citadel, and the Dokki bank.",
+ "credit": "© OpenStreetMap contributors",
+ "licence": {
+  "data": "ODbL-1.0",
+  "url": "https://www.openstreetmap.org/copyright",
+  "code": "MIT"
+ },
+ "osmDate": "2026-12-01T00:00:00Z",
+ "origin": {
+  "lat": 30.0444,
+  "lon": 31.2357,
+  "name": "Tahrir Square"
+ },
+ "projection": {
+  "kind": "local-equirectangular",
+  "metresPerDegreeLon": 96362.787,
+  "metresPerDegreeLat": 110540,
+  "note": "x = (lon - origin.lon) * metresPerDegreeLon, z = -(lat - origin.lat) * metresPerDegreeLat"
+ },
+ "bbox": {
+  "south": 30.024,
+  "west": 31.21,
+  "north": 30.07,
+  "east": 31.268
+ },
+ "rect": {
+  "x0": -2476.5,
+  "z0": -2829.8,
+  "x1": 3112.5,
+  "z1": 2255
+ },
+ "tileSize": 1000,
+ "base": {
+  "file": "base.bin",
+  "bytes": 6915
+ },
+ "tiles": [
+  {
+   "col": -1,
+   "row": -1,
+   "file": "tiles/-1_-1.bin",
+   "bytes": 32563,
+   "buildings": 192
+  },
+  {
+   "col": -1,
+   "row": -2,
+   "file": "tiles/-1_-2.bin",
+   "bytes": 110295,
+   "buildings": 1530
+  },
+  {
+   "col": -1,
+   "row": -3,
+   "file": "tiles/-1_-3.bin",
+   "bytes": 46271,
+   "buildings": 503
+  },
+  {
+   "col": -1,
+   "row": 0,
+   "file": "tiles/-1_0.bin",
+   "bytes": 32062,
+   "buildings": 299
+  },
+  {
+   "col": -1,
+   "row": 1,
+   "file": "tiles/-1_1.bin",
+   "bytes": 60889,
+   "buildings": 696
+  },
+  {
+   "col": -1,
+   "row": 2,
+   "file": "tiles/-1_2.bin",
+   "bytes": 15230,
+   "buildings": 196
+  },
+  {
+   "col": -2,
+   "row": -1,
+   "file": "tiles/-2_-1.bin",
+   "bytes": 29431,
+   "buildings": 292
+  },
+  {
+   "col": -2,
+   "row": -2,
+   "file": "tiles/-2_-2.bin",
+   "bytes": 40334,
+   "buildings": 431
+  },
+  {
+   "col": -2,
+   "row": -3,
+   "file": "tiles/-2_-3.bin",
+   "bytes": 37582,
+   "buildings": 480
+  },
+  {
+   "col": -2,
+   "row": 0,
+   "file": "tiles/-2_0.bin",
+   "bytes": 38494,
+   "buildings": 465
+  },
+  {
+   "col": -2,
+   "row": 1,
+   "file": "tiles/-2_1.bin",
+   "bytes": 25507,
+   "buildings": 299
+  },
+  {
+   "col": -2,
+   "row": 2,
+   "file": "tiles/-2_2.bin",
+   "bytes": 7178,
+   "buildings": 86
+  },
+  {
+   "col": -3,
+   "row": -1,
+   "file": "tiles/-3_-1.bin",
+   "bytes": 34915,
+   "buildings": 513
+  },
+  {
+   "col": -3,
+   "row": -2,
+   "file": "tiles/-3_-2.bin",
+   "bytes": 30148,
+   "buildings": 423
+  },
+  {
+   "col": -3,
+   "row": -3,
+   "file": "tiles/-3_-3.bin",
+   "bytes": 37848,
+   "buildings": 493
+  },
+  {
+   "col": -3,
+   "row": 0,
+   "file": "tiles/-3_0.bin",
+   "bytes": 45500,
+   "buildings": 599
+  },
+  {
+   "col": -3,
+   "row": 1,
+   "file": "tiles/-3_1.bin",
+   "bytes": 17231,
+   "buildings": 174
+  },
+  {
+   "col": -3,
+   "row": 2,
+   "file": "tiles/-3_2.bin",
+   "bytes": 6713,
+   "buildings": 37
+  },
+  {
+   "col": 0,
+   "row": -1,
+   "file": "tiles/0_-1.bin",
+   "bytes": 62565,
+   "buildings": 770
+  },
+  {
+   "col": 0,
+   "row": -2,
+   "file": "tiles/0_-2.bin",
+   "bytes": 85521,
+   "buildings": 1150
+  },
+  {
+   "col": 0,
+   "row": -3,
+   "file": "tiles/0_-3.bin",
+   "bytes": 59689,
+   "buildings": 730
+  },
+  {
+   "col": 0,
+   "row": 0,
+   "file": "tiles/0_0.bin",
+   "bytes": 61774,
+   "buildings": 670
+  },
+  {
+   "col": 0,
+   "row": 1,
+   "file": "tiles/0_1.bin",
+   "bytes": 88498,
+   "buildings": 1093
+  },
+  {
+   "col": 0,
+   "row": 2,
+   "file": "tiles/0_2.bin",
+   "bytes": 30241,
+   "buildings": 442
+  },
+  {
+   "col": 1,
+   "row": -1,
+   "file": "tiles/1_-1.bin",
+   "bytes": 86025,
+   "buildings": 926
+  },
+  {
+   "col": 1,
+   "row": -2,
+   "file": "tiles/1_-2.bin",
+   "bytes": 92308,
+   "buildings": 1080
+  },
+  {
+   "col": 1,
+   "row": -3,
+   "file": "tiles/1_-3.bin",
+   "bytes": 46206,
+   "buildings": 402
+  },
+  {
+   "col": 1,
+   "row": 0,
+   "file": "tiles/1_0.bin",
+   "bytes": 80494,
+   "buildings": 1011
+  },
+  {
+   "col": 1,
+   "row": 1,
+   "file": "tiles/1_1.bin",
+   "bytes": 83120,
+   "buildings": 933
+  },
+  {
+   "col": 1,
+   "row": 2,
+   "file": "tiles/1_2.bin",
+   "bytes": 23311,
+   "buildings": 311
+  },
+  {
+   "col": 2,
+   "row": -1,
+   "file": "tiles/2_-1.bin",
+   "bytes": 125256,
+   "buildings": 1633
+  },
+  {
+   "col": 2,
+   "row": -2,
+   "file": "tiles/2_-2.bin",
+   "bytes": 89402,
+   "buildings": 1111
+  },
+  {
+   "col": 2,
+   "row": -3,
+   "file": "tiles/2_-3.bin",
+   "bytes": 53260,
+   "buildings": 635
+  },
+  {
+   "col": 2,
+   "row": -4,
+   "file": "tiles/2_-4.bin",
+   "bytes": 194,
+   "buildings": 0
+  },
+  {
+   "col": 2,
+   "row": 0,
+   "file": "tiles/2_0.bin",
+   "bytes": 107691,
+   "buildings": 1384
+  },
+  {
+   "col": 2,
+   "row": 1,
+   "file": "tiles/2_1.bin",
+   "bytes": 70892,
+   "buildings": 580
+  },
+  {
+   "col": 2,
+   "row": 2,
+   "file": "tiles/2_2.bin",
+   "bytes": 9468,
+   "buildings": 75
+  },
+  {
+   "col": 3,
+   "row": -1,
+   "file": "tiles/3_-1.bin",
+   "bytes": 14357,
+   "buildings": 186
+  },
+  {
+   "col": 3,
+   "row": -2,
+   "file": "tiles/3_-2.bin",
+   "bytes": 6829,
+   "buildings": 89
+  },
+  {
+   "col": 3,
+   "row": -3,
+   "file": "tiles/3_-3.bin",
+   "bytes": 7448,
+   "buildings": 75
+  },
+  {
+   "col": 3,
+   "row": 0,
+   "file": "tiles/3_0.bin",
+   "bytes": 16749,
+   "buildings": 310
+  },
+  {
+   "col": 3,
+   "row": 1,
+   "file": "tiles/3_1.bin",
+   "bytes": 4818,
+   "buildings": 48
+  }
+ ],
+ "districts": [
+  {
+   "id": "downtown",
+   "name": "Downtown",
+   "ar": "وسط البلد",
+   "style": "khedivial",
+   "height": [
+    20,
+    34
+   ]
+  },
+  {
+   "id": "abdeen",
+   "name": "Abdeen",
+   "ar": "عابدين",
+   "style": "plaster",
+   "height": [
+    15,
+    28
+   ]
+  },
+  {
+   "id": "garden-city",
+   "name": "Garden City",
+   "ar": "جاردن سيتي",
+   "style": "deco",
+   "height": [
+    18,
+    40
+   ]
+  },
+  {
+   "id": "zamalek",
+   "name": "Zamalek",
+   "ar": "الزمالك",
+   "style": "villa",
+   "height": [
+    12,
+    34
+   ]
+  },
+  {
+   "id": "gezira",
+   "name": "Gezira",
+   "ar": "الجزيرة",
+   "style": "villa",
+   "height": [
+    8,
+    16
+   ]
+  },
+  {
+   "id": "bulaq",
+   "name": "Bulaq",
+   "ar": "بولاق",
+   "style": "brick",
+   "height": [
+    14,
+    26
+   ]
+  },
+  {
+   "id": "islamic",
+   "name": "Islamic Cairo",
+   "ar": "القاهرة الإسلامية",
+   "style": "brick",
+   "height": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "sayyida",
+   "name": "Sayyida Zeinab",
+   "ar": "السيدة زينب",
+   "style": "plaster",
+   "height": [
+    14,
+    24
+   ]
+  },
+  {
+   "id": "dokki",
+   "name": "Dokki and Agouza",
+   "ar": "الدقي والعجوزة",
+   "style": "modern",
+   "height": [
+    22,
+    45
+   ]
+  },
+  {
+   "id": "ramses",
+   "name": "Ramses and Azbakeya",
+   "ar": "رمسيس والأزبكية",
+   "style": "plaster",
+   "height": [
+    16,
+    30
+   ]
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "tower",
+   "name": "Cairo Tower",
+   "ar": "برج القاهرة",
+   "osm": "w767933342",
+   "lat": 30.04603,
+   "lon": 31.224313,
+   "x": -1097.3,
+   "z": -180.2
+  },
+  {
+   "id": "museum",
+   "name": "The Egyptian Museum",
+   "ar": "المتحف المصري",
+   "osm": "w10873198",
+   "lat": 30.047847,
+   "lon": 31.233602,
+   "x": -202.2,
+   "z": -381
+  },
+  {
+   "id": "tahrir",
+   "name": "Tahrir Square",
+   "ar": "ميدان التحرير",
+   "osm": null,
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "x": 0,
+   "z": 0
+  },
+  {
+   "id": "qasr-al-nil",
+   "name": "Qasr al-Nil Bridge",
+   "ar": "كوبري قصر النيل",
+   "osm": "n4764007325",
+   "lat": 30.043689,
+   "lon": 31.229834,
+   "x": -565.2,
+   "z": 78.5
+  },
+  {
+   "id": "october",
+   "name": "6th of October Bridge",
+   "ar": "كوبري ٦ أكتوبر",
+   "osm": "w22948117",
+   "lat": 30.049742,
+   "lon": 31.234179,
+   "x": -146.6,
+   "z": -590.5
+  },
+  {
+   "id": "khan",
+   "name": "Khan el-Khalili",
+   "ar": "خان الخليلي",
+   "osm": "w34204980",
+   "lat": 30.047773,
+   "lon": 31.260994,
+   "x": 2437.4,
+   "z": -372.8
+  },
+  {
+   "id": "azhar",
+   "name": "Al-Azhar Mosque",
+   "ar": "الجامع الأزهر",
+   "osm": "w24749059",
+   "lat": 30.045734,
+   "lon": 31.262676,
+   "x": 2599.5,
+   "z": -147.5
+  },
+  {
+   "id": "hussein",
+   "name": "Al-Hussein Mosque",
+   "ar": "مسجد الحسين",
+   "osm": "w24748791",
+   "lat": 30.047844,
+   "lon": 31.263211,
+   "x": 2651,
+   "z": -380.7
+  },
+  {
+   "id": "zuweila",
+   "name": "Bab Zuweila",
+   "ar": "باب زويلة",
+   "osm": "w775853319",
+   "lat": 30.042794,
+   "lon": 31.257782,
+   "x": 2127.9,
+   "z": 177.5
+  },
+  {
+   "id": "sultan-hassan",
+   "name": "Sultan Hassan Mosque",
+   "ar": "مسجد السلطان حسن",
+   "osm": "w24908268",
+   "lat": 30.032255,
+   "lon": 31.256313,
+   "x": 1986.3,
+   "z": 1342.5
+  },
+  {
+   "id": "citadel",
+   "name": "The Citadel",
+   "ar": "قلعة صلاح الدين",
+   "osm": "w24908286",
+   "lat": 30.029326,
+   "lon": 31.262115,
+   "x": 2545.4,
+   "z": 1666.3
+  },
+  {
+   "id": "abdeen",
+   "name": "Abdeen Palace",
+   "ar": "قصر عابدين",
+   "osm": "n13442278363",
+   "lat": 30.043405,
+   "lon": 31.247833,
+   "x": 1169.2,
+   "z": 110
+  },
+  {
+   "id": "windsor",
+   "name": "The Windsor Hotel",
+   "ar": "فندق وندسور",
+   "osm": "w772271288",
+   "lat": 30.053432,
+   "lon": 31.245742,
+   "x": 967.7,
+   "z": -998.4
+  },
+  {
+   "id": "garden-city",
+   "name": "Garden City",
+   "ar": "جاردن سيتي",
+   "osm": null,
+   "lat": 30.03807,
+   "lon": 31.23228,
+   "x": -329.6,
+   "z": 699.7
+  },
+  {
+   "id": "zamalek",
+   "name": "Zamalek",
+   "ar": "الزمالك",
+   "osm": null,
+   "lat": 30.05978,
+   "lon": 31.22273,
+   "x": -1249.8,
+   "z": -1700.1
+  }
+ ],
+ "stats": {
+  "total": 23201,
+  "realOutlines": 10166,
+  "realHeights": 312,
+  "invented": 13035,
+  "outline": {
+   "osm": 10166,
+   "open-buildings": 0,
+   "by-hand": 0,
+   "filler": 13035
+  },
+  "height": {
+   "osm-height": 79,
+   "osm-levels": 233,
+   "open-buildings": 0,
+   "by-hand": 0,
+   "guessed": 22889
+  }
+ }
+}

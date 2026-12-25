@@ -1,22 +1,123 @@
 {
   "about": "Places the map names and points at. Each one is found by its OSM name (match, a regular expression on name:en or name), by an OSM element (osm, like w123 or r456), or placed by hand (at, [lat, lon]). Optional extras: tower adds a round shaft of that height in metres; hill raises the ground under an ellipse.",
   "landmarks": [
-    { "id": "tower", "name": "Cairo Tower", "ar": "برج القاهرة", "match": "^Cairo Tower$", "tower": { "height": 187, "radius": 7 } },
-    { "id": "museum", "name": "The Egyptian Museum", "ar": "المتحف المصري", "match": "^Egyptian Museum$" },
-    { "id": "tahrir", "name": "Tahrir Square", "ar": "ميدان التحرير", "at": [30.0444, 31.2357] },
-    { "id": "talaat-harb", "name": "Talaat Harb Square", "ar": "ميدان طلعت حرب", "match": "^Talaat Harb( Square)?$" },
-    { "id": "qasr-al-nil", "name": "Qasr al-Nil Bridge", "ar": "كوبري قصر النيل", "match": "^Qasr (El|al)-Nil(e)? Bridge" },
-    { "id": "october", "name": "6th of October Bridge", "ar": "كوبري ٦ أكتوبر", "road": "6th (of )?October" },
-    { "id": "khan", "name": "Khan el-Khalili", "ar": "خان الخليلي", "match": "^Khan (el|al)-Khalili$" },
-    { "id": "azhar", "name": "Al-Azhar Mosque", "ar": "الجامع الأزهر", "match": "^(El|Al)[ -]Azhar Mosque$" },
-    { "id": "hussein", "name": "Al-Hussein Mosque", "ar": "مسجد الحسين", "match": "Hussein Mosque$" },
-    { "id": "zuweila", "name": "Bab Zuweila", "ar": "باب زويلة", "match": "^Bab Zuwe?ila$" },
-    { "id": "sultan-hassan", "name": "Sultan Hassan Mosque", "ar": "مسجد السلطان حسن", "match": "Sultan Hassan" },
-    { "id": "citadel", "name": "The Citadel", "ar": "قلعة صلاح الدين", "match": "Citadel$", "hill": { "at": [30.02902, 31.26227], "rx": 330, "rz": 260, "height": 58 } },
-    { "id": "abdeen", "name": "Abdeen Palace", "ar": "قصر عابدين", "match": "^Abdeen Palace" },
-    { "id": "windsor", "name": "The Windsor Hotel", "ar": "فندق وندسور", "match": "^Windsor" },
-    { "id": "cosmopolitan", "name": "The Cosmopolitan", "ar": "فندق كوزموبوليتان", "match": "^Cosmopolitan Hotel$" },
-    { "id": "garden-city", "name": "Garden City", "ar": "جاردن سيتي", "at": [30.03807, 31.23228] },
-    { "id": "zamalek", "name": "Zamalek", "ar": "الزمالك", "at": [30.05978, 31.22273] }
+    {
+      "id": "tower",
+      "name": "Cairo Tower",
+      "ar": "برج القاهرة",
+      "match": "^Cairo Tower$",
+      "tower": {
+        "height": 187,
+        "radius": 7
+      }
+    },
+    {
+      "id": "museum",
+      "name": "The Egyptian Museum",
+      "ar": "المتحف المصري",
+      "match": "^Egyptian Museum$"
+    },
+    {
+      "id": "tahrir",
+      "name": "Tahrir Square",
+      "ar": "ميدان التحرير",
+      "at": [
+        30.0444,
+        31.2357
+      ]
+    },
+    {
+      "id": "talaat-harb",
+      "name": "Talaat Harb Square",
+      "ar": "ميدان طلعت حرب",
+      "osm": "n96621123"
+    },
+    {
+      "id": "qasr-al-nil",
+      "name": "Qasr al-Nil Bridge",
+      "ar": "كوبري قصر النيل",
+      "match": "^Qasr (El|al)-Nil(e)? Bridge"
+    },
+    {
+      "id": "october",
+      "name": "6th of October Bridge",
+      "ar": "كوبري ٦ أكتوبر",
+      "road": "6th (of )?October"
+    },
+    {
+      "id": "khan",
+      "name": "Khan el-Khalili",
+      "ar": "خان الخليلي",
+      "match": "^Khan (el|al)-Khalili$"
+    },
+    {
+      "id": "azhar",
+      "name": "Al-Azhar Mosque",
+      "ar": "الجامع الأزهر",
+      "match": "^(El|Al)[ -]Azhar Mosque$"
+    },
+    {
+      "id": "hussein",
+      "name": "Al-Hussein Mosque",
+      "ar": "مسجد الحسين",
+      "match": "Hussein Mosque$"
+    },
+    {
+      "id": "zuweila",
+      "name": "Bab Zuweila",
+      "ar": "باب زويلة",
+      "match": "^Bab Zuwe?ila$"
+    },
+    {
+      "id": "sultan-hassan",
+      "name": "Sultan Hassan Mosque",
+      "ar": "مسجد السلطان حسن",
+      "match": "Sultan Hassan"
+    },
+    {
+      "id": "citadel",
+      "name": "The Citadel",
+      "ar": "قلعة صلاح الدين",
+      "match": "Citadel$",
+      "hill": {
+        "at": [
+          30.02902,
+          31.26227
+        ],
+        "rx": 330,
+        "rz": 260,
+        "height": 58
+      }
+    },
+    {
+      "id": "abdeen",
+      "name": "Abdeen Palace",
+      "ar": "قصر عابدين",
+      "match": "^Abdeen Palace"
+    },
+    {
+      "id": "windsor",
+      "name": "The Windsor Hotel",
+      "ar": "فندق وندسور",
+      "match": "^Windsor"
+    },
+    {
+      "id": "garden-city",
+      "name": "Garden City",
+      "ar": "جاردن سيتي",
+      "at": [
+        30.03807,
+        31.23228
+      ]
+    },
+    {
+      "id": "zamalek",
+      "name": "Zamalek",
+      "ar": "الزمالك",
+      "at": [
+        30.05978,
+        31.22273
+      ]
+    }
   ]
 }
