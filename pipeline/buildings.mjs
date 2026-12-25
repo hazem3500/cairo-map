@@ -1,6 +1,8 @@
 // Buildings from OSM outlines and parts, with every height and outline marked with where it came from, then the
 // hand corrections on top.
 
+import { districtRoof } from "./districts.mjs"
+import { paintOf } from "./paint.mjs"
 import { area, centroid, clamp, hash, num, ringOf, simplifyRing } from "./geo.mjs"
 
 const ROOF = { flat: "flat", gabled: "gabled", hipped: "hipped", "half-hipped": "hipped", gambrel: "hipped", mansard: "hipped", pyramidal: "pyramidal", dome: "dome", onion: "onion", skillion: "skillion", round: "round" }
@@ -98,7 +100,7 @@ export function buildBuildings(osm, ctx) {
             minarets.push([cx, cz])
             continue
         }
-        const b = { pts: ring, height, base: num(t.min_height) || 0, levels: num(t["building:levels"]) || 0, roof: ROOF[t["roof:shape"]] ?? "flat", use: useOf(t), outline: "osm", heightFrom, district: districtAt(cx, cz).index, flags: 1, osm: ref(e), ...names(t) }
+        const b = { pts: ring, height, base: num(t.min_height) || 0, levels: num(t["building:levels"]) || 0, roof: ROOF[t["roof:shape"]] ?? "flat", use: useOf(t), outline: "osm", heightFrom, district: districtAt(cx, cz).index, flags: 1, osm: ref(e), paint: paintOf(t), ...names(t) }
         if (apply(b, e) && sane(b)) out.push(b)
     }
 
@@ -115,8 +117,12 @@ export function buildBuildings(osm, ctx) {
         const use = useOf(t)
         let [height, heightFrom] = taggedHeight(t)
         if (!Number.isFinite(height)) [height, heightFrom] = [guessHeight(t, use, d, a, e.id), "guessed"]
-        const b = { pts: ring, height, base: num(t.min_height) || 0, levels: num(t["building:levels"]) || 0, roof: ROOF[t["roof:shape"]] ?? "flat", use, outline: "osm", heightFrom, district: d.index, flags: 0, osm: ref(e), ...names(t) }
-        if (!apply(b, e)) continue
+        const b = { pts: ring, height, base: num(t.min_height) || 0, levels: num(t["building:levels"]) || 0, roof: ROOF[t["roof:shape"]] ?? districtRoof(d, e.id, a, use), use, outline: "osm", heightFrom, district: d.index, flags: 0, osm: ref(e), paint: paintOf(t), ...names(t) }
+        if (!apply(b, e)) {
+            // A building a model replaces keeps its footprint, so nothing is invented where the model stands.
+            if (corr.features.get(b.osm)?.note?.startsWith("replaced by the model")) grid.fill([ring], 1)
+            continue
+        }
         b.height = clamp(b.height, 2.5, 250)
         if (!sane(b)) continue
         out.push(b)

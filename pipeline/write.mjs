@@ -82,7 +82,9 @@ export function writeData(dir, map, meta) {
         far: meta.far,
         farGround: meta.farGround,
         tiles: list,
-        districts: meta.districts.map(({ id, name, ar, style, height }) => ({ id, name, ar, style, height })),
+        districts: meta.districts.map(({ id, name, ar, style, height, era, about, walls, roof, material, sources, border }) => ({
+            id, name, ar, style, height, era, about, walls, roof, material, border: { source: border.source, note: border.note ?? null }, sources: sources.map(s => s.url),
+        })),
         landmarks: map.landmarks,
         stats,
     }

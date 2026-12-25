@@ -10,6 +10,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { area, inside, simplifyRing } from "./geo.mjs"
 import { guessHeight } from "./buildings.mjs"
+import { districtRoof } from "./districts.mjs"
 import { Bit } from "./raster.mjs"
 import { areaCentroid, bounds, halfPlanes, clipHalfPlane, perimeter, ringArea, subtractConvex, triangulate } from "./clip.mjs"
 
@@ -133,7 +134,7 @@ export function buildOpenBuildings(rows, osmBuildings, roads, ctx) {
             const a = ringArea(p)
             if (p.length < 3 || a < MIN_AREA || (2 * a) / perimeter(p) < MIN_THICKNESS || (a < MIN_CUT && a < a0 * 0.9)) return void stat.slivers++
             const d = districtAt(...areaCentroid(p))
-            out.push({ pts: p, height: guessHeight({}, "building", d, a, n * 8 + k + 1), base: 0, levels: 0, roof: "flat", use: "building", outline: "open-buildings", heightFrom: "guessed", district: d.index, flags: 0, osm: null, name: null, nameAr: null })
+            out.push({ pts: p, height: guessHeight({}, "building", d, a, n * 8 + k + 1), base: 0, levels: 0, roof: districtRoof(d, n * 8 + k + 1, a, "building"), use: "building", outline: "open-buildings", heightFrom: "guessed", district: d.index, flags: 0, osm: null, name: null, nameAr: null })
             grid.fill([p], Bit.building)
             stat.kept++
         })

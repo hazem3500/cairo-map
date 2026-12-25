@@ -3,7 +3,7 @@
 // border holds it; a point outside every border takes the district with the nearest border within NEAR metres, else
 // the district with border source "none".
 
-import { inside } from "./geo.mjs"
+import { hash, inside } from "./geo.mjs"
 
 const NEAR = 300
 const CELL = 8
@@ -74,4 +74,13 @@ export function buildDistricts(defs, elements, project) {
         return d
     }
     return { districts, districtAt, report }
+}
+
+/** The roof an untagged small building gets in its district (a pitched roof only on small footprints; big ones stay flat). */
+export function districtRoof(d, id, area, use) {
+    if (use !== "building" || area > 350 || area < 25) return "flat"
+    const r = hash(Math.floor(id) * 7 + 3)
+    let acc = 0
+    for (const [shape, w] of Object.entries(d.roofs ?? {})) if (r < (acc += w)) return shape
+    return "flat"
 }

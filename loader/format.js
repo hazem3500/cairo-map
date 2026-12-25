@@ -4,11 +4,12 @@
 // point as two int16 deltas.
 
 export const MAGIC = 0x31544d43 // "CMT1"
-export const FORMAT = "cairo-map/1.2" // 1.1 adds the ground layer (data/ground.bin), 1.2 the far landmarks (manifest.far); tiles are unchanged, so 1.0 readers still work
+export const FORMAT = "cairo-map/1.3" // 1.1 adds the ground layer (data/ground.bin), 1.2 the far landmarks (manifest.far), 1.3 real district borders, their character in the manifest and per-building paint in the tile header; the record layout is unchanged, so 1.0 readers still work
 
 export const OutlineSource = ["osm", "open-buildings", "by-hand", "filler"]
 export const HeightSource = ["osm-height", "osm-levels", "open-buildings", "by-hand", "guessed"]
 export const Roof = ["flat", "gabled", "hipped", "pyramidal", "dome", "onion", "skillion", "round"]
+export const Material = ["", "brick", "stone", "concrete", "plaster", "glass", "wood", "metal"]
 export const Use = ["building", "worship", "historic", "tower", "civic", "museum", "bridge", "kiosk"]
 export const RoadClass = ["", "motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street", "pedestrian", "service", "footway", "rail"]
 export const AreaType = ["", "grass", "park", "pitch", "cemetery", "rail", "wood", "square", "water", "hill", "bank"]
@@ -116,8 +117,11 @@ export function encodeTile(tile) {
         body.u8(PoleKind.indexOf(p.kind)); body.i32(Math.round(p.x * Q)); body.i32(Math.round(p.z * Q))
         body.i16(Math.round(p.y0 * 10)); body.u16(Math.round(p.y1 * 10)); body.u8(Math.round(p.r * 10))
     }
+    // Colours and materials OSM gives a building (1.3): [index in this tile, wall 0xRRGGBB or -1, roof or -1, Material index]
+    const paint = []
+    tile.buildings.forEach((b, i) => b.paint && paint.push([i, b.paint.wall, b.paint.roof, b.paint.material]))
     const head = new TextEncoder().encode(JSON.stringify({
-        col: tile.col, row: tile.row, strings,
+        col: tile.col, row: tile.row, strings, ...(paint.length ? { paint } : {}),
         count: { buildings: tile.buildings.length, roads: tile.roads.length, areas: tile.areas.length, poles: tile.poles.length },
     }))
     const w = new Writer()
@@ -151,5 +155,6 @@ export function decodeTile(bytes) {
     for (let i = 0; i < head.count.poles; i++) {
         poles.push({ kind: PoleKind[r.u8()], x: r.i32() / Q, z: r.i32() / Q, y0: r.i16() / 10, y1: r.u16() / 10, r: r.u8() / 10 })
     }
+    for (const [i, wall, roof, material] of head.paint ?? []) buildings[i].paint = { wall, roof, material: Material[material] || null }
     return { col: head.col, row: head.row, buildings, roads, areas, poles }
 }

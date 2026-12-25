@@ -9,10 +9,11 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { projection } from "./geo.mjs"
-import { Grid } from "./raster.mjs"
+import { Bit, Grid } from "./raster.mjs"
 import { loadCorrections } from "./corrections.mjs"
 import { buildBuildings } from "./buildings.mjs"
 import { buildAreas, buildRoads, buildWater } from "./network.mjs"
+import { buildDistricts } from "./districts.mjs"
 import { buildFiller } from "./fill.mjs"
 import { buildOpenBuildings, readFootprints } from "./open-buildings.mjs"
 import { buildLandmarks } from "./places.mjs"
@@ -53,16 +54,8 @@ const [x1, z0] = project(area.bbox.north, area.bbox.east)
 const rect = { x0: +x0.toFixed(1), z0: +z0.toFixed(1), x1: +x1.toFixed(1), z1: +z1.toFixed(1) }
 const corr = loadCorrections(path.join(root, "corrections"))
 
-// Districts: nearest seed wins.
-const districts = corr.districts.map((d, index) => ({ ...d, index, xz: d.seeds.map(s => project(...s)) }))
-const districtAt = (x, z) => {
-    let best = districts[0], bd = Infinity
-    for (const d of districts) for (const [sx, sz] of d.xz) {
-        const dd = (x - sx) ** 2 + (z - sz) ** 2
-        if (dd < bd) [bd, best] = [dd, d]
-    }
-    return best
-}
+// Districts: real borders (pipeline/districts.mjs).
+const { districts, districtAt, report: districtReport } = buildDistricts(corr.districts, osm.districts, project)
 
 const ctx = { project, unproject, rect, corr, districtAt, grid: new Grid(rect, 2), gaps: { noMinaret: [], landmarks: [] } }
 const { water, banks } = buildWater(osm, ctx)
@@ -73,6 +66,7 @@ const obLock = JSON.parse(fs.readFileSync(path.join(here, "open-buildings.lock.j
 ctx.clear = corr.models.map(m => clearRing(m, project)).filter(Boolean)
 const open = buildOpenBuildings(readFootprints(root, obLock), bld.buildings, net.roads, ctx)
 console.log(`Open Buildings: ${open.stat.kept} footprints added of ${open.stat.read} (${open.stat.onOsm} on OSM buildings, ${open.stat.onWater} in water, ${open.stat.inPark} in parks, ${open.stat.slivers} slivers dropped, ${open.stat.cutBack} cut back from buildings or streets)`)
+for (const ring of ctx.clear) ctx.grid.fill([ring], Bit.building) // nothing invented under a hand-built model
 const filler = buildFiller(net.roads, ctx)
 const places = buildLandmarks(osm, net.roads, ctx)
 
@@ -84,6 +78,10 @@ const check = checkHeights(real, grid, { toUtm, districts })
 const raised = applyHeights(real, grid, toUtm)
 console.log(`Open Buildings heights: ${raised.set} of ${raised.tried} guessed heights read from the raster (${raised.noSignal} with no building seen, ${raised.saturated} at its cap)`)
 const buildings = [...real, ...filler]
+for (const d of districts) {
+    const mine = buildings.filter(b => b.district === d.index)
+    console.log(`District ${d.id}: ${d.border.source === "none" ? "no border (the rest)" : `border from ${d.border.source === "osm" ? `${d.parts.length} OSM polygons` : "a hand-drawn ring"}`}, ${mine.length} buildings (${mine.filter(b => b.outline === "filler").length} invented)`)
+}
 const ground = buildGround(readDsm(root, JSON.parse(fs.readFileSync(path.join(here, "ground.lock.json"), "utf8"))), { rect, unproject, river: water.filter(w => !w.osm).map(w => w.pts), origin: project(area.origin.lat, area.origin.lon), plateaus: corr.plateaus.map(p => ({ ...p, ring: p.ring.map(q => project(...q)) })) })
 ground.waterLevel = Math.round(ground.waterLevel * 100) / 100
 ground.bankLevel = Math.round(ground.bankLevel * 100) / 100

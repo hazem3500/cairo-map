@@ -3,11 +3,11 @@
 // footprints. The street fronts come from OSM; the blocks themselves are invented.
 
 import { rng } from "./geo.mjs"
+import { districtRoof } from "./districts.mjs"
 import { Bit } from "./raster.mjs"
 
 const FILL = new Set(["primary", "secondary", "tertiary", "unclassified", "residential", "living_street", "pedestrian"])
 const ORDER = [...FILL]
-const TIGHT = new Set(["islamic", "sayyida", "bulaq"])
 
 export function buildFiller(roads, ctx) {
     const { grid, districtAt } = ctx
@@ -36,7 +36,7 @@ export function buildFiller(roads, ctx) {
                     if (mid > L - 2) break
                     t += w
                     if (rnd() > d.fill) continue
-                    const tight = TIGHT.has(d.id)
+                    const tight = !!d.tight
                     const front = road.half + (road.half < 5 ? 0.6 : 1.6)
                     const qx = side > 0 ? ux : -ux, qz = side > 0 ? uz : -uz
                     const px = -qz, pz = qx
@@ -57,7 +57,7 @@ export function buildFiller(roads, ctx) {
                         const [lo, hi] = d.height
                         let h = lo + (hi - lo) * rnd()
                         if (row === 1) h *= 0.85
-                        out.push({ pts, height: h, base: 0, levels: 0, roof: "flat", use: "building", outline: "filler", heightFrom: "guessed", district: d.index, flags: 0, osm: null, name: null, nameAr: null, street: road })
+                        out.push({ pts, height: h, base: 0, levels: 0, roof: districtRoof(d, cx * 7 + cz, w * depth, "building"), use: "building", outline: "filler", heightFrom: "guessed", district: d.index, flags: 0, osm: null, name: null, nameAr: null, street: road })
                     }
                 }
             }
