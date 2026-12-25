@@ -1,19 +1,19 @@
 {
-  "total": 23201,
-  "realOutlines": 10166,
+  "total": 49912,
+  "realOutlines": 46849,
   "realHeights": 312,
-  "invented": 13035,
+  "invented": 3063,
   "outline": {
     "osm": 10166,
-    "open-buildings": 0,
+    "open-buildings": 36683,
     "by-hand": 0,
-    "filler": 13035
+    "filler": 3063
   },
   "height": {
     "osm-height": 79,
     "osm-levels": 233,
     "open-buildings": 0,
     "by-hand": 0,
-    "guessed": 22889
+    "guessed": 49600
   }
 }

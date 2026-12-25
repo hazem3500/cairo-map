@@ -2,7 +2,7 @@
  "format": "cairo-map/1",
  "name": "Central Cairo",
  "about": "About 5.6 by 5.1 km around Tahrir Square: Downtown, Garden City, Zamalek, Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo to the Citadel, and the Dokki bank.",
- "credit": "© OpenStreetMap contributors",
+ "credit": "© OpenStreetMap contributors · Open Buildings by Google",
  "licence": {
   "data": "ODbL-1.0",
   "url": "https://www.openstreetmap.org/copyright",
@@ -42,232 +42,232 @@
    "col": -1,
    "row": -1,
    "file": "tiles/-1_-1.bin",
-   "bytes": 32563,
-   "buildings": 192
+   "bytes": 42277,
+   "buildings": 393
   },
   {
    "col": -1,
    "row": -2,
    "file": "tiles/-1_-2.bin",
-   "bytes": 110295,
-   "buildings": 1530
+   "bytes": 157691,
+   "buildings": 2462
   },
   {
    "col": -1,
    "row": -3,
    "file": "tiles/-1_-3.bin",
-   "bytes": 46271,
-   "buildings": 503
+   "bytes": 89284,
+   "buildings": 1353
   },
   {
    "col": -1,
    "row": 0,
    "file": "tiles/-1_0.bin",
-   "bytes": 32062,
-   "buildings": 299
+   "bytes": 40072,
+   "buildings": 460
   },
   {
    "col": -1,
    "row": 1,
    "file": "tiles/-1_1.bin",
-   "bytes": 60889,
-   "buildings": 696
+   "bytes": 71189,
+   "buildings": 904
   },
   {
    "col": -1,
    "row": 2,
    "file": "tiles/-1_2.bin",
-   "bytes": 15230,
-   "buildings": 196
+   "bytes": 26982,
+   "buildings": 412
   },
   {
    "col": -2,
    "row": -1,
    "file": "tiles/-2_-1.bin",
-   "bytes": 29431,
-   "buildings": 292
+   "bytes": 34959,
+   "buildings": 406
   },
   {
    "col": -2,
    "row": -2,
    "file": "tiles/-2_-2.bin",
-   "bytes": 40334,
-   "buildings": 431
+   "bytes": 56752,
+   "buildings": 754
   },
   {
    "col": -2,
    "row": -3,
    "file": "tiles/-2_-3.bin",
-   "bytes": 37582,
-   "buildings": 480
+   "bytes": 54338,
+   "buildings": 802
   },
   {
    "col": -2,
    "row": 0,
    "file": "tiles/-2_0.bin",
-   "bytes": 38494,
-   "buildings": 465
+   "bytes": 51418,
+   "buildings": 727
   },
   {
    "col": -2,
    "row": 1,
    "file": "tiles/-2_1.bin",
-   "bytes": 25507,
-   "buildings": 299
+   "bytes": 38595,
+   "buildings": 551
   },
   {
    "col": -2,
    "row": 2,
    "file": "tiles/-2_2.bin",
-   "bytes": 7178,
-   "buildings": 86
+   "bytes": 14805,
+   "buildings": 235
   },
   {
    "col": -3,
    "row": -1,
    "file": "tiles/-3_-1.bin",
-   "bytes": 34915,
-   "buildings": 513
+   "bytes": 39107,
+   "buildings": 599
   },
   {
    "col": -3,
    "row": -2,
    "file": "tiles/-3_-2.bin",
-   "bytes": 30148,
-   "buildings": 423
+   "bytes": 35288,
+   "buildings": 527
   },
   {
    "col": -3,
    "row": -3,
    "file": "tiles/-3_-3.bin",
-   "bytes": 37848,
-   "buildings": 493
+   "bytes": 46790,
+   "buildings": 668
   },
   {
    "col": -3,
    "row": 0,
    "file": "tiles/-3_0.bin",
-   "bytes": 45500,
-   "buildings": 599
+   "bytes": 56342,
+   "buildings": 806
   },
   {
    "col": -3,
    "row": 1,
    "file": "tiles/-3_1.bin",
-   "bytes": 17231,
-   "buildings": 174
+   "bytes": 30265,
+   "buildings": 423
   },
   {
    "col": -3,
    "row": 2,
    "file": "tiles/-3_2.bin",
-   "bytes": 6713,
-   "buildings": 37
+   "bytes": 8301,
+   "buildings": 71
   },
   {
    "col": 0,
    "row": -1,
    "file": "tiles/0_-1.bin",
-   "bytes": 62565,
-   "buildings": 770
+   "bytes": 81118,
+   "buildings": 1114
   },
   {
    "col": 0,
    "row": -2,
    "file": "tiles/0_-2.bin",
-   "bytes": 85521,
-   "buildings": 1150
+   "bytes": 124829,
+   "buildings": 1908
   },
   {
    "col": 0,
    "row": -3,
    "file": "tiles/0_-3.bin",
-   "bytes": 59689,
-   "buildings": 730
+   "bytes": 131074,
+   "buildings": 2118
   },
   {
    "col": 0,
    "row": 0,
    "file": "tiles/0_0.bin",
-   "bytes": 61774,
-   "buildings": 670
+   "bytes": 126623,
+   "buildings": 1918
   },
   {
    "col": 0,
    "row": 1,
    "file": "tiles/0_1.bin",
-   "bytes": 88498,
-   "buildings": 1093
+   "bytes": 158488,
+   "buildings": 2440
   },
   {
    "col": 0,
    "row": 2,
    "file": "tiles/0_2.bin",
-   "bytes": 30241,
-   "buildings": 442
+   "bytes": 36775,
+   "buildings": 569
   },
   {
    "col": 1,
    "row": -1,
    "file": "tiles/1_-1.bin",
-   "bytes": 86025,
-   "buildings": 926
+   "bytes": 157330,
+   "buildings": 2236
   },
   {
    "col": 1,
    "row": -2,
    "file": "tiles/1_-2.bin",
-   "bytes": 92308,
-   "buildings": 1080
+   "bytes": 185530,
+   "buildings": 2861
   },
   {
    "col": 1,
    "row": -3,
    "file": "tiles/1_-3.bin",
-   "bytes": 46206,
-   "buildings": 402
+   "bytes": 110489,
+   "buildings": 1703
   },
   {
    "col": 1,
    "row": 0,
    "file": "tiles/1_0.bin",
-   "bytes": 80494,
-   "buildings": 1011
+   "bytes": 174414,
+   "buildings": 2745
   },
   {
    "col": 1,
    "row": 1,
    "file": "tiles/1_1.bin",
-   "bytes": 83120,
-   "buildings": 933
+   "bytes": 196809,
+   "buildings": 3093
   },
   {
    "col": 1,
    "row": 2,
    "file": "tiles/1_2.bin",
-   "bytes": 23311,
-   "buildings": 311
+   "bytes": 50815,
+   "buildings": 795
   },
   {
    "col": 2,
    "row": -1,
    "file": "tiles/2_-1.bin",
-   "bytes": 125256,
-   "buildings": 1633
+   "bytes": 212562,
+   "buildings": 3244
   },
   {
    "col": 2,
    "row": -2,
    "file": "tiles/2_-2.bin",
-   "bytes": 89402,
-   "buildings": 1111
+   "bytes": 196432,
+   "buildings": 3174
   },
   {
    "col": 2,
    "row": -3,
    "file": "tiles/2_-3.bin",
-   "bytes": 53260,
-   "buildings": 635
+   "bytes": 106359,
+   "buildings": 1612
   },
   {
    "col": 2,
@@ -280,57 +280,64 @@
    "col": 2,
    "row": 0,
    "file": "tiles/2_0.bin",
-   "bytes": 107691,
-   "buildings": 1384
+   "bytes": 177137,
+   "buildings": 2695
   },
   {
    "col": 2,
    "row": 1,
    "file": "tiles/2_1.bin",
-   "bytes": 70892,
-   "buildings": 580
+   "bytes": 109779,
+   "buildings": 1341
   },
   {
    "col": 2,
    "row": 2,
    "file": "tiles/2_2.bin",
-   "bytes": 9468,
-   "buildings": 75
+   "bytes": 22727,
+   "buildings": 340
   },
   {
    "col": 3,
    "row": -1,
    "file": "tiles/3_-1.bin",
-   "bytes": 14357,
-   "buildings": 186
+   "bytes": 21197,
+   "buildings": 318
   },
   {
    "col": 3,
    "row": -2,
    "file": "tiles/3_-2.bin",
-   "bytes": 6829,
-   "buildings": 89
+   "bytes": 34024,
+   "buildings": 656
   },
   {
    "col": 3,
    "row": -3,
    "file": "tiles/3_-3.bin",
-   "bytes": 7448,
-   "buildings": 75
+   "bytes": 16009,
+   "buildings": 239
   },
   {
    "col": 3,
    "row": 0,
    "file": "tiles/3_0.bin",
-   "bytes": 16749,
-   "buildings": 310
+   "bytes": 16979,
+   "buildings": 315
   },
   {
    "col": 3,
    "row": 1,
    "file": "tiles/3_1.bin",
-   "bytes": 4818,
-   "buildings": 48
+   "bytes": 6090,
+   "buildings": 68
+  },
+  {
+   "col": 3,
+   "row": 2,
+   "file": "tiles/3_2.bin",
+   "bytes": 540,
+   "buildings": 8
   }
  ],
  "districts": [
@@ -598,22 +605,22 @@
   }
  ],
  "stats": {
-  "total": 23201,
-  "realOutlines": 10166,
+  "total": 49912,
+  "realOutlines": 46849,
   "realHeights": 312,
-  "invented": 13035,
+  "invented": 3063,
   "outline": {
    "osm": 10166,
-   "open-buildings": 0,
+   "open-buildings": 36683,
    "by-hand": 0,
-   "filler": 13035
+   "filler": 3063
   },
   "height": {
    "osm-height": 79,
    "osm-levels": 233,
    "open-buildings": 0,
    "by-hand": 0,
-   "guessed": 22889
+   "guessed": 49600
   }
  }
 }
