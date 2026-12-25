@@ -7,7 +7,7 @@ const link = ref => `[${ref}](https://www.openstreetmap.org/${{ n: "node", w: "w
 const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : "–")
 
 export function writeGaps(file, map, g) {
-    const real = map.buildings.filter(b => b.outline !== "filler" && !(b.flags & 1))
+    const real = map.buildings.filter(b => (b.outline === "osm" || b.outline === "by-hand") && !(b.flags & 1))
     const lines = [
         "# What OpenStreetMap is missing here",
         "",

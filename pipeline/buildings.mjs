@@ -42,7 +42,7 @@ function taggedHeight(t) {
 }
 
 /** The district guess for a footprint that OSM has no height for. */
-function guessHeight(t, use, d, a, id) {
+export function guessHeight(t, use, d, a, id) {
     const r = hash(id)
     if (use === "worship") return 11 + r * 7
     if (use === "museum") return 16 + r * 6

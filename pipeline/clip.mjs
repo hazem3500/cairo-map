@@ -49,19 +49,29 @@ export function triangulate(ring) {
     if (area(ring) < 0) idx.reverse()
     const tris = []
     const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-    let guard = idx.length * idx.length
-    while (idx.length > 3 && guard-- > 0) {
-        let cut = false
-        for (let k = 0; k < idx.length; k++) {
-            const a = ring[idx[(k + idx.length - 1) % idx.length]], b = ring[idx[k]], c = ring[idx[(k + 1) % idx.length]]
-            if (cross(a, b, c) <= 1e-9) continue
-            if (idx.some(j => ring[j] !== a && ring[j] !== b && ring[j] !== c && cross(a, b, ring[j]) >= 0 && cross(b, c, ring[j]) >= 0 && cross(c, a, ring[j]) >= 0)) continue
-            tris.push([a, b, c])
-            idx.splice(k, 1)
-            cut = true
-            break
+    // An ear is a convex corner with no other vertex inside it. Rings with spikes and touching points have no ear by
+    // the strict rule, so a second pass lets vertices that only touch the triangle's edge through.
+    const ear = (k, slack) => {
+        const a = ring[idx[(k + idx.length - 1) % idx.length]], b = ring[idx[k]], c = ring[idx[(k + 1) % idx.length]]
+        if (cross(a, b, c) <= 1e-9) return null
+        const hit = j => {
+            const p = ring[j]
+            if (p === a || p === b || p === c || (p[0] === a[0] && p[1] === a[1]) || (p[0] === b[0] && p[1] === b[1]) || (p[0] === c[0] && p[1] === c[1])) return false
+            return cross(a, b, p) >= slack && cross(b, c, p) >= slack && cross(c, a, p) >= slack
         }
-        if (!cut) idx.splice(0, 1) // a self-touching ring: drop a point rather than loop
+        return idx.some(hit) ? null : [a, b, c]
+    }
+    while (idx.length > 3) {
+        let cut = -1, tri = null
+        for (const slack of [0, 1e-6]) {
+            for (let k = 0; k < idx.length && !tri; k++) if ((tri = ear(k, slack))) cut = k
+            if (tri) break
+        }
+        if (!tri) idx.splice(0, 1) // a self-crossing ring: drop a point rather than loop
+        else {
+            tris.push(tri)
+            idx.splice(cut, 1)
+        }
     }
     if (idx.length === 3) tris.push(idx.map(j => ring[j]))
     return tris
