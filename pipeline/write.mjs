@@ -60,7 +60,7 @@ export function writeData(dir, map, meta) {
         version: meta.version,
         name: meta.area.name,
         about: meta.area.about,
-        credit: "© OpenStreetMap contributors",
+        credit: "© OpenStreetMap contributors · Open Buildings by Google",
         licence: { data: "ODbL-1.0", url: "https://www.openstreetmap.org/copyright", code: "MIT" },
         osmDate: meta.area.osmDate,
         origin: meta.area.origin,
@@ -101,11 +101,11 @@ export function updateReadme(file, stats, date) {
         "<!-- stats:start (written by npm run build, don't edit by hand) -->",
         `| Of ${s.total.toLocaleString("en")} buildings | Count | Share |`,
         "| --- | ---: | ---: |",
-        `| Real outlines (OpenStreetMap or added by hand) | ${s.realOutlines.toLocaleString("en")} | ${pct(s.realOutlines, s.total)} |`,
+        `| Real outlines (OpenStreetMap, Open Buildings or added by hand) | ${s.realOutlines.toLocaleString("en")} | ${pct(s.realOutlines, s.total)} |`,
         `| Real heights (a mapped height or floor count, or set by hand) | ${s.realHeights.toLocaleString("en")} | ${pct(s.realHeights, s.total)} |`,
         `| Invented (filler blocks along real streets) | ${s.invented.toLocaleString("en")} | ${pct(s.invented, s.total)} |`,
         "",
-        `OpenStreetMap as of ${date.slice(0, 10)}. Every building in the tiles says where its outline and its height came from.`,
+        `OpenStreetMap as of ${date.slice(0, 10)}, Open Buildings v3. Every building in the tiles says where its outline and its height came from.`,
         "<!-- stats:end -->",
     ].join("\n")
     const text = fs.readFileSync(file, "utf8")

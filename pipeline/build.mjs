@@ -14,6 +14,7 @@ import { loadCorrections } from "./corrections.mjs"
 import { buildBuildings } from "./buildings.mjs"
 import { buildAreas, buildRoads, buildWater } from "./network.mjs"
 import { buildFiller } from "./fill.mjs"
+import { buildOpenBuildings, readFootprints } from "./open-buildings.mjs"
 import { buildLandmarks, liftOntoHills } from "./places.mjs"
 import { updateReadme, writeData } from "./write.mjs"
 import { writeGaps } from "./gaps.mjs"
@@ -63,6 +64,9 @@ const { water, banks } = buildWater(osm, ctx)
 const areas = buildAreas(osm, ctx)
 const net = buildRoads(osm, ctx)
 const bld = buildBuildings(osm, ctx)
+const obLock = JSON.parse(fs.readFileSync(path.join(here, "open-buildings.lock.json"), "utf8"))
+const open = buildOpenBuildings(readFootprints(root, obLock), bld.buildings, net.roads, ctx)
+console.log(`Open Buildings: ${open.stat.kept} footprints added of ${open.stat.read} (${open.stat.onOsm} on OSM buildings, ${open.stat.onWater} in water, ${open.stat.inPark} in parks, ${open.stat.slivers} slivers dropped, ${open.stat.cutBack} cut back from buildings or streets)`)
 const filler = buildFiller(net.roads, ctx)
 const places = buildLandmarks(osm, net.roads, ctx)
 
@@ -70,7 +74,7 @@ const places = buildLandmarks(osm, net.roads, ctx)
 const towers = places.poles.filter(p => p.kind === "tower")
 const nearTower = b => b.height > 100 && towers.some(t => Math.hypot(centroid(b.pts)[0] - t.x, centroid(b.pts)[1] - t.z) < t.r * 3)
 const poles = [...net.poles, ...bld.poles, ...places.poles]
-const buildings = liftOntoHills(places.hills, [...bld.buildings.filter(b => !nearTower(b)), ...filler], poles)
+const buildings = liftOntoHills(places.hills, [...bld.buildings.filter(b => !nearTower(b)), ...open.buildings, ...filler], poles)
 
 if (gaps.slips.length) console.warn(`  ${gaps.slips.length} OSM buildings have min_height at or above height; read as the part's own height (listed in docs/osm-gaps.md)`)
 for (const id of corr.features.keys()) if (!corr.used.has(id)) console.warn(`  correction for ${id} matched nothing in this area`)
