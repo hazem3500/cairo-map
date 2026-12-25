@@ -30,6 +30,10 @@
     "places": {
       "sha256": "b9ded438a01e1242434222e90a9a20e19b151f274aaada7bd88f033412c35bd1",
       "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(nwr[\"name\"][\"tourism\"~\"^(attraction|museum|hotel|viewpoint)$\"];nwr[\"name\"][\"historic\"];nwr[\"name\"][\"amenity\"=\"place_of_worship\"];nwr[\"place\"~\"^(suburb|neighbourhood|quarter|square|island)$\"];nwr[\"name\"][\"man_made\"=\"tower\"];nwr[\"name\"][\"railway\"=\"station\"];);out center tags;"
+    },
+    "districts": {
+      "sha256": "9a2bdcc89e944471f010114f2243c5ffdc1363a32243cac289f37001c7473617",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(way[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"];relation[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"];);out geom(30.024,31.21,30.07,31.268);"
     }
   }
 }
