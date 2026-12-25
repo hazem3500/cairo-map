@@ -1,0 +1,145 @@
+// Layers are a few centimetres to decimetres apart so they don't flicker; use a renderer with
+// logarithmicDepthBuffer when the camera sees kilometres. Builds the three.js objects for one decoded tile or the base layer, with a default warm-afternoon palette.
+
+import * as THREE from "three"
+import { Mesher, footprintArea } from "./mesh.js"
+
+const rgb = hex => [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255]
+
+export const defaultPalette = {
+    style: {
+        khedivial: 0xe6d3b1, brick: 0xb9704f, plaster: 0xd8b98c, modern: 0xa9b4b8, villa: 0xefe5d2,
+        stone: 0xd9c29a, deco: 0xe8cfb8, museum: 0xc96f4a,
+    },
+    use: { worship: 0xeadbc0, historic: 0xd3b98d, museum: 0xc96f4a, tower: 0x9fb0b8 },
+    roof: 0xc9b597,
+    dome: 0xb7a27f,
+    road: { motorway: 0x5a5753, trunk: 0x5f5b56, primary: 0x67625c, secondary: 0x6c6760, footway: 0x9a8c78, rail: 0x6e6155, other: 0x74706a },
+    deck: 0x8f8679,
+    area: { grass: 0x9aa86a, park: 0x7f9a55, pitch: 0x8fa45f, cemetery: 0xb4a585, rail: 0x8d7e6c, wood: 0x6f8a4b, square: 0xcab79a, water: 0x3f7f8f, hill: 0xc6a77a, bank: 0x8d7f63 },
+    pole: { minaret: 0xefe3cc, lamp: 0x4a4744, pier: 0x9b8f80, tower: 0xd9cdb5, mast: 0x777777, tree: 0x5e7a3c },
+    ground: 0xd2bf9c,
+    /** Colours when showing where heights came from. */
+    source: { real: 0x5ba870, guessed: 0xe0a33a, filler: 0xd2553f },
+}
+
+const vary = (col, t, amount = 0.08) => col.map(v => Math.min(1, v * (1 - amount + 2 * amount * t)))
+const hash = n => {
+    let x = (n | 0) ^ 0x9e3779b9
+    x = Math.imul(x ^ (x >>> 16), 0x85ebca6b)
+    x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35)
+    return ((x ^ (x >>> 16)) >>> 0) / 4294967296
+}
+
+function roofSteps(shape, rise) {
+    switch (shape) {
+        case "pyramidal": return [[0, rise]]
+        case "hipped": case "gabled": return [[0.35, rise * 0.9], [0, rise]]
+        case "dome": case "round": return [0.38, 0.71, 0.92, 1].map(f => [Math.cos(Math.asin(f)), rise * f]).concat([[0, rise]])
+        case "onion": return [[1.12, rise * 0.18], [1.08, rise * 0.4], [0.75, rise * 0.65], [0.3, rise * 0.85], [0, rise]]
+        default: return null
+    }
+}
+
+/**
+ * @param tile decoded tile (see format.js)
+ * @param manifest the map's manifest (for district styles)
+ * @param opts { palette, showFiller, colourBySource }
+ */
+export function buildTile(tile, manifest, opts = {}) {
+    const pal = opts.palette ?? defaultPalette
+    const group = new THREE.Group()
+    group.name = `tile ${tile.col}_${tile.row}`
+    const walls = new Mesher(), ground = new Mesher(), poles = new Mesher()
+    const ranges = []
+
+    for (const a of tile.areas) {
+        const col = rgb(pal.area[a.type] ?? pal.area.square)
+        if (a.line) ground.ribbon(a.pts, a.type === "rail" ? 2.2 : 0.8, 0.12, col)
+        else ground.cap(a.pts, a.type === "square" ? 0.1 : 0.05, col)
+    }
+    for (const r of tile.roads) {
+        const col = rgb(pal.road[r.cls] ?? pal.road.other)
+        if (r.deck) {
+            ground.ribbon(r.pts, r.half + 1, r.deck, rgb(pal.deck))
+            ground.ribbon(r.pts, r.half, r.deck + 0.05, col)
+        } else ground.ribbon(r.pts, r.half, r.cls === "footway" ? 0.16 : 0.2 + r.half * 0.01, col)
+    }
+
+    const sourceCol = b => rgb(b.outline === "filler" ? pal.source.filler : b.heightFrom === "guessed" ? pal.source.guessed : pal.source.real)
+    for (const b of tile.buildings) {
+        if (b.outline === "filler" && opts.showFiller === false) continue
+        const start = walls.triangles
+        const style = manifest.districts[b.district]?.style ?? "plaster"
+        const t = hash((b.osm ? Number(b.osm.slice(1)) : 0) ^ Math.round(b.pts[0] * 10))
+        const base = opts.colourBySource ? sourceCol(b) : rgb(pal.use[b.use] ?? pal.style[style] ?? pal.style.plaster)
+        const col = vary(base, t)
+        const steps = roofSteps(b.roof, 0)
+        let top = b.height
+        let rise = 0
+        if (steps) {
+            const r = Math.sqrt(footprintArea(b.pts) / Math.PI)
+            rise = Math.min(b.roof === "dome" || b.roof === "onion" || b.roof === "round" ? r : r * 0.5, (b.height - b.base) * 0.6)
+            top = b.height - rise
+        }
+        walls.walls(b.pts, b.base, top, col, b.base > 0 ? 0.9 : 0.72)
+        if (steps) walls.shrinkRoof(b.pts, top, roofSteps(b.roof, rise), vary(rgb(b.roof === "dome" || b.roof === "onion" ? pal.dome : pal.roof), t))
+        else walls.cap(b.pts, top, vary(opts.colourBySource ? base : rgb(pal.roof), t, 0.06))
+        ranges.push({ end: walls.triangles, building: b, start })
+    }
+
+    for (const p of tile.poles) {
+        const col = rgb(pal.pole[p.kind] ?? pal.pole.mast)
+        if (p.kind === "minaret") {
+            const shaft = p.y1 - p.y0
+            poles.cylinder(p.x, p.z, p.r, p.r * 0.8, p.y0, p.y0 + shaft * 0.62, col, 8)
+            poles.cylinder(p.x, p.z, p.r * 1.25, p.r * 1.25, p.y0 + shaft * 0.62, p.y0 + shaft * 0.66, col, 8, 0.9)
+            poles.cylinder(p.x, p.z, p.r * 0.7, p.r * 0.55, p.y0 + shaft * 0.66, p.y0 + shaft * 0.9, col, 8)
+            poles.cylinder(p.x, p.z, p.r * 0.6, 0, p.y0 + shaft * 0.9, p.y1, col, 8, 0.95)
+        } else if (p.kind === "tower") {
+            // The Cairo Tower: a lattice shaft that narrows, the lotus crown, and its mast.
+            const h = p.y1 - p.y0
+            poles.cylinder(p.x, p.z, p.r * 1.5, p.r, p.y0, p.y0 + h * 0.08, col, 16)
+            poles.cylinder(p.x, p.z, p.r, p.r * 0.72, p.y0 + h * 0.08, p.y0 + h * 0.78, col, 16)
+            poles.cylinder(p.x, p.z, p.r * 0.72, p.r * 1.6, p.y0 + h * 0.78, p.y0 + h * 0.86, col, 16, 0.95)
+            poles.cylinder(p.x, p.z, p.r * 1.6, p.r * 1.3, p.y0 + h * 0.86, p.y0 + h * 0.91, col, 16, 0.95)
+            poles.cylinder(p.x, p.z, 0.8, 0.3, p.y0 + h * 0.91, p.y1 + 12, rgb(pal.pole.mast), 6, 1)
+        } else poles.cylinder(p.x, p.z, p.r, p.r, p.y0, p.y1, col, p.kind === "lamp" ? 4 : 8)
+    }
+
+    const mat = new THREE.MeshLambertMaterial({ vertexColors: true })
+    const add = (m, name, cast) => {
+        if (!m.triangles) return null
+        const mesh = new THREE.Mesh(m.geometry(), mat)
+        mesh.name = name
+        mesh.castShadow = cast
+        mesh.receiveShadow = true
+        group.add(mesh)
+        return mesh
+    }
+    add(ground, "ground", false)
+    const bm = add(walls, "buildings", true)
+    if (bm) bm.userData.ranges = ranges
+    add(poles, "poles", true)
+    return group
+}
+
+/** The base layer: the land, the Nile, its banks and the hills. */
+export function buildBase(base, manifest, opts = {}) {
+    const pal = opts.palette ?? defaultPalette
+    const m = new Mesher()
+    const { x0, z0, x1, z1 } = manifest.rect
+    m.cap([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], -0.6, rgb(pal.ground))
+    for (const a of base.areas) {
+        if (a.type === "water") m.cap(a.pts, -0.3, rgb(pal.area.water))
+        else if (a.type === "bank") m.ribbon(a.pts, 1.5, -0.1, rgb(pal.area.bank))
+        else if (a.type === "hill") {
+            m.walls(a.pts, -0.6, a.height, rgb(pal.area.hill), 0.8)
+            m.cap(a.pts, a.height, rgb(pal.area.hill))
+        }
+    }
+    const mesh = new THREE.Mesh(m.geometry(), new THREE.MeshLambertMaterial({ vertexColors: true }))
+    mesh.name = "base"
+    mesh.receiveShadow = true
+    return mesh
+}
