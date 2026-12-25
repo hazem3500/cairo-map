@@ -14,10 +14,12 @@ import { decodeTile } from "./format.js"
 import { buildBase, buildTile, defaultPalette } from "./tile.js"
 import { decodeGround } from "./ground.js"
 import { buildModel } from "./model.js"
+import { buildFarLandmarks, hazeAt } from "./far.js"
 
 export { decodeTile, encodeTile, FORMAT } from "./format.js"
 export { buildTile, buildBase, defaultPalette } from "./tile.js"
 export { buildModel } from "./model.js"
+export { buildFarLandmarks, hazeAt } from "./far.js"
 export { buildGeometry } from "./model-geometry.js"
 export { checkModel } from "./model-check.js"
 export { CREDIT, GROUND_NOTICE, Ground, decodeGround, encodeGround } from "./ground.js"
@@ -29,6 +31,7 @@ export class CairoMap extends THREE.Group {
      *   invented filler blocks (default true); colourBySource: colour buildings by where their height came from;
      *   palette: colours (see defaultPalette); ground: false to ignore the ground layer and lie everything flat;
      *   models: false to skip the hand-built models (the Citadel; what they replace stays out of the tiles either way);
+     *   far: false to skip the far landmarks (the Giza pyramids); haze: the sky colour they fade into (default 0xe9d9bd);
      *   fetch: a fetch function
      */
     static async load(url, opts = {}) {
@@ -44,6 +47,7 @@ export class CairoMap extends THREE.Group {
         }
         map.add(buildBase(base, manifest, map.opts))
         if (opts.models !== false) await map.#loadModels(f)
+        if (opts.far !== false) await map.#loadFar(f)
         return map
     }
 
@@ -64,6 +68,7 @@ export class CairoMap extends THREE.Group {
         const p = new THREE.Vector3()
         camera.getWorldPosition(p)
         this.worldToLocal(p)
+        this.far?.update(p)
         // Look a little ahead of the camera, and further when it flies high.
         const reach = this.opts.radius + Math.max(0, p.y) * 1.5
         for (const t of this.manifest.tiles) {
@@ -96,6 +101,14 @@ export class CairoMap extends THREE.Group {
             this.add(group)
             this.models.set(m.id, group)
         }))
+    }
+
+    /** The far landmarks in manifest.far (outside the tiles), hazed toward the sky colour the further the camera is. */
+    async #loadFar(f) {
+        const far = await buildFarLandmarks(this.manifest, async file => (await f(new URL(file, this.url))).json(), this.opts.haze ?? 0xe9d9bd)
+        if (!far) return
+        this.far = far
+        this.add(far.group)
     }
 
     async #load(key, t) {

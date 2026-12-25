@@ -138,6 +138,9 @@ const boxRings = ({ size: [w, h, d], bevel = 0 }) => {
 /** Ribs: the radius swells by `depth` (a fraction of it) in `ribs` evenly spaced ridges around a full turn. */
 const ribbed = (pts, ribs, depth) => (ribs ? pts.map(([x, z]) => { const k = 1 + depth * (0.5 + 0.5 * Math.cos(ribs * Math.atan2(x, -z))); return [x * k, z * k] }) : pts)
 
+/** A rectangle narrowing to a smaller one: pyramids, with their missing capstone. `top` is [w, d] at the height `h`. */
+const frustumRings = ({ size: [w, d], top: [tw, td], h }) => ({ rings: [lift(chamfered(w, d, 0), 0), lift(chamfered(tw, td, 0), h)], smooth: false, caps: [[0, false], [1, true]] })
+
 const latheRings = ({ profile, seg = 16, sweep = [0, 360], smooth = "around", ribs = 0, ribDepth = 0.02 }) => ({
     rings: profile.map(([r, y]) => lift(ribbed(circle(r, seg, ...sweep), ribs, ribDepth), y)),
     smooth,
@@ -163,6 +166,7 @@ const archRings = ({ span, thick, depth, pointed = 0, seg = 10 }) => {
 
 const KINDS = {
     box: boxRings,
+    frustum: frustumRings,
     cyl: ({ r, rTop = r, h, seg = 16, sweep }) => latheRings({ profile: [[r, 0], [rTop, h]], seg, sweep }),
     lathe: latheRings,
     dome: ({ r, rise, seg = 24, steps = 8, sweep, ribs, ribDepth }) =>

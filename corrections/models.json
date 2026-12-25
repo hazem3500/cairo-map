@@ -1,5 +1,5 @@
 {
-  "about": "Hand-built 3D models that replace what OpenStreetMap has for the same place. Each entry names a parts file under models/ (see docs/MODELLING.md and docs/FORMAT.md), where the model's origin goes (at: latitude, longitude), which way its +z axis points (heading: compass degrees), and the OpenStreetMap elements it replaces: those are dropped from the tiles when the map is built, so nothing is drawn twice. `clear` is a rectangle in the model's own frame (x and z, metres): Open Buildings footprints whose middle falls inside it are dropped too, because they would otherwise fill the place the OSM shapes left.",
+  "about": "Hand-built 3D models that replace what OpenStreetMap has for the same place. Each entry names a parts file under models/ (see docs/MODELLING.md and docs/FORMAT.md), where the model's origin goes (at: latitude, longitude), which way its +z axis points (heading: compass degrees), and the OpenStreetMap elements it replaces: those are dropped from the tiles when the map is built, so nothing is drawn twice. `clear` is a rectangle in the model's own frame (x and z, metres): Open Buildings footprints whose middle falls inside it are dropped too, because they would otherwise fill the place the OSM shapes left. `far` lists models outside the tiles (the Giza pyramids): `at` is where the model's origin goes, `above` how many metres its ground stands above Tahrir, `plateau` the plain ground patch under it (radius, colour, how far the cliff drops to the valley floor), and `haze` how it fades toward the sky with distance. `farGround` is the flat valley floor under all of them.",
   "models": [
     {
       "id": "citadel",
@@ -46,5 +46,37 @@
         ]
       }
     }
-  ]
+  ],
+  "far": [
+    {
+      "id": "giza",
+      "name": "The Giza pyramids and the Great Sphinx",
+      "ar": "أهرامات الجيزة وأبو الهول",
+      "file": "models/giza/parts.json",
+      "at": [
+        29.97917,
+        31.1342122
+      ],
+      "heading": 180,
+      "above": 38,
+      "aboveNote": "the plateau is about 60 m above sea level and Tahrir about 22 m: an approximate figure, set by hand",
+      "plateau": {
+        "radius": 3000,
+        "colour": "#d6c299",
+        "drop": 47.1
+      },
+      "haze": {
+        "range": 9000,
+        "max": 0.7
+      }
+    }
+  ],
+  "farGround": {
+    "y": -9,
+    "size": 80000,
+    "x": -12000,
+    "z": 9000,
+    "colour": "#d9c9a5",
+    "note": "a flat valley floor below the Nile (-7.25 m), so it never shows inside the tiles"
+  }
 }

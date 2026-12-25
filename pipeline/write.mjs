@@ -79,6 +79,8 @@ export function writeData(dir, map, meta) {
             licence: "Copernicus WorldDEM-30 licence (not the ODbL): see LICENSE.md", notice: GROUND_NOTICE,
         },
         models: meta.models,
+        far: meta.far,
+        farGround: meta.farGround,
         tiles: list,
         districts: meta.districts.map(({ id, name, ar, style, height }) => ({ id, name, ar, style, height })),
         landmarks: map.landmarks,

@@ -48,3 +48,29 @@ export function buildModels(models, { root, dir, project, groundData }) {
     }
     return out
 }
+
+/**
+ * Far landmarks (corrections/models.json `far`): models outside the tiles that stand on a plain patch of ground of their
+ * own, `above` Tahrir by a stated number of metres. Checked on flat ground like any model; they replace nothing.
+ */
+export function buildFar(far, { root, dir, project }) {
+    const out = []
+    for (const m of far) {
+        const spec = JSON.parse(fs.readFileSync(path.join(root, m.file), "utf8"))
+        const check = checkModel(spec, buildGeometry(spec))
+        if (check.problems.length) {
+            console.error(`far landmark ${m.id} fails its checks:\n  ${check.problems.join("\n  ")}`)
+            process.exit(1)
+        }
+        const bytes = Buffer.from(JSON.stringify(spec)), [x, z] = project(...m.at)
+        fs.mkdirSync(path.join(dir, "models"), { recursive: true })
+        fs.writeFileSync(path.join(dir, "models", `${m.id}.json`), bytes)
+        console.log(`Far landmark ${m.id}: ${check.parts} parts, ${check.triangles} triangles (budget ${check.budget}); ${(Math.hypot(x, z) / 1000).toFixed(2)} km from Tahrir, ${m.above} m above it`)
+        out.push({
+            id: m.id, name: m.name, ar: m.ar, file: `models/${m.id}.json`, bytes: bytes.length, sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
+            x: +x.toFixed(2), y: m.above, z: +z.toFixed(2), heading: m.heading, triangles: check.triangles, plateau: m.plateau, haze: m.haze,
+            licence: "ODbL-1.0", sources: path.posix.join(path.posix.dirname(m.file), "SOURCES.md"),
+        })
+    }
+    return out
+}
