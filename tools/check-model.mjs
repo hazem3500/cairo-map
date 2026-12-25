@@ -1,5 +1,5 @@
 // Checks a model's parts file: gaps, intersections, floating and sunk parts, triangle count.
-//   node tools/check-model.mjs models/citadel.json            (flat ground)
+//   node tools/check-model.mjs models/citadel/parts.json            (flat ground)
 // Exits 1 with the list of problems. The same check runs in `npm test`.
 import fs from "node:fs"
 import { buildGeometry } from "../loader/model-geometry.js"
