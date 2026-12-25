@@ -43,6 +43,24 @@ test("the Citadel model passes its own check, inside its budget", () => {
     assert.ok(r.triangles <= r.budget)
 })
 
+test("the Cairo Tower model passes its own check, inside its budget, and stands 187 m tall", () => {
+    const spec = JSON.parse(fs.readFileSync(new URL("../models/cairo-tower/parts.json", import.meta.url), "utf8"))
+    const g = buildGeometry(spec)
+    const r = checkModel(spec, g)
+    assert.deepEqual(r.problems, [])
+    assert.ok(r.triangles <= r.budget)
+    assert.ok(Math.abs(Math.max(...g.parts.map(p => p.y1)) - 187) < 0.1)
+})
+
+test("a helix makes bars that wind round a shape, and a straight one when it has no turns", () => {
+    const m = model([{ id: "h", kind: "helix", material: "stone", on: "ground", at: [0, 0, 0], profile: [[5, 0], [4, 20]], turns: 1, starts: 3, w: 1, t: 1, sink: 1 }])
+    const g = buildGeometry(m)
+    assert.deepEqual(checkModel(m, g).problems, [])
+    assert.ok(g.parts[0].soup.volume() > 0)
+    const straight = buildGeometry(model([{ id: "s", kind: "helix", material: "stone", on: "ground", at: [0, 0, 0], profile: [[5, 0], [5, 10]], turns: 0, starts: 4, w: 1, t: 1 }]))
+    assert.ok(Math.abs(straight.parts[0].y1 - 10) < 1e-6)
+})
+
 test("the Giza model passes its own check, inside its budget, and the far landmark sits where the pyramids really are", () => {
     const spec = JSON.parse(fs.readFileSync(new URL("../models/giza/parts.json", import.meta.url), "utf8"))
     const r = checkModel(spec, buildGeometry(spec))

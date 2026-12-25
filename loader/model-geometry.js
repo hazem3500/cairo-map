@@ -176,12 +176,57 @@ const KINDS = {
 }
 
 /** Prisms and polygons use ear clipping, so they are built by hand. */
-function prism(soup, { pts, h }) {
+function prism(soup, { outline, pts = outline, h }) {
     const [lo, hi] = [lift(pts, 0), lift(pts, h)]
     skin(soup, [lo, hi])
     for (const [a, b, c] of earClip(pts)) {
         soup.tri(hi[a], hi[c], hi[b], [0, 1, 0])
         soup.tri(lo[a], lo[b], lo[c], [0, -1, 0])
+    }
+}
+
+/** Appends the triangles of `src` to `dst`. */
+const append = (dst, src) => { dst.pos.push(...src.pos); dst.nor.push(...src.nor); dst.uv.push(...src.uv) }
+
+/**
+ * Bars winding around a shape of revolution, like the diamond lattice of the Cairo Tower. `profile` is [[radius, y]...]
+ * (the outer surface, bottom to top), `turns` how often each bar goes round (negative winds the other way), `starts`
+ * how many bars run side by side, `w` a bar's width along the surface, `t` how far it stands out, `seg` steps per turn.
+ * Two parts with opposite `turns` make a lattice of diamonds.
+ */
+function helix(soup, { profile, turns, starts = 1, w, t, seg = 24, phase = 0 }) {
+    const [y0, y1] = [profile[0][1], profile.at(-1)[1]]
+    const radiusAt = y => {
+        let i = 0
+        while (i + 2 < profile.length && y > profile[i + 1][1]) i++
+        const [[ra, ya], [rb, yb]] = [profile[i], profile[i + 1]]
+        return ra + ((rb - ra) * (y - ya)) / (yb - ya || 1)
+    }
+    const n = Math.max(2, Math.ceil(Math.abs(turns) * seg))
+    for (let s = 0; s < starts; s++) {
+        const centre = i => {
+            const u = i / n, y = y0 + (y1 - y0) * u, a = (phase / 360 + s / starts + turns * u) * 2 * Math.PI, r = radiusAt(y)
+            return { p: [r * Math.sin(a), y, -r * Math.cos(a)], out: [Math.sin(a), 0, -Math.cos(a)] }
+        }
+        const pts = Array.from({ length: n + 1 }, (_, i) => centre(i)), rings = []
+        pts.forEach((c, i) => {
+            const d = unit(sub(pts[Math.min(i + 1, n)].p, pts[Math.max(i - 1, 0)].p)), side = unit(cross(d, c.out))
+            const at = (k, o) => c.p.map((v, j) => v + c.out[j] * k + side[j] * o)
+            rings.push([at(-t, -w / 2), at(-t, w / 2), at(0, w / 2), at(0, -w / 2)])
+        })
+        const bar = new Soup()
+        const probe = (() => { const [a, b, d] = [rings[0][2], rings[0][3], rings[1][2]]; return cross(sub(d, a), sub(b, a)) })()
+        if (probe[0] * pts[0].out[0] + probe[2] * pts[0].out[2] < 0) rings.forEach(r => r.reverse())
+        skin(bar, rings)
+        // End caps, wound so that they face away from the bar.
+        for (const [ring, outward] of [[rings[0], sub(pts[0].p, pts[1].p)], [rings.at(-1), sub(pts[n].p, pts[n - 1].p)]]) {
+            const [a, b, c, d] = ring, flat = unit(cross(sub(b, a), sub(c, a)))
+            const faces = flat[0] * outward[0] + flat[1] * outward[1] + flat[2] * outward[2] > 0
+            const nrm = faces ? flat : flat.map(v => -v)
+            if (faces) { bar.tri(a, b, d, nrm); bar.tri(b, c, d, nrm) } else { bar.tri(a, d, b, nrm); bar.tri(b, d, c, nrm) }
+        }
+        if (bar.volume() < 0) bar.flip()
+        append(soup, bar)
     }
 }
 
@@ -266,6 +311,7 @@ export function buildGeometry(spec, { terrain = () => 0 } = {}) {
         if (src.kind === "sweep") sweep(soup, src, terrain)
         else if (src.kind === "crenel") crenels(soup, src, terrain)
         else if (src.kind === "prism") prism(soup, src)
+        else if (src.kind === "helix") helix(soup, src)
         else if (KINDS[src.kind]) skinKind(soup, src.kind, src)
         else throw new Error(`part ${src.id}: unknown kind "${src.kind}"`)
         if (soup.volume() < 0) soup.flip()

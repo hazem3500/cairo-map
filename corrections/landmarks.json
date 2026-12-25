@@ -1,15 +1,11 @@
 {
-  "about": "Places the map names and points at. Each one is found by its OSM name (match, a regular expression on name:en or name), by an OSM element (osm, like w123 or r456), or placed by hand (at, [lat, lon]). Optional extras: tower adds a round shaft of that height in metres.",
+  "about": "Places the map names and points at. Each one is found by its OSM name (match, a regular expression on name:en or name), by an OSM element (osm, like w123 or r456), or placed by hand (at, [lat, lon]).",
   "landmarks": [
     {
       "id": "tower",
       "name": "Cairo Tower",
       "ar": "برج القاهرة",
-      "match": "^Cairo Tower$",
-      "tower": {
-        "height": 187,
-        "radius": 7
-      }
+      "match": "^Cairo Tower$"
     },
     {
       "id": "museum",

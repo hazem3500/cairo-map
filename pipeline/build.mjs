@@ -8,7 +8,7 @@ import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { centroid, projection } from "./geo.mjs"
+import { projection } from "./geo.mjs"
 import { Grid } from "./raster.mjs"
 import { loadCorrections } from "./corrections.mjs"
 import { buildBuildings } from "./buildings.mjs"
@@ -76,11 +76,8 @@ console.log(`Open Buildings: ${open.stat.kept} footprints added of ${open.stat.r
 const filler = buildFiller(net.roads, ctx)
 const places = buildLandmarks(osm, net.roads, ctx)
 
-// The Cairo Tower's shaft replaces its own small, tall footprint.
-const towers = places.poles.filter(p => p.kind === "tower")
-const nearTower = b => b.height > 100 && towers.some(t => Math.hypot(centroid(b.pts)[0] - t.x, centroid(b.pts)[1] - t.z) < t.r * 3)
-const poles = [...net.poles, ...bld.poles, ...places.poles]
-const real = [...bld.buildings.filter(b => !nearTower(b)), ...open.buildings]
+const poles = [...net.poles, ...bld.poles]
+const real = [...bld.buildings, ...open.buildings]
 const grid = readGrid(root, JSON.parse(fs.readFileSync(path.join(here, "heights.lock.json"), "utf8")))
 const toUtm = (x, z) => utm(...unproject(x, z))
 const check = checkHeights(real, grid, { toUtm, districts })

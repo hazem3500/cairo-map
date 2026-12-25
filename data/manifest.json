@@ -85,6 +85,26 @@
    ],
    "licence": "ODbL-1.0",
    "sources": "models/citadel/SOURCES.md"
+  },
+  {
+   "id": "cairo-tower",
+   "name": "The Cairo Tower",
+   "ar": "برج القاهرة",
+   "file": "models/cairo-tower.json",
+   "bytes": 5012,
+   "sha256": "9a7fd1b4cff29f45fd7777478fecaaab4eebc2cec8e8acea5d2f351a77535555",
+   "x": -1097.28,
+   "z": -180.18,
+   "heading": 180,
+   "triangles": 11424,
+   "replaces": [
+    "w767933342",
+    "w999697744",
+    "w999697745",
+    "w1000929041"
+   ],
+   "licence": "ODbL-1.0",
+   "sources": "models/cairo-tower/SOURCES.md"
   }
  ],
  "far": [
@@ -185,9 +205,9 @@
    "col": -2,
    "row": -1,
    "file": "tiles/-2_-1.bin",
-   "bytes": 34959,
-   "sha256": "571f7338c9584cd29f5b6009dd68d3984c227e4933a35e1b47a3a6878b5a1146",
-   "buildings": 406
+   "bytes": 34875,
+   "sha256": "aa8b8c47157d74040c7cfabe002d2c514517627c85f78acf6c28eeadad8b0992",
+   "buildings": 405
   },
   {
    "id": "-2_-2",

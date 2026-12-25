@@ -45,6 +45,34 @@
           32
         ]
       }
+    },
+    {
+      "id": "cairo-tower",
+      "name": "The Cairo Tower",
+      "ar": "برج القاهرة",
+      "file": "models/cairo-tower/parts.json",
+      "at": [
+        30.04603,
+        31.224313
+      ],
+      "heading": 180,
+      "replaces": [
+        "w767933342",
+        "w999697744",
+        "w999697745",
+        "w1000929041"
+      ],
+      "replacesNote": "w767933342 is the tower's outline, the other three its building parts (the 24 m base, the shaft, the spire)",
+      "clear": {
+        "x": [
+          -14,
+          14
+        ],
+        "z": [
+          -14,
+          14
+        ]
+      }
     }
   ],
   "far": [

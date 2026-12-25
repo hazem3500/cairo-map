@@ -45,6 +45,8 @@ export const views = {
     // The Giza pyramids, 12 km away, from the corniche at Qasr el-Nil bridge looking west-south-west, along the line to
     // Khufu's pyramid. The target is close because the controls keep the camera 5 degrees or more above the line to it.
     giza: { from: [-520, 130, 75], target: [-757, 95, 258], fov: 22 },
+    // The Cairo Tower from the river, a little above the water: the way most photographs take it (the model in models/cairo-tower).
+    tower: { from: [-900, 28, 110], target: [-1097, 92, -180], fov: 38, agl: true },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)

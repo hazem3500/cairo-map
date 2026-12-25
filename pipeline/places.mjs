@@ -1,5 +1,5 @@
-// Landmarks from corrections/landmarks.json, found in the OSM places layer, plus the extra some need: the Cairo
-// Tower's shaft. (The Citadel's hand-made hill is gone: the ground layer has the real Muqattam slope.)
+// Landmarks from corrections/landmarks.json, found in the OSM places layer. (The Cairo Tower's old pole and the Citadel's
+// hand-made hill are gone: hand-built models and the ground layer stand in for them.)
 
 export function buildLandmarks(osm, roads, ctx) {
     const { project, unproject, corr } = ctx
@@ -9,7 +9,7 @@ export function buildLandmarks(osm, roads, ctx) {
         const c = e.center ?? (e.lat !== undefined ? { lat: e.lat, lon: e.lon } : null)
         if (c) byName.push({ ref: `${e.type[0]}${e.id}`, names: [t["name:en"], t.name, t["name:ar"]].filter(Boolean), at: project(c.lat, c.lon) })
     }
-    const landmarks = [], poles = []
+    const landmarks = []
     for (const l of corr.landmarks) {
         let at = null, osm = null
         if (l.at) at = project(...l.at)
@@ -30,7 +30,6 @@ export function buildLandmarks(osm, roads, ctx) {
         }
         const [lat, lon] = unproject(...at)
         landmarks.push({ id: l.id, name: l.name, ar: l.ar, osm, lat: +lat.toFixed(6), lon: +lon.toFixed(6), x: +at[0].toFixed(1), z: +at[1].toFixed(1) })
-        if (l.tower) poles.push({ kind: "tower", x: at[0], z: at[1], r: l.tower.radius, y0: 0, y1: l.tower.height })
     }
-    return { landmarks, poles }
+    return { landmarks }
 }
