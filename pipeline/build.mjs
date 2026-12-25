@@ -75,7 +75,7 @@ const buildings = liftOntoHills(places.hills, [...bld.buildings.filter(b => !nea
 if (gaps.slips.length) console.warn(`  ${gaps.slips.length} OSM buildings have min_height at or above height; read as the part's own height (listed in docs/osm-gaps.md)`)
 for (const id of corr.features.keys()) if (!corr.used.has(id)) console.warn(`  correction for ${id} matched nothing in this area`)
 const map = { buildings, roads: net.roads, areas, water, banks, hills: places.hills, poles, landmarks: places.landmarks }
-const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts })
+const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
 updateReadme(path.join(root, "README.md"), stats, area.osmDate)
 writeGaps(path.join(root, "docs", "osm-gaps.md"), map, { ...ctx.gaps, ...gaps, districts, date: area.osmDate })
 

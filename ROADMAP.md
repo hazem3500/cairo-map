@@ -68,6 +68,20 @@ both languages everywhere.
 Zamalek and Dokki complete, then Old Cairo, Heliopolis, Maadi, and Giza out to the pyramids. The tiles and the
 loader already stream; growing is a bigger area in `pipeline/area.json` plus the checks above.
 
+## What street-level games need
+
+Asked for by a ground-level ride through Cairo, folded into the steps above:
+
+- Streets: width, lanes, one-way, surface (asphalt, cobble, paving), pedestrian-only and access tags; kerbs and
+  sidewalks where mapped; speed bumps and other `traffic_calming` points (step 6).
+- Buildings: entrances, and shop or amenity hints from the building or the nearest node; floors and the source of
+  each height, kept per building (done: `levels`, `heightFrom`).
+- Points of interest: mosques with each minaret's position, cafés, bakeries, koshary shops, pharmacies, street lamps,
+  trees (step 6).
+- Open Buildings 2.5D heights where OSM has none, flagged per building (step 3).
+- Coverage from the Nile through Zamalek and downtown to Al-Azhar Park and the Citadel first, then Giza (step 7).
+- Small, stable tile ids, a version and per-tile checksums for caching (done in 0.1).
+
 ## Contributing back to OpenStreetMap
 
 [`docs/osm-gaps.md`](docs/osm-gaps.md) is rewritten by every build: building heights missing by district, the streets

@@ -1,10 +1,13 @@
 // Cuts the features into square tiles and writes data/: tiles, base.bin (river, banks, hills), manifest.json,
 // stats.json, and the numbers block in the README.
 
+import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { centroid } from "./geo.mjs"
 import { encodeTile, FORMAT, OutlineSource, HeightSource } from "../loader/format.js"
+
+const sha = bytes => crypto.createHash("sha256").update(bytes).digest("hex")
 
 /** Splits a polyline into runs that each stay in one tile (by segment midpoint); runs share their joining point. */
 function splitByTile(pts, keyOf) {
@@ -46,7 +49,7 @@ export function writeData(dir, map, meta) {
     for (const [k, t] of [...tiles].sort(([a], [b]) => (a < b ? -1 : 1))) {
         const bytes = encodeTile(t)
         fs.writeFileSync(path.join(dir, "tiles", `${k}.bin`), bytes)
-        list.push({ col: t.col, row: t.row, file: `tiles/${k}.bin`, bytes: bytes.length, buildings: t.buildings.length })
+        list.push({ id: k, col: t.col, row: t.row, file: `tiles/${k}.bin`, bytes: bytes.length, sha256: sha(bytes), buildings: t.buildings.length })
     }
     const base = encodeTile({ col: null, row: null, buildings: [], roads: [], areas: [...map.water, ...map.banks, ...map.hills], poles: [] })
     fs.writeFileSync(path.join(dir, "base.bin"), base)
@@ -54,6 +57,7 @@ export function writeData(dir, map, meta) {
     const stats = countSources(map.buildings)
     const manifest = {
         format: FORMAT,
+        version: meta.version,
         name: meta.area.name,
         about: meta.area.about,
         credit: "© OpenStreetMap contributors",
@@ -64,7 +68,7 @@ export function writeData(dir, map, meta) {
         bbox: meta.area.bbox,
         rect: meta.rect,
         tileSize: size,
-        base: { file: "base.bin", bytes: base.length },
+        base: { file: "base.bin", bytes: base.length, sha256: sha(base) },
         tiles: list,
         districts: meta.districts.map(({ id, name, ar, style, height }) => ({ id, name, ar, style, height })),
         landmarks: map.landmarks,
