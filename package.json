@@ -17,7 +17,7 @@
     "build": "node pipeline/build.mjs",
     "map": "node pipeline/fetch.mjs && node pipeline/build.mjs",
     "geojson": "node pipeline/geojson.mjs",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "demo": "node demo/serve.mjs"
   },
   "peerDependencies": { "three": ">=0.160.0" }
