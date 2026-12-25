@@ -1,0 +1,154 @@
+{
+  "about": "How the pipeline guesses heights where OpenStreetMap has none. Each building takes the district of its nearest seed, then a height inside the range (metres) picked from its OSM id, so every build gives the same answer. fill is the share of empty street frontage that gets a filler block, rows how many blocks deep. These seeds are a rough sketch, not real district borders: improving them is ROADMAP item 1.",
+  "districts": [
+    {
+      "id": "downtown",
+      "name": "Downtown",
+      "ar": "وسط البلد",
+      "style": "khedivial",
+      "height": [20, 34],
+      "fill": 1,
+      "rows": 2,
+      "seeds": [
+        [30.04874, 31.2411],
+        [30.05182, 31.24504],
+        [30.0539, 31.23881],
+        [30.04757, 31.24763],
+        [30.04621, 31.24296],
+        [30.04983, 31.23757]
+      ]
+    },
+    {
+      "id": "abdeen",
+      "name": "Abdeen",
+      "ar": "عابدين",
+      "style": "plaster",
+      "height": [15, 28],
+      "fill": 1,
+      "rows": 2,
+      "seeds": [
+        [30.04214, 31.24867],
+        [30.04033, 31.244],
+        [30.0453, 31.2523]
+      ]
+    },
+    {
+      "id": "garden-city",
+      "name": "Garden City",
+      "ar": "جاردن سيتي",
+      "style": "deco",
+      "height": [18, 40],
+      "fill": 0.9,
+      "rows": 1,
+      "seeds": [
+        [30.03852, 31.23228],
+        [30.034, 31.23383],
+        [30.02993, 31.23103]
+      ]
+    },
+    {
+      "id": "zamalek",
+      "name": "Zamalek",
+      "ar": "الزمالك",
+      "style": "villa",
+      "height": [12, 34],
+      "fill": 0.85,
+      "rows": 1,
+      "seeds": [
+        [30.06249, 31.22221],
+        [30.05661, 31.22377],
+        [30.06792, 31.22117],
+        [30.06521, 31.22636]
+      ]
+    },
+    {
+      "id": "gezira",
+      "name": "Gezira",
+      "ar": "الجزيرة",
+      "style": "villa",
+      "height": [8, 16],
+      "fill": 0.2,
+      "rows": 1,
+      "seeds": [
+        [30.0444, 31.22377],
+        [30.03897, 31.22532]
+      ]
+    },
+    {
+      "id": "bulaq",
+      "name": "Bulaq",
+      "ar": "بولاق",
+      "style": "brick",
+      "height": [14, 26],
+      "fill": 1,
+      "rows": 2,
+      "seeds": [
+        [30.06385, 31.23259],
+        [30.06566, 31.23881],
+        [30.05978, 31.23778],
+        [30.06883, 31.24193]
+      ]
+    },
+    {
+      "id": "islamic",
+      "name": "Islamic Cairo",
+      "ar": "القاهرة الإسلامية",
+      "style": "brick",
+      "height": [10, 20],
+      "fill": 1,
+      "rows": 2,
+      "seeds": [
+        [30.04802, 31.26061],
+        [30.04169, 31.25853],
+        [30.05526, 31.2632],
+        [30.03897, 31.26528],
+        [30.03626, 31.25645],
+        [30.05073, 31.25542]
+      ]
+    },
+    {
+      "id": "sayyida",
+      "name": "Sayyida Zeinab",
+      "ar": "السيدة زينب",
+      "style": "plaster",
+      "height": [14, 24],
+      "fill": 1,
+      "rows": 2,
+      "seeds": [
+        [30.02993, 31.24504],
+        [30.03354, 31.25127],
+        [30.02585, 31.25023],
+        [30.0254, 31.24193]
+      ]
+    },
+    {
+      "id": "dokki",
+      "name": "Dokki and Agouza",
+      "ar": "الدقي والعجوزة",
+      "style": "modern",
+      "height": [22, 45],
+      "fill": 0.9,
+      "rows": 1,
+      "seeds": [
+        [30.05164, 31.21235],
+        [30.03988, 31.21287],
+        [30.02812, 31.21443],
+        [30.0643, 31.21183]
+      ]
+    },
+    {
+      "id": "ramses",
+      "name": "Ramses and Azbakeya",
+      "ar": "رمسيس والأزبكية",
+      "style": "plaster",
+      "height": [16, 30],
+      "fill": 1,
+      "rows": 2,
+      "seeds": [
+        [30.0634, 31.25127],
+        [30.06611, 31.26164],
+        [30.05797, 31.25542]
+      ]
+    }
+  ]
+}
