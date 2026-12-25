@@ -1,0 +1,9 @@
+{
+  "name": "Central Cairo",
+  "about": "About 5.6 by 5.1 km around Tahrir Square: Downtown, Garden City, Zamalek, Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo to the Citadel, and the Dokki bank.",
+  "bbox": { "south": 30.024, "west": 31.21, "north": 30.07, "east": 31.268 },
+  "origin": { "lat": 30.0444, "lon": 31.2357, "name": "Tahrir Square" },
+  "tileSize": 1000,
+  "osmDate": "2026-12-01T00:00:00Z",
+  "overpass": "https://overpass-api.de/api/interpreter"
+}
