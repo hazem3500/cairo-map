@@ -133,9 +133,54 @@ The river (its polygons plus half a cell of shore) is set to one level, the medi
 This is a smoothed estimate of bare ground, not a survey: in packed blocks it can sit a metre or two above the real
 streets, and cliffs are rounded off over about a hundred metres.
 
+**Plateaus.** Where the DEM (a 30 m surface model) turns a real steep spur into a soft slope, `corrections/ground.json`
+gives a ring from OSM; inside it the ground is one level (the 90th percentile of the smoothed ground there) and it
+blends back to the DEM over a skirt, which is how the Citadel's rock spur keeps its scarp.
+
 **Licence.** The ground file is not under the ODbL: it is Copernicus data under its own licence, kept in its own file
 so the database stays separate. See `data/LICENSE.md`; wherever the map is shown, the credit in `manifest.credit` (which
 includes the Copernicus notice) must be shown.
+
+## Models
+
+Hand-built landmarks are not tiles. `manifest.models` lists them, each as a small JSON file under `models/` that the
+loader turns into three.js meshes with no other library (`loader/model.js`, which uses `loader/model-geometry.js`, a
+pure module that also runs in Node for the checks).
+
+```
+{ id, name, ar, file, bytes, sha256, x, z, heading, triangles, replaces: ["r446128", ...], licence: "ODbL-1.0", sources }
+```
+
+`x`, `z` are map metres of the model's origin, which stands on the ground there. `heading` is the compass bearing of
+the model's +z axis (the Citadel's is the qibla, 132 degrees), so the loader rotates it by `180 - heading` degrees
+about the vertical. `replaces` lists the OSM elements the model stands in for: the build drops them from the tiles
+(`corrections/models.json` names them, no ids live in code), so nothing is drawn twice. A reader that ignores
+`manifest.models` still shows a valid map, only with the OSM shapes missing at that place.
+
+**The parts file** (`cairo-map-model/1`): `{ format, name, units: "m", frame, budget: { triangles }, materials, parts }`.
+The frame is x right, y up, z toward the qibla, origin on the floor at the middle of the prayer hall. `materials` maps a
+name to `{ color, roughness, metalness?, vary?, texture? }` (`vary` is a per-part colour variation, `texture` one of
+`ashlar`, `soft`). Each part is `{ id, kind, material, at: [x, y, z], on, ... }`:
+
+| kind | what it is | its own fields |
+| --- | --- | --- |
+| `box` | a block with chamfered edges | `size [w, h, d]`, `bevel` |
+| `cyl`, `lathe` | a cylinder, a solid of revolution | `r`, `h`, or `profile [[r, y]...]`, `seg` |
+| `dome`, `arch`, `archwall` | domes, an arch, a wall with an arched opening | `r`, `h`, `span`... |
+| `prism` | a polygon extruded | `outline [[x, z]...]`, `h` |
+| `sweep`, `crenel` | a section swept along a path that follows the ground; merlons along it | `path`, `section`, `pitch`, `size` |
+
+Shared fields: `yaw` (degrees), `y` null with `on` (the id of the part it rests on, or `"ground"`), `dy`, `group`,
+`embed` (groups it may cut into), `sink` (metres it may go below the ground), `places`, `repeat { n, step }` and
+`mirror` ("x", "z" or "xz") to place many from one line. Sizes in the file are the real ones, in metres.
+
+**The check** (`npm run check-model`, also in `npm test` and at every build): every part states what it rests on and
+touches it (within 6 cm), none floats or sinks, parts of different groups do not cut into each other by more than
+30 cm unless allowed, and the triangle count is inside `budget`. The build stops if a model fails.
+
+**Licence.** A model's placement and wall path come from OpenStreetMap, so the file is ODbL 1.0, like the tiles. It sits
+in its own file, apart from the Copernicus ground. Sources and credits for each model are next to it
+(`models/citadel/SOURCES.md`).
 
 ## Versioning
 

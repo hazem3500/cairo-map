@@ -58,13 +58,13 @@ height of the ground anywhere (metres above Tahrir Square's street), for putting
 Every building in the tiles says where its outline and its height came from. Today:
 
 <!-- stats:start (written by npm run build, don't edit by hand) -->
-| Of 49,912 buildings | Count | Share |
+| Of 49,915 buildings | Count | Share |
 | --- | ---: | ---: |
-| Real outlines (OpenStreetMap, Open Buildings or added by hand) | 46,849 | 93.9% |
-| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 40,101 | 80.3% |
+| Real outlines (OpenStreetMap, Open Buildings or added by hand) | 46,852 | 93.9% |
+| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 40,103 | 80.3% |
 | Invented (filler blocks along real streets) | 3,063 | 6.1% |
 
-Of the real heights, 312 are mapped or set by hand and 39,789 are read from the raster. **Checked against 297 Cairo buildings with a mapped height or floor count, the raster's heights are off by 7.0 m on average (median 4.6 m, bias +2.3 m); the district guess they replace was off by 13.4 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
+Of the real heights, 311 are mapped or set by hand and 39,792 are read from the raster. **Checked against 296 Cairo buildings with a mapped height or floor count, the raster's heights are off by 7.0 m on average (median 4.5 m, bias +2.2 m); the district guess they replace was off by 13.5 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
 
 OpenStreetMap as of 2026-12-01, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.
 
@@ -138,7 +138,7 @@ traced from Google Maps or any other source whose licence doesn't allow it.
 
 ## Licences
 
-Three licences, kept apart:
+Three licences, kept apart (the hand-built models, like the Citadel, are part of the ODbL database; their sources are in `models/*/SOURCES.md`):
 
 - **Map data** (`data/`, `corrections/`): © OpenStreetMap contributors and [Open Buildings](https://sites.research.google/gr/open-buildings/)
   by Google (offered under CC BY 4.0 or ODbL; we take ODbL), all under the

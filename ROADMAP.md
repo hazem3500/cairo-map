@@ -103,6 +103,10 @@ underpasses still lie on the surface.
 - Landmarks modelled one by one, the way [`docs/MODELLING.md`](docs/MODELLING.md) describes, from freely licensed
   photos and drawings with the source noted (Wikimedia Commons, checked per file): the Cairo Tower, Qasr el-Nil bridge and its lions, the Egyptian Museum, Talaat Harb Square, the
   Ramses Hilton and Maspero silhouettes, Al-Azhar, Sultan Hassan, Muhammad Ali's mosque, Bab Zuweila.
+- **Done so far: the Citadel** (`models/citadel/`): the Mosque of Muhammad Ali, its courtyard, clock tower and the
+  curtain wall with its towers on a steep rock spur, built by hand and loaded as a model (`docs/FORMAT.md`, Models).
+  Next: the rest of the Citadel (Al-Nasir Muhammad's mosque, the Gawhara palace, the Police museum, Bab al-Azab) and
+  the mosque's interior, then Sultan Hassan and Al-Rifai across the square, Al-Azhar, Bab Zuweila.
 - Minarets with their real shapes and heights, mapped in OSM where missing.
 - The Nile bridges and the corniche: decks, railings, lamp rhythm, the river walls.
 - The pyramids at their real distance as the default (with the Giza tiles, step 7); a pulled-in version can be an
