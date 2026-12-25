@@ -92,13 +92,16 @@ export function buildTile(tile, manifest, opts = {}) {
         const style = manifest.districts[b.district]?.style ?? "plaster"
         const t = hash((b.osm ? Number(b.osm.slice(1)) : 0) ^ Math.round(b.pts[0] * 10))
         // Walls: what OSM tags (colour, then material) beats the use (a mosque, a museum), which beats the district's palette.
+        const steps = roofSteps(b.roof, 0)
         const dc = character[b.district]
         const swatch = dc?.walls.length ? dc.walls[Math.floor(hash(Math.round(b.pts[0] * 10) ^ 0x55aa) * dc.walls.length)] : null
         const tagged = b.paint && b.paint.wall >= 0 ? b.paint.wall : b.paint?.material ? pal.material[b.paint.material] : null
         const base = opts.colourBySource ? sourceCol(b) : opts.colourByDistrict ? rgb(pal.district[b.district % pal.district.length]) : rgb(tagged ?? pal.use[b.use] ?? swatch ?? pal.style[style] ?? pal.style.plaster)
         const col = vary(base, t)
-        const roofBase = opts.colourByDistrict ? base : rgb(b.paint && b.paint.roof >= 0 ? b.paint.roof : dc?.roof ?? pal.roof)
-        const steps = roofSteps(b.roof, 0)
+        // A pitched roof takes the district's roof colour; a flat one (most of Cairo) is the wall's colour a little darker, like weathered concrete.
+        const tagRoof = b.paint && b.paint.roof >= 0 ? rgb(b.paint.roof) : null
+        const pitched = steps && b.roof !== "dome" && b.roof !== "onion"
+        const roofBase = opts.colourByDistrict ? base : tagRoof ?? (pitched ? rgb(dc?.roof ?? pal.roof) : dc?.walls.length && !opts.colourBySource ? base.map(v => v * 0.86) : rgb(pal.roof))
         let top = b.height
         let rise = 0
         if (steps) {

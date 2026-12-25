@@ -63,12 +63,12 @@
         "note": "OSM island outline; Gezira (listed first) takes the part south of 30.0535 N"
       },
       "walls": [
-        "#efe5d2",
-        "#e8dcc2",
-        "#dfd2b9",
-        "#f3ecdc"
+        "#f4ecdc",
+        "#ece1cb",
+        "#e6d8c0",
+        "#f7f1e4"
       ],
-      "roof": "#b3664b",
+      "roof": "#a9654b",
       "material": "plaster",
       "roofs": {
         "flat": 0.7,
@@ -108,7 +108,7 @@
         "#e0d2b6",
         "#d6c7a9"
       ],
-      "roof": "#b3664b",
+      "roof": "#a9654b",
       "material": "plaster",
       "roofs": {
         "flat": 0.7,
@@ -149,10 +149,10 @@
         "note": "Neighbourhood polygons Al Ismalia, Bab El Louk, El Fawala, El Saha, Maarouf, Sharkas and El A'shmawy"
       },
       "walls": [
-        "#e6d3b1",
-        "#dcc6a0",
-        "#efe0c3",
-        "#d6bf99"
+        "#efdcb8",
+        "#e4c99a",
+        "#f3e6c9",
+        "#dcc08e"
       ],
       "roof": "#b8a88c",
       "material": "stone",
@@ -191,12 +191,12 @@
         "note": "Neighbourhood polygons Garden City, Qasr Al Doubara and El Dawadin"
       },
       "walls": [
-        "#ecdcc0",
-        "#e4d0b0",
-        "#f1e6d0",
-        "#dccaa8"
+        "#f1e4cb",
+        "#e9d3b0",
+        "#f4ead6",
+        "#e2cfae"
       ],
-      "roof": "#b9694a",
+      "roof": "#a9654b",
       "material": "plaster",
       "roofs": {
         "flat": 0.55,
@@ -244,10 +244,10 @@
         "note": "Neighbourhood polygons Rahbet Aabdin, Ghit Al E'eda, Al Lwaa' Amin Al Sherif, Al Manasrah, El Balaksa, El Sheikh Abd Allah, Taht Al Rabaa and El Amry"
       },
       "walls": [
-        "#d9c7a4",
-        "#e0cfae",
-        "#cdb893",
-        "#d3bf9a"
+        "#dbc19a",
+        "#e4cca4",
+        "#cdb08a",
+        "#d6bb92"
       ],
       "roof": "#b4a283",
       "material": "plaster",
@@ -304,10 +304,10 @@
         "note": "Twenty-one neighbourhood polygons between the corniche and the Ramses district, Abo El A'ela to Geziret Badran"
       },
       "walls": [
-        "#b9704f",
-        "#a9633f",
-        "#c48a64",
-        "#b07a58"
+        "#b4654a",
+        "#a35a40",
+        "#c47a58",
+        "#9f5f48"
       ],
       "roof": "#a89478",
       "material": "brick",
@@ -386,10 +386,10 @@
         "note": "Neighbourhood polygons of the old walled city, Darb al-Ahmar, the Citadel foot and the Khalifa quarter, 43 in all"
       },
       "walls": [
-        "#cdb28a",
-        "#c2a47a",
-        "#d3bb96",
-        "#b99a6e"
+        "#c4a67c",
+        "#b8996d",
+        "#cdb089",
+        "#a98c62"
       ],
       "roof": "#aa9068",
       "material": "stone",
@@ -453,10 +453,10 @@
         "note": "Neighbourhood polygons Sayeda to Zenhom, Al Ensha and Al Mounira, Sonkor, Darb El Gamamiz and the housing estates"
       },
       "walls": [
-        "#d4b58a",
-        "#c9a47a",
-        "#bd8a62",
-        "#d0ad84"
+        "#d1a67e",
+        "#c49670",
+        "#d8b48c",
+        "#b98764"
       ],
       "roof": "#a89478",
       "material": "plaster",
@@ -509,10 +509,10 @@
         "note": "Neighbourhood polygons of the west bank: Al Agouza, Soliman Gohar, First, Al Orman, Al Hoteya and the Awqaf estates"
       },
       "walls": [
-        "#b9b6aa",
-        "#c8c2b0",
-        "#aab0b0",
-        "#cfc7b2"
+        "#b4b3ab",
+        "#c3bfb0",
+        "#a7aeb0",
+        "#cfcbbd"
       ],
       "roof": "#9a9588",
       "material": "concrete",
@@ -586,10 +586,10 @@
         "note": "Neighbourhood polygons north and north-east of Downtown: El Fagala, Orabi Al Tawfikeya, Al Daher, Kom Al El Sheikh Salama, Al Sakakeni and the rest"
       },
       "walls": [
-        "#d8bf94",
-        "#cfae82",
-        "#c4a47c",
-        "#dcc8a2"
+        "#d6bd92",
+        "#c9aa82",
+        "#dcc9a6",
+        "#c2a07a"
       ],
       "roof": "#a89478",
       "material": "plaster",

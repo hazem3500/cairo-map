@@ -100,7 +100,7 @@ The honest list of what's wrong or made up:
   ([`corrections/districts.json`](corrections/districts.json)). The colours and the roof mix are our reading of those
   words. They only fill in what is missing: a mapped height, floor count, roof shape, `building:colour`,
   `building:material` or `roof:colour` always wins, and a measured height is never changed. OSM tags colour or
-  material on only 14 buildings here, so almost every wall colour is a district default. The qism (ward) borders are not
+  material on only about a dozen buildings here, so almost every wall colour is a district default. The qism (ward) borders are not
   in OSM here, so Bulaq, the old city and the rest are unions of shiakha polygons that we chose by hand.
 - **Roofs are mostly flat** (right for most of Cairo); domes and pyramids only where OSM maps a roof shape. Villa
   districts (Garden City, Zamalek, Manial) get some hipped and pyramidal roofs on small untagged buildings.
