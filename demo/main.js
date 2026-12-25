@@ -31,10 +31,16 @@ controls.maxDistance = 6000
 const city = await CairoMap.load(new URL("../data/", location.href))
 scene.add(city)
 
-// Start over Tahrir, looking north-east across downtown toward the old city.
-const home = { target: new THREE.Vector3(150, 0, -150), from: new THREE.Vector3(-650, 520, 650) }
-camera.position.copy(home.from)
-controls.target.copy(home.target)
+// Named viewpoints (?view=name): the same three are used to compare every change with photos of the real place.
+export const views = {
+    home: { from: [-650, 520, 650], target: [150, 0, -150] }, // over Tahrir, looking north-east toward the old city
+    tahrir: { from: [60, 520, 420], target: [0, 0, -40] }, // Tahrir Square from above
+    corniche: { from: [-520, 17, 75], target: [-260, 12, -1100] }, // the east bank corniche from Qasr el-Nil bridge
+    citadel: { from: [1650, 150, 250], target: [2450, 60, 1600] }, // the Citadel over the old city
+}
+const view = views[new URLSearchParams(location.search).get("view")] ?? views.home
+camera.position.set(...view.from)
+controls.target.set(...view.target)
 
 // --- panel
 const s = city.manifest.stats
@@ -154,3 +160,6 @@ renderer.setAnimationLoop(() => {
     }
 })
 window.cairo = { city, camera, controls, scene }
+// Lets tools wait until the first view has fully loaded.
+controls.update()
+window.cairoReady = city.ready(camera).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))
