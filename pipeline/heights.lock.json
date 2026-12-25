@@ -1,0 +1,39 @@
+{
+  "dataset": "Google Open Buildings 2.5D Temporal v1 (2023 raster)",
+  "licence": "ODbL-1.0 (offered as CC-BY-4.0 or ODbL-1.0; ODbL chosen)",
+  "fetched": "2026-12-25",
+  "imageryYear": 2023,
+  "bbox": {
+    "south": 30.024,
+    "west": 31.21,
+    "north": 30.07,
+    "east": 31.268
+  },
+  "crs": "EPSG:32636",
+  "sources": [
+    {
+      "url": "geotiffs/14584_2023_06_30/tile_j4OvIkwqrm8.tif",
+      "bytes": 1496947032,
+      "generation": "1730367874256483",
+      "modified": "2024-10-31",
+      "hash": "crc32c=dAQBaA==, md5=stt6XiyXRn5EEwFN80kc8A=="
+    },
+    {
+      "url": "geotiffs/14584_2023_06_30/tile_MBuNW8Pr9PQ.tif",
+      "bytes": 1337892551,
+      "generation": "1730367872538659",
+      "modified": "2024-10-31",
+      "hash": "crc32c=A98C2A==, md5=H+ASZSJ+dF1AFkycSsFc3Q=="
+    }
+  ],
+  "grid": {
+    "file": "heights.bin",
+    "cell": 2,
+    "width": 2866,
+    "height": 2623,
+    "west": 327356,
+    "north": 3327924,
+    "bands": "height in half metres, then presence in hundredths",
+    "sha256": "3cc4cb78273d605f6ffce78e8dab7b6099e3f45c443737c8797db1c6a221aabd"
+  }
+}
