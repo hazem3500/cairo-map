@@ -82,7 +82,7 @@ export function buildTile(tile, manifest, opts = {}) {
             rise = Math.min(b.roof === "dome" || b.roof === "onion" || b.roof === "round" ? r : r * 0.5, (b.height - b.base) * 0.6)
             top = b.height - rise
         }
-        walls.walls(b.pts, b.base, top, col, b.base > 0 ? 0.9 : 0.72)
+        walls.walls(b.pts, b.base > 0 ? b.base : -0.6, top, col, b.base > 0 ? 0.9 : 0.72)
         if (steps) walls.shrinkRoof(b.pts, top, roofSteps(b.roof, rise), vary(rgb(b.roof === "dome" || b.roof === "onion" ? pal.dome : pal.roof), t))
         else walls.cap(b.pts, top, vary(opts.colourBySource ? base : rgb(pal.roof), t, 0.06))
         ranges.push({ end: walls.triangles, building: b, start })

@@ -1,0 +1,136 @@
+// cairo-map's three.js loader. No framework; three is the only dependency.
+//
+//   import { CairoMap } from "cairo-map"
+//   const city = await CairoMap.load("https://hazem3500.github.io/cairo-map/data/")
+//   scene.add(city)
+//   // every frame (or when the camera moves):
+//   city.update(camera)
+//
+// Map data © OpenStreetMap contributors, ODbL 1.0: show that credit wherever the map is seen.
+
+import * as THREE from "three"
+import { decodeTile } from "./format.js"
+import { buildBase, buildTile, defaultPalette } from "./tile.js"
+
+export { decodeTile, encodeTile, FORMAT } from "./format.js"
+export { buildTile, buildBase, defaultPalette } from "./tile.js"
+export const CREDIT = "© OpenStreetMap contributors"
+
+export class CairoMap extends THREE.Group {
+    /**
+     * @param {string} url the data folder (with manifest.json), ending in a slash
+     * @param {object} [opts] radius: metres around the camera to keep loaded (default 2200); showFiller: draw the
+     *   invented filler blocks (default true); colourBySource: colour buildings by where their height came from;
+     *   palette: colours (see defaultPalette); fetch: a fetch function
+     */
+    static async load(url, opts = {}) {
+        const f = opts.fetch ?? fetch
+        const manifest = await (await f(new URL("manifest.json", url))).json()
+        if (!String(manifest.format).startsWith("cairo-map/1")) throw new Error(`unknown map format ${manifest.format}`)
+        const map = new CairoMap(url, manifest, opts)
+        const base = decodeTile(new Uint8Array(await (await f(new URL(manifest.base.file, url))).arrayBuffer()))
+        map.base = base
+        map.add(buildBase(base, manifest, opts))
+        return map
+    }
+
+    constructor(url, manifest, opts) {
+        super()
+        this.name = "cairo-map"
+        this.url = url
+        this.manifest = manifest
+        this.opts = { radius: 2200, showFiller: true, colourBySource: false, palette: defaultPalette, ...opts }
+        this.tiles = new Map() // key -> { state, group, data }
+        this.landmarks = manifest.landmarks
+    }
+
+    /** Loads tiles near the camera and drops far ones. Cheap to call every frame. */
+    update(camera) {
+        const { tileSize: size } = this.manifest
+        const p = new THREE.Vector3()
+        camera.getWorldPosition(p)
+        this.worldToLocal(p)
+        // Look a little ahead of the camera, and further when it flies high.
+        const reach = this.opts.radius + Math.max(0, p.y) * 1.5
+        for (const t of this.manifest.tiles) {
+            const key = `${t.col}_${t.row}`
+            const cx = (t.col + 0.5) * size, cz = (t.row + 0.5) * size
+            const d = Math.max(0, Math.hypot(cx - p.x, cz - p.z) - size * 0.71)
+            const have = this.tiles.get(key)
+            if (d < reach && !have) this.#load(key, t)
+            else if (d > reach * 1.4 && have?.group) this.#drop(key)
+        }
+    }
+
+    /** Resolves when every tile within reach of the camera has loaded. */
+    async ready(camera) {
+        this.update(camera)
+        await Promise.all([...this.tiles.values()].map(t => t.promise))
+    }
+
+    async #load(key, t) {
+        const entry = { state: "loading", group: null, data: null }
+        this.tiles.set(key, entry)
+        entry.promise = (async () => {
+            try {
+                const res = await (this.opts.fetch ?? fetch)(new URL(t.file, this.url))
+                entry.data = decodeTile(new Uint8Array(await res.arrayBuffer()))
+                if (this.tiles.get(key) !== entry) return
+                entry.group = buildTile(entry.data, this.manifest, this.opts)
+                this.add(entry.group)
+                entry.state = "ready"
+                this.dispatchEvent({ type: "tile", key, tile: entry.data })
+            } catch (err) {
+                entry.state = "failed"
+                console.warn(`cairo-map: tile ${key} failed`, err)
+            }
+        })()
+    }
+
+    #drop(key) {
+        const e = this.tiles.get(key)
+        this.tiles.delete(key)
+        if (!e?.group) return
+        this.remove(e.group)
+        e.group.traverse(o => o.geometry?.dispose())
+    }
+
+    /** Rebuilds the loaded tiles with new options (e.g. { colourBySource: true }). */
+    restyle(opts) {
+        Object.assign(this.opts, opts)
+        for (const e of this.tiles.values()) {
+            if (!e.group) continue
+            this.remove(e.group)
+            e.group.traverse(o => o.geometry?.dispose())
+            e.group = buildTile(e.data, this.manifest, this.opts)
+            this.add(e.group)
+        }
+    }
+
+    /** The building under a raycast, with its district: { building, district, point } or null. */
+    pick(raycaster) {
+        const meshes = []
+        this.traverse(o => o.name === "buildings" && meshes.push(o))
+        const hit = raycaster.intersectObjects(meshes, false)[0]
+        if (!hit) return null
+        const ranges = hit.object.userData.ranges
+        let lo = 0, hi = ranges.length - 1
+        while (lo < hi) {
+            const mid = (lo + hi) >> 1
+            if (ranges[mid].end <= hit.faceIndex) lo = mid + 1
+            else hi = mid
+        }
+        const b = ranges[lo].building
+        return { building: b, district: this.manifest.districts[b.district], point: hit.point }
+    }
+
+    /** Metres on the map's plane for a latitude and longitude, and back. */
+    project(lat, lon) {
+        const { origin, projection: pr } = this.manifest
+        return { x: (lon - origin.lon) * pr.metresPerDegreeLon, z: -(lat - origin.lat) * pr.metresPerDegreeLat }
+    }
+    unproject(x, z) {
+        const { origin, projection: pr } = this.manifest
+        return { lat: origin.lat - z / pr.metresPerDegreeLat, lon: origin.lon + x / pr.metresPerDegreeLon }
+    }
+}
