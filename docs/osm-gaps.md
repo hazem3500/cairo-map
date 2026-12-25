@@ -16,7 +16,7 @@ Add `building:levels` (floors above ground) or `height` (metres) to buildings yo
 | Zamalek | 767 | 48 (6%) |
 | Gezira | 292 | 8 (3%) |
 | Bulaq | 1216 | 0 (0%) |
-| Islamic Cairo | 1133 | 5 (0%) |
+| Islamic Cairo | 1132 | 4 (0%) |
 | Sayyida Zeinab | 1011 | 9 (1%) |
 | Dokki and Agouza | 2446 | 83 (3%) |
 | Ramses and Azbakeya | 201 | 1 (0%) |

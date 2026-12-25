@@ -64,6 +64,8 @@ If you use the ground layer:
 | Estimated heights where neither OSM nor the raster has one (marked `guessed` in the tiles) | Rules in `pipeline/`, from `corrections/districts.json` | ODbL 1.0 (derived) | every build |
 | Street-wall blocks where neither OSM nor Open Buildings has an outline (marked `filler`) | Generated along OSM streets | ODbL 1.0 (derived) | every build |
 | The ground (`ground.bin`): the bare ground under everything, the Nile at one level, from the Muqattam slope to the river | Copernicus DEM GLO-30 Public (`Copernicus_DSM_COG_10_N30_00_E031_00_DEM`), smoothed by `pipeline/ground.mjs` | Copernicus WorldDEM-30 licence (not the ODbL; separate file, credit and disclaimer above) | 2021 release, file of 2022-05-09, read 2026-12-25; pinned in `pipeline/ground.lock.json` |
+| The Citadel: the Mosque of Muhammad Ali, its courtyard and the curtain wall with towers (`data/models/citadel.json`, from `models/citadel/parts.json`) | Hand-built from OSM outlines and published dimensions; photographs only looked at, listed in `models/citadel/SOURCES.md` | ODbL 1.0 | 2026-12-25 |
+| The Citadel's rock spur (a level ring in the ground, `corrections/ground.json`) | Ring from OSM (`barrier=city_wall`); level from the Copernicus ground under it | Part of the ground file (Copernicus licence) | 2026-12-25 |
 | The Cairo Tower's shaft | Hand-made shape in `corrections/landmarks.json` | ODbL 1.0 | 2026-12-25 |
 | Hand corrections in `corrections/` | Contributors to this repository | ODbL 1.0 | per commit |
 

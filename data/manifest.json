@@ -42,12 +42,51 @@
  "ground": {
   "file": "ground.bin",
   "bytes": 254424,
-  "sha256": "16ca561fced8a304364c0668cd8284a14eecd8a41746907b1141a0088205cd88",
+  "sha256": "7b6567b7f4139e6e876c81c0c1557b1de305dc88e23580259f1fd8b0fca923fd",
   "cell": 15,
   "source": "Copernicus DEM GLO-30, smoothed to bare ground",
   "licence": "Copernicus WorldDEM-30 licence (not the ODbL): see LICENSE.md",
   "notice": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
  },
+ "models": [
+  {
+   "id": "citadel",
+   "name": "The Citadel of Cairo: the Mosque of Muhammad Ali, its courtyard, and the curtain wall on the rock spur",
+   "ar": "مسجد محمد علي وقلعة صلاح الدين",
+   "file": "models/citadel.json",
+   "bytes": 23086,
+   "sha256": "48b2a302fbfb8486a710d2a3e41116936352860658f7bf74d4910494b8538c80",
+   "x": 2325.43,
+   "z": 1713.7,
+   "heading": 132,
+   "triangles": 36598,
+   "replaces": [
+    "r446128",
+    "w1104471451",
+    "w1104471452",
+    "w1104471453",
+    "w1104471454",
+    "w1104471455",
+    "w1104471456",
+    "w1104471457",
+    "w1104471458",
+    "w1104471459",
+    "w1104471460",
+    "w1104471461",
+    "w1104471462",
+    "w1104471463",
+    "w1104471464",
+    "w1104471465",
+    "w1104471466",
+    "w1104471467",
+    "w1104471468",
+    "w1104471469",
+    "w1104471470"
+   ],
+   "licence": "ODbL-1.0",
+   "sources": "models/citadel/SOURCES.md"
+  }
+ ],
  "tiles": [
   {
    "id": "-1_-1",
@@ -369,9 +408,9 @@
    "col": 2,
    "row": 1,
    "file": "tiles/2_1.bin",
-   "bytes": 109779,
-   "sha256": "bdadf2a4d471ae9896f03916eb1433390002a37c62829d862d36aa7a51b457c3",
-   "buildings": 1341
+   "bytes": 108297,
+   "sha256": "1b9a238e4552b608cc8437caa77544ef7c1025b08af578e89a460554dbf99228",
+   "buildings": 1328
   },
   {
    "id": "2_2",
@@ -702,37 +741,37 @@
   }
  ],
  "stats": {
-  "total": 49912,
-  "realOutlines": 46849,
-  "realHeights": 40101,
+  "total": 49915,
+  "realOutlines": 46852,
+  "realHeights": 40103,
   "invented": 3063,
   "outline": {
-   "osm": 10166,
-   "open-buildings": 36683,
+   "osm": 10165,
+   "open-buildings": 36687,
    "by-hand": 0,
    "filler": 3063
   },
   "height": {
-   "osm-height": 79,
+   "osm-height": 78,
    "osm-levels": 233,
-   "open-buildings": 39789,
+   "open-buildings": 39792,
    "by-hand": 0,
-   "guessed": 9811
+   "guessed": 9812
   },
   "heightCheck": {
-   "known": 312,
-   "compared": 297,
+   "known": 311,
+   "compared": 296,
    "noSignal": 6,
    "atCap": 9,
    "raster": {
-    "n": 297,
+    "n": 296,
     "mae": 7,
-    "median": 4.6,
-    "bias": 2.3
+    "median": 4.5,
+    "bias": 2.2
    },
    "districtGuess": {
-    "n": 297,
-    "mae": 13.4,
+    "n": 296,
+    "mae": 13.5,
     "median": 8.9,
     "bias": 2.2
    }
