@@ -1,4 +1,4 @@
-# The cairo-map format (version 1.1)
+# The cairo-map format (version 1.2)
 
 Everything lives in `data/`:
 
@@ -160,13 +160,14 @@ about the vertical. `replaces` lists the OSM elements the model stands in for: t
 **The parts file** (`cairo-map-model/1`): `{ format, name, units: "m", frame, budget: { triangles }, materials, parts }`.
 The frame is x right, y up, z toward the qibla, origin on the floor at the middle of the prayer hall. `materials` maps a
 name to `{ color, roughness, metalness?, vary?, texture? }` (`vary` is a per-part colour variation, `texture` one of
-`ashlar`, `soft`). Each part is `{ id, kind, material, at: [x, y, z], on, ... }`:
+`ashlar` (stone courses), `soft` (blotchy), `fine` (a faint grain, for smooth lead, plaster and alabaster)). Each part is `{ id, kind, material, at: [x, y, z], on, ... }`:
 
 | kind | what it is | its own fields |
 | --- | --- | --- |
 | `box` | a block with chamfered edges | `size [w, h, d]`, `bevel` |
+| `frustum` | a rectangle narrowing to a smaller one: a pyramid without its capstone | `size [w, d]`, `top [w, d]`, `h` |
 | `cyl`, `lathe` | a cylinder, a solid of revolution | `r`, `h`, or `profile [[r, y]...]`, `seg` |
-| `dome`, `arch`, `archwall` | domes, an arch, a wall with an arched opening | `r`, `h`, `span`... |
+| `dome`, `arch`, `archwall` | domes, an arch, a wall with an arched opening | `r`, `rise`, `ribs`, `ribDepth`, `span`... |
 | `prism` | a polygon extruded | `outline [[x, z]...]`, `h` |
 | `sweep`, `crenel` | a section swept along a path that follows the ground; merlons along it | `path`, `section`, `pitch`, `size` |
 
@@ -182,10 +183,37 @@ touches it (within 6 cm), none floats or sinks, parts of different groups do not
 in its own file, apart from the Copernicus ground. Sources and credits for each model are next to it
 (`models/citadel/SOURCES.md`).
 
+## Far landmarks
+
+Some landmarks are far outside the tiles: the Giza pyramids are 12 km from Tahrir, and the map only covers about 5 km.
+`manifest.far` lists them, each a parts file like any model (above), and the loader shows them without any tile or
+ground layer there:
+
+```
+{ id, name, ar, file, bytes, sha256, x, y, z, heading, triangles, plateau: { radius, colour, drop }, haze: { range, max }, licence, sources }
+```
+
+- **Where.** `x`, `z` are map metres of the model's origin (the true position, projected like everything else, so the
+  pyramids are 12.15 km from Tahrir in the model and 12.17 km on the globe). `y` is how many metres the model's ground
+  stands above Tahrir, stated by hand where no ground layer reaches. `heading` works as for models; 180 means the
+  model's x axis points east and its z axis south, like the map.
+- **What it stands on.** `plateau` is a flat disc of rock at `y` (`radius` metres, `colour`), with a cliff of `drop`
+  metres down to the valley floor. `manifest.farGround` is that floor, `{ y, size, x, z, colour, haze }`: one flat
+  square running out to the horizon, below the Nile so that it never shows inside the tiles.
+- **How it fades.** The scene's fog ends long before 12 km, so far landmarks do not use it. Each of their materials
+  blends toward the sky colour by `max * (1 - exp(-distance / range))` (distance from the camera, in metres), the same
+  for the landmark, its rock and the floor (the floor's `max` is 1, so it melts into the sky at the horizon; a
+  landmark's is lower, so it stays readable). Pass the sky colour as `CairoMap.load(url, { haze })` (default
+  `0xe9d9bd`, the demo's), and set the camera's `far` to 100 km or more so the floor reaches the horizon.
+- **The check** is the same as for models, on flat ground, with its own triangle budget: the build stops if a far
+  landmark fails it. `CairoMap.load(url, { far: false })` skips them. A reader that ignores `manifest.far` shows a
+  valid map, only without the pyramids.
+
 ## Versioning
 
-`manifest.format` is `cairo-map/1.1`. New fields go at the end of the JSON header or in new files, so version 1 readers
+`manifest.format` is `cairo-map/1.2`. New fields go at the end of the JSON header or in new files, so version 1 readers
 keep working; a change that breaks readers becomes `cairo-map/2`. 1.1 adds `ground.bin` and `manifest.ground` (an
 older reader ignores both and draws everything on the flat plane, as before) and drops the hand-made Citadel hill from
 `base.bin`, so with an older reader the Citadel now stands on flat ground like the rest. `manifest.credit` grew the
-Copernicus notice: show the whole string.
+Copernicus notice: show the whole string. 1.2 adds `manifest.far` and `manifest.farGround` (an older reader ignores both and
+draws the map without the pyramids).
