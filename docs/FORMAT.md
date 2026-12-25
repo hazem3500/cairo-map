@@ -1,4 +1,4 @@
-# The cairo-map format (version 1.2)
+# The cairo-map format (version 1.3)
 
 Everything lives in `data/`:
 
@@ -46,6 +46,12 @@ L bytes  UTF-8 JSON: { col, row, strings: [...], count: { buildings, roads, area
          then the records, in this order: buildings, roads, areas, poles
 ```
 
+**Paint (1.3).** When OSM says what a building looks like, the tile's JSON header has `paint: [[i, wall, roof, material], ...]`,
+one entry per such building: `i` its index among the tile's buildings, `wall` and `roof` the colour as 0xRRGGBB (as a JSON
+number) or -1 for none, `material` an index into `Material` (0 none, 1 brick, 2 stone, 3 concrete, 4 plaster, 5 glass,
+6 wood, 7 metal) from `building:material`. Buildings not listed have no paint, and readers that do not know the key
+ignore it. `decodeTile` gives such a building `paint: { wall, roof, material }`; the loader prefers it to the district palette.
+
 Names are indexes into `strings` (`0xffff` means none). An OSM reference is a type byte (0 none, 1 node, 2 way,
 3 relation) and the id as a float64, shown as `n123`, `w123` or `r123`.
 
@@ -61,7 +67,7 @@ repeats the first, so close them yourself when drawing (the writer guarantees th
 | uint8 | heightFrom | where the height came from: 0 `osm-height`, 1 `osm-levels`, 2 `open-buildings` (read from Google's Open Buildings 2.5D Temporal raster, ODbL; typical error in Cairo in `docs/height-check.md`), 3 `by-hand`, 4 `guessed` |
 | uint8 | roof | 0 flat, 1 gabled, 2 hipped, 3 pyramidal, 4 dome, 5 onion, 6 skillion, 7 round |
 | uint8 | use | 0 building, 1 worship, 2 historic, 3 tower, 4 civic, 5 museum, 6 bridge, 7 kiosk |
-| uint8 | district | index into `manifest.districts` |
+| uint8 | district | index into `manifest.districts`: the district whose real border holds the building (1.3; earlier maps used the nearest of a few seed points) |
 | uint8 | flags | 1 a part of a bigger building (`building:part`), 2 a minaret was guessed for it, 4 stands on a hill (set by earlier builds that had a hand-made hill; the ground layer replaces it) |
 | uint16 | height | top of the walls and roof, decimetres above street level |
 | uint16 | base | where the walls start, decimetres (above 0 for parts that float, like a dome on a drum, or on a hill) |
@@ -212,9 +218,28 @@ ground layer there:
 
 ## Versioning
 
-`manifest.format` is `cairo-map/1.2`. New fields go at the end of the JSON header or in new files, so version 1 readers
+`manifest.format` is `cairo-map/1.3`. New fields go at the end of the JSON header or in new files, so version 1 readers
 keep working; a change that breaks readers becomes `cairo-map/2`. 1.1 adds `ground.bin` and `manifest.ground` (an
 older reader ignores both and draws everything on the flat plane, as before) and drops the hand-made Citadel hill from
 `base.bin`, so with an older reader the Citadel now stands on flat ground like the rest. `manifest.credit` grew the
 Copernicus notice: show the whole string. 1.2 adds `manifest.far` and `manifest.farGround` (an older reader ignores both and
-draws the map without the pyramids).
+draws the map without the pyramids). 1.3 gives
+`manifest.districts` real borders and a character each (below), and tiles the `paint` header key; the building record is
+unchanged, so an older reader still reads every tile (its district colours come from `style`, as before).
+
+## Districts
+
+`manifest.districts[i]` (the index in each building's `district` byte):
+
+```
+{ id, name, ar, style, height: [low, high], era, about, walls: ["#rrggbb", ...], roof: "#rrggbb", material,
+  border: { source: "osm" | "hand" | "none", note }, sources: [url, ...] }
+```
+
+`border.source` says where the district's border came from: OSM neighbourhood polygons, a hand-drawn ring, or none (the
+district for everything outside the others). The borders themselves are in `corrections/districts.json`, not in the
+tiles. `walls` is the wall palette (a building takes one of them by its position), `roof` the roof colour, `height` the
+range used where a height is only guessed. `sources` are the freely licensed pages the description was read from. The
+loader colours a building by, in order: OSM's `building:colour`, OSM's `building:material`, its use (a mosque, a
+museum), the district's `walls`. `CairoMap.load(url, { colourByDistrict: true })` instead paints each district one flat
+colour (`city.districtColours()` for a legend); the demo's "Show districts" checkbox does this.

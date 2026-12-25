@@ -81,7 +81,7 @@ The honest list of what's wrong or made up:
   outline: about 7 m off on average in Cairo ([measured](docs/height-check.md)), and often too tall by a few metres.
   The raster stops at 100 m and reads towers low, so towers keep OSM's or hand-set heights; where it saw no building
   (about one in seven) the height is still a guess from the district's usual range
-  ([`corrections/districts.json`](corrections/districts.json)), and the districts are a rough sketch, not real borders.
+  ([`corrections/districts.json`](corrections/districts.json)), and the districts are drawn from OSM's real neighbourhood borders (below).
 - **Open Buildings outlines are satellite-traced, not surveyed.** Where OSM has no building, the map takes Google's
   [Open Buildings](https://sites.research.google/gr/open-buildings/) outline (confidence 0.70 or more), cut back from
   OSM buildings and streets. In packed blocks neighbours can merge into one shape, and a small shed or a courtyard
@@ -94,7 +94,16 @@ The honest list of what's wrong or made up:
   above the real streets, cliffs are rounded off over about a hundred metres, and the Nile lies at one level
   (about 7 m below Tahrir, with the banks about 5 m above the water) rather than following the real walls and slopes
   of the corniche. Streets, areas and bridge decks follow it; no tunnels, underpasses or terraces.
-- **Roofs are mostly flat** (right for most of Cairo); domes and pyramids only where OSM maps a roof shape.
+- **Districts have a character, read from descriptions, not measured.** Eleven districts take their borders from OSM's
+  neighbourhood polygons (one is cut by hand at a stated latitude; none needed a hand-drawn ring), and each has an era,
+  a wall palette, a roof colour and a mix of roof shapes taken from its Wikipedia description
+  ([`corrections/districts.json`](corrections/districts.json)). The colours and the roof mix are our reading of those
+  words. They only fill in what is missing: a mapped height, floor count, roof shape, `building:colour`,
+  `building:material` or `roof:colour` always wins, and a measured height is never changed. OSM tags colour or
+  material on only 14 buildings here, so almost every wall colour is a district default. The qism (ward) borders are not
+  in OSM here, so Bulaq, the old city and the rest are unions of shiakha polygons that we chose by hand.
+- **Roofs are mostly flat** (right for most of Cairo); domes and pyramids only where OSM maps a roof shape. Villa
+  districts (Garden City, Zamalek, Manial) get some hipped and pyramidal roofs on small untagged buildings.
 - **Most landmarks are still simple shapes.** The Citadel, the Cairo Tower, the Egyptian Museum, the Sultan Hassan and Al-Rifai mosques and the pyramids are hand-built models; the rest are OSM boxes.
 - **The area is small**: about 5.6 by 5.1 km around Tahrir. The pyramids, Heliopolis and Maadi aren't in it.
 
