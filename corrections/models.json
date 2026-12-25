@@ -101,6 +101,32 @@
           62
         ]
       }
+    },
+    {
+      "id": "sultan-hassan",
+      "name": "The Sultan Hassan and Al-Rifai mosques",
+      "ar": "مسجد السلطان حسن والرفاعي",
+      "file": "models/sultan-hassan/parts.json",
+      "at": [
+        30.032277,
+        31.256648
+      ],
+      "heading": 136,
+      "replaces": [
+        "w24908256",
+        "w24908268"
+      ],
+      "replacesNote": "w24908268 is the Sultan Hassan Mosque's outline, w24908256 Al-Rifai's; the model is built on the same two outlines",
+      "clear": {
+        "x": [
+          -80,
+          124
+        ],
+        "z": [
+          -112,
+          64
+        ]
+      }
     }
   ],
   "far": [

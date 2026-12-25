@@ -48,7 +48,9 @@ export const views = {
     // The Cairo Tower from the river, a little above the water: the way most photographs take it (the model in models/cairo-tower).
     tower: { from: [-900, 28, 110], target: [-1097, 92, -180], fov: 38, agl: true },
     // The Egyptian Museum from the garden in front, low, the way most photographs take it (the model in models/egyptian-museum).
-    museum: { from: [-182, 38, -214], target: [-197, 11, -340], fov: 44, agl: true },
+    museum: { from: [-120, 40, -212], target: [-197, 11, -340], fov: 44, agl: true },
+    // The Sultan Hassan and Al-Rifai mosques from the Citadel side, the way the old photographs take them (the model in models/sultan-hassan).
+    mosques: { from: [2242, 70, 1485], target: [2037, 38, 1294], fov: 38, agl: true },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)

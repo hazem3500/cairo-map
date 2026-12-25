@@ -105,8 +105,11 @@ underpasses still lie on the surface.
   Ramses Hilton and Maspero silhouettes, Al-Azhar, Sultan Hassan, Muhammad Ali's mosque, Bab Zuweila.
 - **Done so far: the Citadel** (`models/citadel/`): the Mosque of Muhammad Ali, its courtyard, clock tower and the
   curtain wall with its towers on a steep rock spur, built by hand and loaded as a model (`docs/FORMAT.md`, Models).
+  Also done: the Cairo Tower (`models/cairo-tower/`, with the new `helix` part kind for its lattice; the old pole special
+  case is gone), the Egyptian Museum (`models/egyptian-museum/`, on one plinth because the ground slopes 2.6 m under it)
+  and the Sultan Hassan and Al-Rifai mosques (`models/sultan-hassan/`, one model for the pair, on their OSM outlines).
   Next: the rest of the Citadel (Al-Nasir Muhammad's mosque, the Gawhara palace, the Police museum, Bab al-Azab) and
-  the mosque's interior, then Sultan Hassan and Al-Rifai across the square, Al-Azhar, Bab Zuweila.
+  the mosque's interior, the museum's forecourt and the mosques' carved fronts and muqarnas, then Al-Azhar, Bab Zuweila.
 - Minarets with their real shapes and heights, mapped in OSM where missing.
 - The Nile bridges and the corniche: decks, railings, lamp rhythm, the river walls.
 - **Done: the pyramids at their real distance** (`models/giza/`): Khufu, Khafre, Menkaure and the Sphinx, 12.15 km from

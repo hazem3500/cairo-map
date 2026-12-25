@@ -168,7 +168,8 @@ name to `{ color, roughness, metalness?, vary?, texture? }` (`vary` is a per-par
 | `frustum` | a rectangle narrowing to a smaller one: a pyramid without its capstone | `size [w, d]`, `top [w, d]`, `h` |
 | `cyl`, `lathe` | a cylinder, a solid of revolution | `r`, `h`, or `profile [[r, y]...]`, `seg` |
 | `dome`, `arch`, `archwall` | domes, an arch, a wall with an arched opening | `r`, `rise`, `ribs`, `ribDepth`, `span`... |
-| `prism` | a polygon extruded | `outline [[x, z]...]`, `h` |
+| `prism` | a polygon extruded | `outline [[x, z]...]` (or `pts`), `h` |
+| `helix` | bars winding round a shape of revolution (a lattice shaft) | `profile [[r, y]...]`, `turns` (negative winds the other way, 0 is straight), `starts`, `w`, `t`, `seg`, `phase` |
 | `sweep`, `crenel` | a section swept along a path that follows the ground; merlons along it | `path`, `section`, `pitch`, `size` |
 
 Shared fields: `yaw` (degrees), `y` null with `on` (the id of the part it rests on, or `"ground"`), `dy`, `group`,

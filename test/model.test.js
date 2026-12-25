@@ -52,6 +52,15 @@ test("the Cairo Tower model passes its own check, inside its budget, and stands 
     assert.ok(Math.abs(Math.max(...g.parts.map(p => p.y1)) - 187) < 0.1)
 })
 
+test("the Egyptian Museum and the two mosques pass their own checks, inside their budgets", () => {
+    for (const name of ["egyptian-museum", "sultan-hassan"]) {
+        const spec = JSON.parse(fs.readFileSync(new URL(`../models/${name}/parts.json`, import.meta.url), "utf8"))
+        const r = checkModel(spec, buildGeometry(spec))
+        assert.deepEqual(r.problems, [], name)
+        assert.ok(r.triangles <= r.budget, name)
+    }
+})
+
 test("a helix makes bars that wind round a shape, and a straight one when it has no turns", () => {
     const m = model([{ id: "h", kind: "helix", material: "stone", on: "ground", at: [0, 0, 0], profile: [[5, 0], [4, 20]], turns: 1, starts: 3, w: 1, t: 1, sink: 1 }])
     const g = buildGeometry(m)

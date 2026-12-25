@@ -67,7 +67,9 @@ If you use the ground layer:
 | The Citadel: the Mosque of Muhammad Ali, its courtyard and the curtain wall with towers (`data/models/citadel.json`, from `models/citadel/parts.json`) | Hand-built from OSM outlines and published dimensions; photographs only looked at, listed in `models/citadel/SOURCES.md` | ODbL 1.0 | 2026-12-25 |
 | The Giza pyramids and the Great Sphinx (`data/models/giza.json`, from `models/giza/parts.json`), shown as a far landmark outside the tiles | Hand-built from OSM positions and published dimensions (Wikipedia, CC BY-SA 4.0: numbers only, nothing copied); the plateau height above Tahrir is an approximate figure set by hand; listed in `models/giza/SOURCES.md` | ODbL 1.0 | 2026-12-25 |
 | The Citadel's rock spur (a level ring in the ground, `corrections/ground.json`) | Ring from OSM (`barrier=city_wall`); level from the Copernicus ground under it | Part of the ground file (Copernicus licence) | 2026-12-25 |
-| The Cairo Tower's shaft | Hand-made shape in `corrections/landmarks.json` | ODbL 1.0 | 2026-12-25 |
+| The Cairo Tower: base, lattice shaft, crown and spire (`data/models/cairo-tower.json`, from `models/cairo-tower/parts.json`) | Hand-built from OSM outlines and heights and published dimensions; photographs only looked at, listed in `models/cairo-tower/SOURCES.md` | ODbL 1.0 | 2026-12-25 |
+| The Egyptian Museum (`data/models/egyptian-museum.json`, from `models/egyptian-museum/parts.json`) | Hand-built from OSM outlines and heights and published facts; photographs only looked at, listed in `models/egyptian-museum/SOURCES.md` | ODbL 1.0 | 2026-12-25 |
+| The Sultan Hassan and Al-Rifai mosques (`data/models/sultan-hassan.json`, from `models/sultan-hassan/parts.json`) | Hand-built on the two OSM outlines with published dimensions; photographs only looked at, listed in `models/sultan-hassan/SOURCES.md` | ODbL 1.0 | 2026-12-25 |
 | Hand corrections in `corrections/` | Contributors to this repository | ODbL 1.0 | per commit |
 
 No other map source is used. Nothing was copied or traced from Google Maps, Bing, Apple Maps or any other commercial

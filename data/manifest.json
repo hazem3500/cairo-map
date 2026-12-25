@@ -125,6 +125,24 @@
    ],
    "licence": "ODbL-1.0",
    "sources": "models/egyptian-museum/SOURCES.md"
+  },
+  {
+   "id": "sultan-hassan",
+   "name": "The Sultan Hassan and Al-Rifai mosques",
+   "ar": "مسجد السلطان حسن والرفاعي",
+   "file": "models/sultan-hassan.json",
+   "bytes": 34771,
+   "sha256": "f92017b2bda6770466e322f6ba52f6f5e912c86c81b7c0838e334e7473c16121",
+   "x": 2018.61,
+   "z": 1340.08,
+   "heading": 136,
+   "triangles": 54458,
+   "replaces": [
+    "w24908256",
+    "w24908268"
+   ],
+   "licence": "ODbL-1.0",
+   "sources": "models/sultan-hassan/SOURCES.md"
   }
  ],
  "far": [
@@ -423,9 +441,9 @@
    "col": 1,
    "row": 1,
    "file": "tiles/1_1.bin",
-   "bytes": 196809,
-   "sha256": "e503416f53e0fea340fe013942ad525d9e1539a1a30030bc5fdcd3ad06c869c0",
-   "buildings": 3093
+   "bytes": 197191,
+   "sha256": "608ab2c1e5638a0356b8a84b8038cc492a5fb8b7e39f14f9b83db4d122958fa4",
+   "buildings": 3103
   },
   {
    "id": "1_2",
@@ -486,9 +504,9 @@
    "col": 2,
    "row": 1,
    "file": "tiles/2_1.bin",
-   "bytes": 108033,
-   "sha256": "20b4ceea7cbfdba19401bef02126ac0197b86f58da9b5e03165628f4ff22c73b",
-   "buildings": 1324
+   "bytes": 108206,
+   "sha256": "34330e4e09a705939b32b593087a87494aad54a6f96c23fb771022dfa224bc31",
+   "buildings": 1330
   },
   {
    "id": "2_2",
@@ -819,22 +837,22 @@
   }
  ],
  "stats": {
-  "total": 49902,
-  "realOutlines": 46839,
-  "realHeights": 40095,
-  "invented": 3063,
+  "total": 49918,
+  "realOutlines": 46831,
+  "realHeights": 40089,
+  "invented": 3087,
   "outline": {
-   "osm": 10164,
-   "open-buildings": 36675,
+   "osm": 10162,
+   "open-buildings": 36669,
    "by-hand": 0,
-   "filler": 3063
+   "filler": 3087
   },
   "height": {
    "osm-height": 77,
    "osm-levels": 233,
-   "open-buildings": 39785,
+   "open-buildings": 39779,
    "by-hand": 0,
-   "guessed": 9807
+   "guessed": 9829
   },
   "heightCheck": {
    "known": 310,

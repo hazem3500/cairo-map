@@ -16,7 +16,7 @@ Add `building:levels` (floors above ground) or `height` (metres) to buildings yo
 | Zamalek | 767 | 48 (6%) |
 | Gezira | 292 | 8 (3%) |
 | Bulaq | 1216 | 0 (0%) |
-| Islamic Cairo | 1132 | 4 (0%) |
+| Islamic Cairo | 1130 | 4 (0%) |
 | Sayyida Zeinab | 1011 | 9 (1%) |
 | Dokki and Agouza | 2446 | 83 (3%) |
 | Ramses and Azbakeya | 201 | 1 (0%) |
@@ -42,16 +42,16 @@ Here the map invents plain blocks. Drawing the real buildings along these street
 | Al Sharikat Street | 23 | [w361257796](https://www.openstreetmap.org/way/361257796) |
 | Orabi Street | 22 | [w305980146](https://www.openstreetmap.org/way/305980146) |
 | Kolot Bek Street | 22 | [w690710144](https://www.openstreetmap.org/way/690710144) |
+| Al Sultan Hassan Street | 21 | [w25049202](https://www.openstreetmap.org/way/25049202) |
 | Al Markz Al Hadary Street | 21 | [w47513679](https://www.openstreetmap.org/way/47513679) |
 | Al Mansoureya Street | 20 | [w53224232](https://www.openstreetmap.org/way/53224232) |
 | Wasem Hassn Street | 20 | [w10873195](https://www.openstreetmap.org/way/10873195) |
 | Al Nil Street | 19 | [w153834046](https://www.openstreetmap.org/way/153834046) |
 | Gawhar Al Qa'ed Street | 18 | [w24748900](https://www.openstreetmap.org/way/24748900) |
+| Al Refaei Street | 18 | [w25049172](https://www.openstreetmap.org/way/25049172) |
 | Salah Salem Street | 16 | [w49714707](https://www.openstreetmap.org/way/49714707) |
 | Al Gemhoureya Street | 16 | [w28718825](https://www.openstreetmap.org/way/28718825) |
 | Al Dokki Street | 16 | [w50220395](https://www.openstreetmap.org/way/50220395) |
-| Salah Al Din Street | 16 | [w715021127](https://www.openstreetmap.org/way/715021127) |
-| Zain Ibn Hatem Street | 16 | [w47513626](https://www.openstreetmap.org/way/47513626) |
 
 ## Street names
 
@@ -64,7 +64,7 @@ A few without English names:
 
 ## Mosques with no minaret mapped
 
-69 mosques have no minaret in OSM, so the map guesses one at a corner. Map it as a node or a
+67 mosques have no minaret in OSM, so the map guesses one at a corner. Map it as a node or a
 small way with `man_made=tower` + `tower:type=minaret` (and a `height` if you know it).
 
 - Mosque of Ahmed Ibn Tulun [r74081](https://www.openstreetmap.org/relation/74081)
@@ -77,8 +77,6 @@ small way with `man_made=tower` + `tower:type=minaret` (and a `height` if you kn
 - Al-Tala'ee Mosque [r17770431](https://www.openstreetmap.org/relation/17770431)
 - Hussein Mosque [w24748791](https://www.openstreetmap.org/way/24748791)
 - El Azhar Mosque [w24749059](https://www.openstreetmap.org/way/24749059)
-- Al-Rifa'i Mosque [w24908256](https://www.openstreetmap.org/way/24908256)
-- Sultan Hassan Mosque [w24908268](https://www.openstreetmap.org/way/24908268)
 - Chaar Hachamaim Synagogue [w28828010](https://www.openstreetmap.org/way/28828010)
 - Sultan Alzahir Bebars Mosque [w28848324](https://www.openstreetmap.org/way/28848324)
 - Mosque of Sultan al-Muayyad [w29973662](https://www.openstreetmap.org/way/29973662)
@@ -87,6 +85,8 @@ small way with `man_made=tower` + `tower:type=minaret` (and a `height` if you kn
 - El-Sayeda Zeinab Mosque [w29974177](https://www.openstreetmap.org/way/29974177)
 - Al-Aqmar Mosque [w34204833](https://www.openstreetmap.org/way/34204833)
 - Al-Fakahani Mosque [w34205430](https://www.openstreetmap.org/way/34205430)
+- Mosque of Malika Safiya [w34319428](https://www.openstreetmap.org/way/34319428)
+- Khanqah of Shaykhu [w97172148](https://www.openstreetmap.org/way/97172148)
 
 ## Tagging slips
 

@@ -61,7 +61,7 @@ test("the tiles: open-buildings heights are only where the raster saw a building
     assert.ok(raised.filter(b => !(b.flags & 4)).every(b => (b.height * 2) % 1 === 0 && b.height >= 2.5 && b.height < SATURATED), "half metres, from 2.5 m, short of the cap")
     assert.ok(all.filter(b => b.outline === "filler").every(b => b.heightFrom === "guessed"))
     const s = m.stats.height
-    assert.equal(s["osm-height"] + s["osm-levels"] + s["by-hand"], 311, "mapped and hand heights are untouched (312 before the mosque was replaced by its model)")
+    assert.equal(s["osm-height"] + s["osm-levels"] + s["by-hand"], 310, "mapped and hand heights are untouched (312 before the mosques were replaced by their models)")
 })
 
 test("our own error is published with its sample size", () => {

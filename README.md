@@ -58,13 +58,13 @@ height of the ground anywhere (metres above Tahrir Square's street), for putting
 Every building in the tiles says where its outline and its height came from. Today:
 
 <!-- stats:start (written by npm run build, don't edit by hand) -->
-| Of 49,902 buildings | Count | Share |
+| Of 49,918 buildings | Count | Share |
 | --- | ---: | ---: |
-| Real outlines (OpenStreetMap, Open Buildings or added by hand) | 46,839 | 93.9% |
-| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 40,095 | 80.3% |
-| Invented (filler blocks along real streets) | 3,063 | 6.1% |
+| Real outlines (OpenStreetMap, Open Buildings or added by hand) | 46,831 | 93.8% |
+| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 40,089 | 80.3% |
+| Invented (filler blocks along real streets) | 3,087 | 6.2% |
 
-Of the real heights, 310 are mapped or set by hand and 39,785 are read from the raster. **Checked against 295 Cairo buildings with a mapped height or floor count, the raster's heights are off by 6.9 m on average (median 4.5 m, bias +2.2 m); the district guess they replace was off by 13.5 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
+Of the real heights, 310 are mapped or set by hand and 39,779 are read from the raster. **Checked against 295 Cairo buildings with a mapped height or floor count, the raster's heights are off by 6.9 m on average (median 4.5 m, bias +2.2 m); the district guess they replace was off by 13.5 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
 
 OpenStreetMap as of 2026-12-01, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.
 
@@ -95,7 +95,7 @@ The honest list of what's wrong or made up:
   (about 7 m below Tahrir, with the banks about 5 m above the water) rather than following the real walls and slopes
   of the corniche. Streets, areas and bridge decks follow it; no tunnels, underpasses or terraces.
 - **Roofs are mostly flat** (right for most of Cairo); domes and pyramids only where OSM maps a roof shape.
-- **Landmarks are simple shapes.** The Cairo Tower is a tapered shaft; nothing is modelled in detail yet.
+- **Most landmarks are still simple shapes.** The Citadel, the Cairo Tower, the Egyptian Museum, the Sultan Hassan and Al-Rifai mosques and the pyramids are hand-built models; the rest are OSM boxes.
 - **The area is small**: about 5.6 by 5.1 km around Tahrir. The pyramids, Heliopolis and Maadi aren't in it.
 
 [`ROADMAP.md`](ROADMAP.md) ranks what makes it more real next, and [`docs/osm-gaps.md`](docs/osm-gaps.md) lists what
@@ -138,7 +138,7 @@ traced from Google Maps or any other source whose licence doesn't allow it.
 
 ## Licences
 
-Three licences, kept apart (the hand-built models, like the Citadel and the Giza pyramids, are part of the ODbL database; their sources, with each reference photo's author and licence, are in `models/*/SOURCES.md`):
+Three licences, kept apart (the hand-built models, like the Citadel, the Cairo Tower, the Egyptian Museum, the two mosques and the Giza pyramids, are part of the ODbL database; their sources, with each reference photo's author and licence, are in `models/*/SOURCES.md`):
 
 - **Map data** (`data/`, `corrections/`): © OpenStreetMap contributors and [Open Buildings](https://sites.research.google/gr/open-buildings/)
   by Google (offered under CC BY 4.0 or ODbL; we take ODbL), all under the
