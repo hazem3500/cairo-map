@@ -1,0 +1,109 @@
+// Cuts the features into square tiles and writes data/: tiles, base.bin (river, banks, hills), manifest.json,
+// stats.json, and the numbers block in the README.
+
+import fs from "node:fs"
+import path from "node:path"
+import { centroid } from "./geo.mjs"
+import { encodeTile, FORMAT, OutlineSource, HeightSource } from "../loader/format.js"
+
+/** Splits a polyline into runs that each stay in one tile (by segment midpoint); runs share their joining point. */
+function splitByTile(pts, keyOf) {
+    const out = []
+    let cur = null
+    for (let i = 0; i + 1 < pts.length; i++) {
+        const k = keyOf((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2)
+        if (!cur || cur.k !== k) {
+            cur = { k, pts: [pts[i]] }
+            out.push(cur)
+        }
+        cur.pts.push(pts[i + 1])
+    }
+    return out
+}
+
+export function writeData(dir, map, meta) {
+    const size = meta.area.tileSize
+    const keyOf = (x, z) => `${Math.floor(x / size)}_${Math.floor(z / size)}`
+    const tiles = new Map()
+    const tile = k => {
+        if (!tiles.has(k)) {
+            const [col, row] = k.split("_").map(Number)
+            tiles.set(k, { col, row, buildings: [], roads: [], areas: [], poles: [] })
+        }
+        return tiles.get(k)
+    }
+    for (const b of map.buildings) tile(keyOf(...centroid(b.pts))).buildings.push(b)
+    for (const a of map.areas) {
+        if (a.line) for (const run of splitByTile(a.pts, keyOf)) tile(run.k).areas.push({ ...a, pts: run.pts })
+        else tile(keyOf(...centroid(a.pts))).areas.push(a)
+    }
+    for (const r of map.roads) for (const run of splitByTile(r.pts, keyOf)) tile(run.k).roads.push({ ...r, pts: run.pts })
+    for (const p of map.poles) tile(keyOf(p.x, p.z)).poles.push(p)
+
+    fs.rmSync(path.join(dir, "tiles"), { recursive: true, force: true })
+    fs.mkdirSync(path.join(dir, "tiles"), { recursive: true })
+    const list = []
+    for (const [k, t] of [...tiles].sort(([a], [b]) => (a < b ? -1 : 1))) {
+        const bytes = encodeTile(t)
+        fs.writeFileSync(path.join(dir, "tiles", `${k}.bin`), bytes)
+        list.push({ col: t.col, row: t.row, file: `tiles/${k}.bin`, bytes: bytes.length, buildings: t.buildings.length })
+    }
+    const base = encodeTile({ col: null, row: null, buildings: [], roads: [], areas: [...map.water, ...map.banks, ...map.hills], poles: [] })
+    fs.writeFileSync(path.join(dir, "base.bin"), base)
+
+    const stats = countSources(map.buildings)
+    const manifest = {
+        format: FORMAT,
+        name: meta.area.name,
+        about: meta.area.about,
+        credit: "© OpenStreetMap contributors",
+        licence: { data: "ODbL-1.0", url: "https://www.openstreetmap.org/copyright", code: "MIT" },
+        osmDate: meta.area.osmDate,
+        origin: meta.area.origin,
+        projection: { kind: "local-equirectangular", metresPerDegreeLon: +meta.kx.toFixed(3), metresPerDegreeLat: meta.kz, note: "x = (lon - origin.lon) * metresPerDegreeLon, z = -(lat - origin.lat) * metresPerDegreeLat" },
+        bbox: meta.area.bbox,
+        rect: meta.rect,
+        tileSize: size,
+        base: { file: "base.bin", bytes: base.length },
+        tiles: list,
+        districts: meta.districts.map(({ id, name, ar, style, height }) => ({ id, name, ar, style, height })),
+        landmarks: map.landmarks,
+        stats,
+    }
+    fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n")
+    fs.writeFileSync(path.join(dir, "stats.json"), JSON.stringify(stats, null, 2) + "\n")
+    return { manifest, stats }
+}
+
+export function countSources(buildings) {
+    const outline = Object.fromEntries(OutlineSource.map(s => [s, 0]))
+    const height = Object.fromEntries(HeightSource.map(s => [s, 0]))
+    for (const b of buildings) {
+        if (b.flags & 1) continue // parts of a building are counted with it
+        outline[b.outline]++
+        height[b.heightFrom]++
+    }
+    const total = Object.values(outline).reduce((a, b) => a + b, 0)
+    const real = total - outline.filler
+    const realHeight = total - height.guessed
+    return { total, realOutlines: real, realHeights: realHeight, invented: outline.filler, outline, height }
+}
+
+const pct = (n, d) => `${((100 * n) / d).toFixed(1)}%`
+export function updateReadme(file, stats, date) {
+    if (!fs.existsSync(file)) return
+    const s = stats
+    const block = [
+        "<!-- stats:start (written by npm run build, don't edit by hand) -->",
+        `| Of ${s.total.toLocaleString("en")} buildings | Count | Share |`,
+        "| --- | ---: | ---: |",
+        `| Real outlines (OpenStreetMap or added by hand) | ${s.realOutlines.toLocaleString("en")} | ${pct(s.realOutlines, s.total)} |`,
+        `| Real heights (a mapped height or floor count, or set by hand) | ${s.realHeights.toLocaleString("en")} | ${pct(s.realHeights, s.total)} |`,
+        `| Invented (filler blocks along real streets) | ${s.invented.toLocaleString("en")} | ${pct(s.invented, s.total)} |`,
+        "",
+        `OpenStreetMap as of ${date.slice(0, 10)}. Every building in the tiles says where its outline and its height came from.`,
+        "<!-- stats:end -->",
+    ].join("\n")
+    const text = fs.readFileSync(file, "utf8")
+    fs.writeFileSync(file, text.replace(/<!-- stats:start[\s\S]*?<!-- stats:end -->/, block))
+}
