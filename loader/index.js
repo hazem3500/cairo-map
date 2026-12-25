@@ -15,7 +15,7 @@ import { buildBase, buildTile, defaultPalette } from "./tile.js"
 
 export { decodeTile, encodeTile, FORMAT } from "./format.js"
 export { buildTile, buildBase, defaultPalette } from "./tile.js"
-export const CREDIT = "© OpenStreetMap contributors · Open Buildings by Google"
+export { CREDIT, GROUND_NOTICE, Ground, decodeGround, encodeGround } from "./ground.js"
 
 export class CairoMap extends THREE.Group {
     /**

@@ -4,7 +4,7 @@
 // point as two int16 deltas.
 
 export const MAGIC = 0x31544d43 // "CMT1"
-export const FORMAT = "cairo-map/1"
+export const FORMAT = "cairo-map/1.1" // 1.1 adds the ground layer (data/ground.bin); tiles are unchanged, so 1.0 readers still work
 
 export const OutlineSource = ["osm", "open-buildings", "by-hand", "filler"]
 export const HeightSource = ["osm-height", "osm-levels", "open-buildings", "by-hand", "guessed"]

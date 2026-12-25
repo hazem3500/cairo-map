@@ -19,16 +19,28 @@ export class Mesher {
         this.p.push(...a, ...b, ...c, ...a, ...c, ...d)
         for (const k of [low, low, col, low, col, col]) this.c.push(k[0], k[1], k[2])
     }
-    /** A flat polygon at height y, facing up. `ring` is a flat [x0, z0, x1, z1, ...] array or a list of [x, z]. */
-    cap(ring, y, col) {
+    /**
+     * A polygon at height y, facing up. `ring` is a flat [x0, z0, x1, z1, ...] array or a list of [x, z]. With `g`
+     * (a function of x and z), it follows the ground: y is then above the ground, and triangles longer than 30 m are
+     * cut up so the polygon stays on the surface between its corners.
+     */
+    cap(ring, y, col, g = null) {
         const pts = toVec2(ring)
         if (pts.length < 3) return
         for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) {
             const a = pts[i], b = pts[j], c = pts[k]
             const up = (b.y - a.y) * (c.x - a.x) - (b.x - a.x) * (c.y - a.y) > 0
             const [p, q] = up ? [b, c] : [c, b]
-            this.tri([a.x, y, a.y], [p.x, y, p.y], [q.x, y, q.y], col)
+            if (g) this.#onGround([a.x, a.y], [p.x, p.y], [q.x, q.y], y, col, g)
+            else this.tri([a.x, y, a.y], [p.x, y, p.y], [q.x, y, q.y], col)
         }
+    }
+    #onGround(a, b, c, y, col, g) {
+        const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
+        if (Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(b[0] - c[0], b[1] - c[1]), Math.hypot(c[0] - a[0], c[1] - a[1])) > 30) {
+            const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a)
+            for (const t of [[a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]]) this.#onGround(...t, y, col, g)
+        } else this.tri([a[0], y + g(a[0], a[1]), a[1]], [b[0], y + g(b[0], b[1]), b[1]], [c[0], y + g(c[0], c[1]), c[1]], col)
     }
     /** Walls around a ring from y0 to y1, facing out whichever way the ring winds. */
     walls(ring, y0, y1, col, shade = 0.72) {
@@ -70,18 +82,28 @@ export class Mesher {
             this.quad([x + c1 * r0, y0, z + s1 * r0], [x + c0 * r0, y0, z + s0 * r0], [x + c0 * r1, y1, z + s0 * r1], [x + c1 * r1, y1, z + s1 * r1], col, shade)
         }
     }
-    /** A flat strip along a polyline, `half` metres to each side, at height y. */
-    ribbon(pts, half, y, col) {
+    /**
+     * A strip along a polyline, `half` metres to each side, at height y. With `g` (a function of x and z) it lies on
+     * the ground at y above it, in pieces of at most 12 m.
+     */
+    ribbon(pts, half, y, col, g = null) {
         for (let i = 0; i + 3 < pts.length; i += 2) {
             const ax = pts[i], az = pts[i + 1], bx = pts[i + 2], bz = pts[i + 3]
             const dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz)
             if (l < 0.01) continue
-            // A little overlap hides the cracks at bends.
+            // A little overlap hides the cracks at bends (only at the ends of the whole segment).
             const nx = (-dz / l) * half, nz = (dx / l) * half, ex = (dx / l) * half * 0.5, ez = (dz / l) * half * 0.5
-            const a0 = [ax - ex + nx, y, az - ez + nz], a1 = [ax - ex - nx, y, az - ez - nz]
-            const b0 = [bx + ex + nx, y, bz + ez + nz], b1 = [bx + ex - nx, y, bz + ez - nz]
-            this.p.push(...a1, ...a0, ...b0, ...a1, ...b0, ...b1)
-            for (let k = 0; k < 6; k++) this.c.push(col[0], col[1], col[2])
+            const n = g ? Math.ceil(l / 12) : 1
+            for (let s = 0; s < n; s++) {
+                const [fa, fb] = [s / n, (s + 1) / n]
+                const [pax, paz, pbx, pbz] = [ax + dx * fa, az + dz * fa, ax + dx * fb, az + dz * fb]
+                const [ya, yb] = g ? [y + g(pax, paz), y + g(pbx, pbz)] : [y, y]
+                const [sa, sb] = [s === 0 ? 1 : 0, s === n - 1 ? 1 : 0]
+                const a0 = [pax - ex * sa + nx, ya, paz - ez * sa + nz], a1 = [pax - ex * sa - nx, ya, paz - ez * sa - nz]
+                const b0 = [pbx + ex * sb + nx, yb, pbz + ez * sb + nz], b1 = [pbx + ex * sb - nx, yb, pbz + ez * sb - nz]
+                this.p.push(...a1, ...a0, ...b0, ...a1, ...b0, ...b1)
+                for (let k = 0; k < 6; k++) this.c.push(col[0], col[1], col[2])
+            }
         }
     }
     geometry() {

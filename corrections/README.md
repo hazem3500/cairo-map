@@ -16,7 +16,7 @@ whole map unusable for everyone.
 | --- | --- |
 | `features.csv` | One row per OSM element (`w123` way, `r456` relation, `n789` node): a better `height` or `min_height` in metres, `levels`, a `roof` (`flat`, `gabled`, `hipped`, `pyramidal`, `dome`, `onion`, `skillion`, `round`), a `use` (`building`, `worship`, `historic`, `tower`, `civic`, `museum`, `kiosk`), `name_en`, `name_ar`, `hide` (`yes` drops it), and a `note` saying how you know. Leave a cell empty to keep the OSM value. |
 | `added.geojson` | Buildings OSM doesn't have yet: polygons in longitude/latitude with `height` (metres), and optionally `roof`, `use`, `name_en`, `name_ar`, `source` (how you know). Draw them in any GeoJSON editor. |
-| `landmarks.json` | The named places the map points at, and the extras some of them need (the Cairo Tower's shaft, the Citadel's hill). |
+| `landmarks.json` | The named places the map points at, and the extras some of them need (the Cairo Tower's shaft). |
 | `districts.json` | The height guess: for each district its usual range of heights, how fully its street frontage is built, and where it is. |
 
 Find an element's id by clicking it on https://www.openstreetmap.org (the "Query features" tool) or in the demo, which

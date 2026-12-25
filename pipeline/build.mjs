@@ -15,13 +15,14 @@ import { buildBuildings } from "./buildings.mjs"
 import { buildAreas, buildRoads, buildWater } from "./network.mjs"
 import { buildFiller } from "./fill.mjs"
 import { buildOpenBuildings, readFootprints } from "./open-buildings.mjs"
-import { buildLandmarks, liftOntoHills } from "./places.mjs"
+import { buildLandmarks } from "./places.mjs"
 import { updateReadme, writeData } from "./write.mjs"
 import { writeGaps } from "./gaps.mjs"
 import { gaps } from "./buildings.mjs"
 import { applyHeights, readGrid } from "./heights.mjs"
 import { utm } from "./utm.mjs"
 import { checkHeights, writeHeightCheck } from "./height-check.mjs"
+import { buildGround, readDsm } from "./ground.mjs"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, "..")
@@ -83,13 +84,18 @@ const toUtm = (x, z) => utm(...unproject(x, z))
 const check = checkHeights(real, grid, { toUtm, districts })
 const raised = applyHeights(real, grid, toUtm)
 console.log(`Open Buildings heights: ${raised.set} of ${raised.tried} guessed heights read from the raster (${raised.noSignal} with no building seen, ${raised.saturated} at its cap)`)
-const buildings = liftOntoHills(places.hills, [...real, ...filler], poles)
+const buildings = [...real, ...filler]
+const ground = buildGround(readDsm(root, JSON.parse(fs.readFileSync(path.join(here, "ground.lock.json"), "utf8"))), { rect, unproject, river: water.filter(w => !w.osm).map(w => w.pts), origin: project(area.origin.lat, area.origin.lon) })
+ground.waterLevel = Math.round(ground.waterLevel * 100) / 100
+ground.bankLevel = Math.round(ground.bankLevel * 100) / 100
+const gs = ground.stats
+console.log(`Ground: ${gs.min.toFixed(1)} to ${gs.max.toFixed(1)} m around Tahrir (${gs.originAboveSea.toFixed(1)} m above the geoid), the Nile at ${ground.waterLevel} m, its banks at ${ground.bankLevel} m`)
 
 if (gaps.slips.length) console.warn(`  ${gaps.slips.length} OSM buildings have min_height at or above height; read as the part's own height (listed in docs/osm-gaps.md)`)
 for (const id of corr.features.keys()) if (!corr.used.has(id)) console.warn(`  correction for ${id} matched nothing in this area`)
-const map = { buildings, roads: net.roads, areas, water, banks, hills: places.hills, poles, landmarks: places.landmarks }
+const map = { buildings, roads: net.roads, areas, water, banks, poles, landmarks: places.landmarks }
 writeHeightCheck(path.join(root, "docs", "height-check.md"), check, area.osmDate, real)
-const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts, heightCheck: check.stats, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
+const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts, heightCheck: check.stats, ground, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
 updateReadme(path.join(root, "README.md"), stats, area.osmDate)
 writeGaps(path.join(root, "docs", "osm-gaps.md"), map, { ...ctx.gaps, ...gaps, districts, date: area.osmDate })
 

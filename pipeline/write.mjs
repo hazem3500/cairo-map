@@ -1,4 +1,4 @@
-// Cuts the features into square tiles and writes data/: tiles, base.bin (river, banks, hills), manifest.json,
+// Cuts the features into square tiles and writes data/: tiles, base.bin (river, banks), ground.bin, manifest.json,
 // stats.json, and the numbers block in the README.
 
 import crypto from "node:crypto"
@@ -6,6 +6,8 @@ import fs from "node:fs"
 import path from "node:path"
 import { centroid } from "./geo.mjs"
 import { encodeTile, FORMAT, OutlineSource, HeightSource } from "../loader/format.js"
+import { encodeGround } from "../loader/ground.js"
+import { CREDIT, GROUND_NOTICE } from "../loader/ground.js"
 
 const sha = bytes => crypto.createHash("sha256").update(bytes).digest("hex")
 
@@ -51,8 +53,10 @@ export function writeData(dir, map, meta) {
         fs.writeFileSync(path.join(dir, "tiles", `${k}.bin`), bytes)
         list.push({ id: k, col: t.col, row: t.row, file: `tiles/${k}.bin`, bytes: bytes.length, sha256: sha(bytes), buildings: t.buildings.length })
     }
-    const base = encodeTile({ col: null, row: null, buildings: [], roads: [], areas: [...map.water, ...map.banks, ...map.hills], poles: [] })
+    const base = encodeTile({ col: null, row: null, buildings: [], roads: [], areas: [...map.water, ...map.banks], poles: [] })
     fs.writeFileSync(path.join(dir, "base.bin"), base)
+    const ground = encodeGround(meta.ground)
+    fs.writeFileSync(path.join(dir, "ground.bin"), ground)
 
     const stats = { ...countSources(map.buildings), heightCheck: meta.heightCheck }
     const manifest = {
@@ -60,7 +64,7 @@ export function writeData(dir, map, meta) {
         version: meta.version,
         name: meta.area.name,
         about: meta.area.about,
-        credit: "© OpenStreetMap contributors · Open Buildings by Google",
+        credit: CREDIT,
         licence: { data: "ODbL-1.0", url: "https://www.openstreetmap.org/copyright", code: "MIT" },
         osmDate: meta.area.osmDate,
         origin: meta.area.origin,
@@ -69,6 +73,10 @@ export function writeData(dir, map, meta) {
         rect: meta.rect,
         tileSize: size,
         base: { file: "base.bin", bytes: base.length, sha256: sha(base) },
+        ground: {
+            file: "ground.bin", bytes: ground.length, sha256: sha(ground), cell: meta.ground.cell, source: "Copernicus DEM GLO-30, smoothed to bare ground",
+            licence: "Copernicus WorldDEM-30 licence (not the ODbL): see LICENSE.md", notice: GROUND_NOTICE,
+        },
         tiles: list,
         districts: meta.districts.map(({ id, name, ar, style, height }) => ({ id, name, ar, style, height })),
         landmarks: map.landmarks,

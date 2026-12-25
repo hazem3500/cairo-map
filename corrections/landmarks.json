@@ -1,5 +1,5 @@
 {
-  "about": "Places the map names and points at. Each one is found by its OSM name (match, a regular expression on name:en or name), by an OSM element (osm, like w123 or r456), or placed by hand (at, [lat, lon]). Optional extras: tower adds a round shaft of that height in metres; hill raises the ground under an ellipse.",
+  "about": "Places the map names and points at. Each one is found by its OSM name (match, a regular expression on name:en or name), by an OSM element (osm, like w123 or r456), or placed by hand (at, [lat, lon]). Optional extras: tower adds a round shaft of that height in metres.",
   "landmarks": [
     {
       "id": "tower",
@@ -78,16 +78,7 @@
       "id": "citadel",
       "name": "The Citadel",
       "ar": "قلعة صلاح الدين",
-      "match": "Citadel$",
-      "hill": {
-        "at": [
-          30.02902,
-          31.26227
-        ],
-        "rx": 330,
-        "rz": 260,
-        "height": 58
-      }
+      "match": "Citadel$"
     },
     {
       "id": "abdeen",
