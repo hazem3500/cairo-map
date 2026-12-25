@@ -33,5 +33,12 @@
       "median": 8.9,
       "bias": 2.2
     }
+  },
+  "ground": {
+    "min": -7.2,
+    "max": 87.9,
+    "waterLevel": -7.25,
+    "bankLevel": -4.03,
+    "cell": 15
   }
 }

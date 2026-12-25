@@ -41,8 +41,8 @@
  },
  "ground": {
   "file": "ground.bin",
-  "bytes": 254423,
-  "sha256": "f5d080bfb5b2df157246095ec1e6205141f58c866c608043e7ccc83f9b04d85b",
+  "bytes": 254424,
+  "sha256": "73380bb747283200064910169c69e87723bd8b405c905d8b0006ee78b4238fce",
   "cell": 15,
   "source": "Copernicus DEM GLO-30, smoothed to bare ground",
   "licence": "Copernicus WorldDEM-30 licence (not the ODbL): see LICENSE.md",
@@ -736,6 +736,13 @@
     "median": 8.9,
     "bias": 2.2
    }
+  },
+  "ground": {
+   "min": -7.2,
+   "max": 87.9,
+   "waterLevel": -7.25,
+   "bankLevel": -4.03,
+   "cell": 15
   }
  }
 }

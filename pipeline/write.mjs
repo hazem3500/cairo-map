@@ -58,7 +58,8 @@ export function writeData(dir, map, meta) {
     const ground = encodeGround(meta.ground)
     fs.writeFileSync(path.join(dir, "ground.bin"), ground)
 
-    const stats = { ...countSources(map.buildings), heightCheck: meta.heightCheck }
+    const gs = meta.ground.stats
+    const stats = { ...countSources(map.buildings), heightCheck: meta.heightCheck, ground: { min: +gs.min.toFixed(1), max: +gs.max.toFixed(1), waterLevel: meta.ground.waterLevel, bankLevel: meta.ground.bankLevel, cell: meta.ground.cell } }
     const manifest = {
         format: FORMAT,
         version: meta.version,
@@ -116,6 +117,8 @@ export function updateReadme(file, stats, date) {
         `Of the real heights, ${(s.height["osm-height"] + s.height["osm-levels"] + s.height["by-hand"]).toLocaleString("en")} are mapped or set by hand and ${s.height["open-buildings"].toLocaleString("en")} are read from the raster. **Checked against ${e.n} Cairo buildings with a mapped height or floor count, the raster's heights are off by ${e.mae.toFixed(1)} m on average (median ${e.median.toFixed(1)} m, bias ${e.bias < 0 ? "−" : "+"}${Math.abs(e.bias).toFixed(1)} m); the district guess they replace was off by ${s.heightCheck.districtGuess.mae.toFixed(1)} m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).`,
         "",
         `OpenStreetMap as of ${date.slice(0, 10)}, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.`,
+        "",
+        `**The ground** is the Copernicus DEM GLO-30 smoothed to bare ground on a ${s.ground.cell} m grid: from the Nile, ${Math.abs(s.ground.min).toFixed(1)} m below Tahrir Square (its banks ${(s.ground.bankLevel - s.ground.waterLevel).toFixed(1)} m above the water), to ${s.ground.max.toFixed(0)} m above it at the Muqattam edge of the map. See [docs/FORMAT.md](docs/FORMAT.md#the-ground).`,
         "<!-- stats:end -->",
     ].join("\n")
     const text = fs.readFileSync(file, "utf8")

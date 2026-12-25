@@ -68,12 +68,33 @@ Still to do here: heights and roof shapes that match each district, and the info
 city. About one building in seven (6,737 of 46,537) has no building in the raster and keeps its district guess, and
 towers the raster cuts off at its cap are only as good as OSM.
 
-## 4. Real ground
+## 4. Real ground (done)
 
-Use [Copernicus GLO-30](https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model) for Mokattam,
-the Citadel's spur and the slope down to the river, replacing today's flat plateau. Its licence is its own, with a
-required credit, so it stays a separate layer (`terrain`) and is never merged into the ODbL database. It's a surface
-model that includes rooftops: smooth it down to the ground before use.
+[Copernicus DEM GLO-30](https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model) is now the
+ground under the whole map, replacing the flat plain and the hand-made Citadel hill. Its licence is its own (free and
+open, credit and a no-liability sentence required, and it may be combined with other data), so it is a separate file,
+`data/ground.bin`, never merged into the ODbL tiles, and its credit is in the loader, the manifest and the demo. One
+block of the DEM over the area is read by range request (`pipeline/fetch-ground.mjs`, pinned in
+`pipeline/ground.lock.json`, `CAIRO_MAP_DEM_CACHE`).
+
+It is a surface model, rooftops included, so `pipeline/ground.mjs` takes it down to the ground: every land node takes
+the 5th percentile of the land within 150 m, a 75 m blur takes out the steps, the Nile (OSM's polygons) is set to the
+DEM's own river level and land stays 0.4 m above it, and zero is the street at Tahrir. The result runs from the Nile at
+-7.2 m to +88 m at the Muqattam edge of the map; the Citadel stands about 61 m above Tahrir, as in life. Buildings start
+at the lowest ground under their outline, streets, areas and poles lie on it, bridge decks hold bank level across the
+river, and the demo keeps the camera above it. The format is 1.1: tiles are unchanged, so older readers just draw it flat.
+
+| | Before | After |
+| --- | --- | --- |
+| Ground | flat, plus a hand-made 58 m ellipse for the Citadel | Copernicus GLO-30 smoothed to bare ground, 15 m grid |
+| Nile | one flat plane at 0 | one level, 7.2 m below Tahrir, banks 3.2 m above it |
+| Citadel | on a made-up plateau | on the Muqattam slope, 61 m up |
+
+Still to do here: the DEM is 30 m and a surface model, so the ground can sit a metre or two above packed streets and
+rounds off cliffs (the Muqattam escarpment, the river walls and the corniche embankment are all softer than life).
+Better ground would come from a finer source with a licence that allows it (a national LiDAR survey if one is ever
+opened), or from cutting terraces and walls from OSM (`embankment`, `retaining_wall`, `cutting`). Tunnels and
+underpasses still lie on the surface.
 
 ## 5. Real places
 

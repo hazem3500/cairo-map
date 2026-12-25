@@ -18,9 +18,9 @@ import path from "node:path"
 import { Bit, Grid } from "./raster.mjs"
 
 export const CELL = 15 // metres between ground nodes
-export const REACH = 90 // metres: the window the low value is taken over
-export const LOW = 0.2 // the quantile taken: 0 would be the lowest cell, which is where the DEM has noise
-export const SIGMA = 45 // metres: the blur
+export const REACH = 150 // metres: the window the low value is taken over (wide enough to reach the streets in a packed block)
+export const LOW = 0.05 // the quantile taken: 0 would be the lowest cell, which is where the DEM has noise
+export const SIGMA = 75 // metres: the blur
 export const WATER_CLEARANCE = 0.4 // metres: land stays at least this far above the river
 
 /** Reads the cached DEM crop and checks it against the lock. */
@@ -93,7 +93,7 @@ export function blurLand(values, wet, cols, rows, sigma) {
  * The ground under `rect`: { cols, rows, cell, x0, z0, waterLevel, bankLevel, heights, stats }.
  * `unproject(x, z)` gives [lat, lon]; `river` is a list of rings in map metres; `origin` is [x, z] of the zero point.
  */
-export function buildGround(dsm, { rect, unproject, river, origin = [0, 0], cell = CELL }) {
+export function buildGround(dsm, { rect, unproject, river, origin = [0, 0], cell = CELL, reach = REACH, low = LOW, sigma = SIGMA }) {
     const cols = Math.ceil((rect.x1 - rect.x0) / cell) + 1, rows = Math.ceil((rect.z1 - rect.z0) / cell) + 1
     const grid = new Grid(rect, cell)
     grid.fill(river, Bit.water)
@@ -106,7 +106,7 @@ export function buildGround(dsm, { rect, unproject, river, origin = [0, 0], cell
         }
     const wetValues = [...surface].filter((_, k) => wet[k]).sort((a, b) => a - b)
     const waterLevel = wetValues.length ? wetValues[wetValues.length >> 1] : -Infinity
-    const ground = blurLand(lowValue(surface, wet, cols, rows, Math.round(REACH / cell), LOW), wet, cols, rows, SIGMA / cell)
+    const ground = blurLand(lowValue(surface, wet, cols, rows, Math.round(reach / cell), low), wet, cols, rows, sigma / cell)
     const bank = []
     for (let j = 0; j < rows; j++)
         for (let i = 0; i < cols; i++) {

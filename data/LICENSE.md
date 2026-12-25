@@ -1,7 +1,8 @@
 # Licence of the map data
 
-Everything in this `data/` folder, and the `corrections/` folder that feeds it, is a database derived from
-OpenStreetMap and Google's Open Buildings.
+Everything in this `data/` folder except `ground.bin`, and the `corrections/` folder that feeds it, is a database
+derived from OpenStreetMap and Google's Open Buildings. `ground.bin` (the ground layer) is Copernicus data under its
+own licence: see [The ground layer](#the-ground-layer) below.
 
 **Map data © OpenStreetMap contributors**, available under the
 [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See
@@ -28,6 +29,30 @@ shows the credit above.
 The source code in this repository (the pipeline, the loader and the demo) is a separate work under the MIT licence
 in [`../LICENSE`](../LICENSE). The two licences don't mix: MIT never covers the data, and ODbL never covers the code.
 
+## The ground layer
+
+`ground.bin` is made from the **Copernicus DEM GLO-30** (the free and open "Public" instance, COP-DEM_GLO-30-DGED, 2021
+release, read from the AWS Open Data bucket `copernicus-dem-30m`), smoothed down from a surface model to bare ground
+(`pipeline/ground.mjs`). It is under the **Copernicus WorldDEM-30 licence** (ESA's "Licence for Copernicus DEM instance
+COP-DEM-GLO-30-F Global 30m Full, Free & Open", read in full on 2026-12-25), not the ODbL. That licence grants a
+free, worldwide, non-exclusive right of reproduction, distribution, communication to the public, and "adaptation,
+modification and combination with other data and information". It can sit next to ODbL and CC BY 4.0 data: it asks
+for credit and a no-liability sentence, and nothing in it requires the result to be open or forbids it to be combined.
+To keep both licences clean the ground is its own file and is never merged into the ODbL database; the tiles hold no
+Copernicus values.
+
+If you use the ground layer:
+
+- **Credit it**, wherever the map is shown (it is already in `manifest.credit` and the loader's `CREDIT`): *Produced using
+  Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS
+  by the European Union and ESA; all rights reserved.* The unmodified data, if you pass it on, carries the same notice
+  without "Produced using".
+- **Pass on the disclaimer** in any licence or notice that covers your distribution: *The organisations in charge of the
+  Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.*
+  (`manifest.ground.notice`.)
+- **Don't imply endorsement** by Copernicus, ESA, the EU or Airbus, and don't use their logos or marks. Anyone you give
+  the ground layer to is bound by the same obligations.
+
 ## Sources by layer
 
 | Layer | Source | Licence | Data as of |
@@ -38,7 +63,8 @@ in [`../LICENSE`](../LICENSE). The two licences don't mix: MIT never covers the 
 | Building heights where OSM has none (height `open-buildings`): the median of the raster's building cells inside each outline, kept at presence 0.50 or more and never at the raster's 100 m cap | Google Open Buildings 2.5D Temporal v1, 2023 raster (`building_height`, `building_presence`), tiles `14584_2023_06_30` of S2 cell 15, EPSG:32636 | ODbL 1.0 (chosen; also offered as CC BY 4.0) | v1, imagery of 2023, files of 2024-10-31; pinned in `pipeline/heights.lock.json` |
 | Estimated heights where neither OSM nor the raster has one (marked `guessed` in the tiles) | Rules in `pipeline/`, from `corrections/districts.json` | ODbL 1.0 (derived) | every build |
 | Street-wall blocks where neither OSM nor Open Buildings has an outline (marked `filler`) | Generated along OSM streets | ODbL 1.0 (derived) | every build |
-| The Citadel's hill, the Cairo Tower's shaft | Hand-made shapes in `corrections/landmarks.json` | ODbL 1.0 | 2026-12-25 |
+| The ground (`ground.bin`): the bare ground under everything, the Nile at one level, from the Muqattam slope to the river | Copernicus DEM GLO-30 Public (`Copernicus_DSM_COG_10_N30_00_E031_00_DEM`), smoothed by `pipeline/ground.mjs` | Copernicus WorldDEM-30 licence (not the ODbL; separate file, credit and disclaimer above) | 2021 release, file of 2022-05-09, read 2026-12-25; pinned in `pipeline/ground.lock.json` |
+| The Cairo Tower's shaft | Hand-made shape in `corrections/landmarks.json` | ODbL 1.0 | 2026-12-25 |
 | Hand corrections in `corrections/` | Contributors to this repository | ODbL 1.0 | per commit |
 
 No other map source is used. Nothing was copied or traced from Google Maps, Bing, Apple Maps or any other commercial

@@ -1,11 +1,12 @@
-# The cairo-map format (version 1)
+# The cairo-map format (version 1.1)
 
 Everything lives in `data/`:
 
 | File | What it holds |
 | --- | --- |
 | `manifest.json` | The map's description: origin, projection, tile list, districts, landmarks, credit, and the source counts |
-| `base.bin` | The layers that span the whole map: the Nile and other water, the river banks, the hills |
+| `base.bin` | The layers that span the whole map: the Nile and other water, the river banks |
+| `ground.bin` | The ground under all of it, as a grid of heights (new in 1.1, with its own licence: see [The ground](#the-ground)) |
 | `tiles/<col>_<row>.bin` | Everything else, cut into 1 km squares: buildings, streets, parks and squares, poles |
 | `stats.json` | How many buildings have real outlines and real heights (also in the manifest) |
 
@@ -22,8 +23,9 @@ snapshot it was built from.
 ## Coordinates
 
 Positions are metres on a flat plane around `manifest.origin` (Tahrir Square): **x grows east, z grows south**, so in
-three.js the map lies on the ground plane with north toward -z. Heights are metres above the street level at the
-origin (the map has no terrain model yet, see the roadmap).
+three.js the map lies on the ground plane with north toward -z. Heights in the tiles are metres above the ground under
+the feature: a building's `base` and `height`, a street's `deck` and a pole's `y0` and `y1` all count up from the
+ground layer (see below), or from the flat plane at 0 for a reader that ignores it. Zero is the street at the origin.
 
 ```
 x = (lon - origin.lon) * projection.metresPerDegreeLon
@@ -60,7 +62,7 @@ repeats the first, so close them yourself when drawing (the writer guarantees th
 | uint8 | roof | 0 flat, 1 gabled, 2 hipped, 3 pyramidal, 4 dome, 5 onion, 6 skillion, 7 round |
 | uint8 | use | 0 building, 1 worship, 2 historic, 3 tower, 4 civic, 5 museum, 6 bridge, 7 kiosk |
 | uint8 | district | index into `manifest.districts` |
-| uint8 | flags | 1 a part of a bigger building (`building:part`), 2 a minaret was guessed for it, 4 stands on a hill |
+| uint8 | flags | 1 a part of a bigger building (`building:part`), 2 a minaret was guessed for it, 4 stands on a hill (set by earlier builds that had a hand-made hill; the ground layer replaces it) |
 | uint16 | height | top of the walls and roof, decimetres above street level |
 | uint16 | base | where the walls start, decimetres (above 0 for parts that float, like a dome on a drum, or on a hill) |
 | uint8 | levels | floors from OSM, 0 if unknown |
@@ -84,7 +86,7 @@ The building's own height is `height - base`. When the roof isn't flat, `height`
 
 | Type | Field | Meaning |
 | --- | --- | --- |
-| uint8 | type | 1 grass, 2 park, 3 pitch, 4 cemetery, 5 rail, 6 wood, 7 square, 8 water, 9 hill, 10 bank |
+| uint8 | type | 1 grass, 2 park, 3 pitch, 4 cemetery, 5 rail, 6 wood, 7 square, 8 water, 9 hill (none in this map any more), 10 bank |
 | uint8 | line | 1 if `pts` is a line (rail tracks, river banks), 0 if it is a ring |
 | uint16 | height | decimetres, for hills |
 | osm ref, uint16 ×2, polyline | osm, name, nameAr, pts | |
@@ -101,7 +103,44 @@ Minarets, lamp posts, bridge piers and towers: upright cylinders.
 | uint16 | y1 | top, decimetres |
 | uint8 | r | radius, decimetres |
 
+## The ground
+
+`manifest.ground` names the file (`ground.bin`), its checksum and the grid's cell size. It holds the bare ground as a
+regular grid of nodes, 15 m apart, covering `manifest.rect`:
+
+```
+uint32   magic 0x31474d43 ("CMG1")
+uint32   header length L
+L bytes  UTF-8 JSON: { cols, rows, cell, x0, z0, waterLevel, bankLevel }
+         then cols * rows int16, row after row from the north edge (z0) and west to east, in centimetres
+```
+
+Node (i, j) lies at x = x0 + i * cell, z = z0 + j * cell. Between nodes the ground is the bilinear blend of the four
+around it; outside the grid it is the nearest edge. Heights are metres above the street at the origin, so Tahrir
+Square is 0, the Nile is about 7 m below it and the Citadel about 60 m above. `waterLevel` is the Nile's surface and
+`bankLevel` the typical height of its banks, used to hold a bridge deck at bank level where it crosses the river.
+`loader/ground.js` reads it and samples it (`Ground.sample(x, z)`), with no dependencies.
+
+How a reader uses it (the bundled loader does exactly this): a building's walls start at the lowest ground under its
+outline and its roof stands `height` above the highest; streets, rail, areas and bridge decks lie on the ground at
+their own offsets (a deck at the higher of the ground and `bankLevel`); poles stand on it; the Nile's polygons (water
+areas with no OSM id) lie flat at `waterLevel`, and any other water at the top of the ground around it.
+
+**Where it comes from.** The Copernicus DEM GLO-30 (a 30 m *surface* model: rooftops and treetops are in it),
+resampled onto the grid, then (`pipeline/ground.mjs`) each land node takes the 5th percentile of the land nodes within
+150 m (streets and open ground are the lowest things around), and a 75 m Gaussian blur over land takes the steps out.
+The river is set to one level (the median of the DEM's own flattened river) and land is kept at least 0.4 m above it.
+This is a smoothed estimate of bare ground, not a survey: in packed blocks it can sit a metre or two above the real
+streets, and cliffs are rounded off over about a hundred metres.
+
+**Licence.** The ground file is not under the ODbL: it is Copernicus data under its own licence, kept in its own file
+so the database stays separate. See `data/LICENSE.md`; wherever the map is shown, the credit in `manifest.credit` (which
+includes the Copernicus notice) must be shown.
+
 ## Versioning
 
-`manifest.format` is `cairo-map/1`. New fields go at the end of the JSON header or in new files, so version 1 readers
-keep working; a change that breaks readers becomes `cairo-map/2`.
+`manifest.format` is `cairo-map/1.1`. New fields go at the end of the JSON header or in new files, so version 1 readers
+keep working; a change that breaks readers becomes `cairo-map/2`. 1.1 adds `ground.bin` and `manifest.ground` (an
+older reader ignores both and draws everything on the flat plane, as before) and drops the hand-made Citadel hill from
+`base.bin`, so with an older reader the Citadel now stands on flat ground like the rest. `manifest.credit` grew the
+Copernicus notice: show the whole string.
