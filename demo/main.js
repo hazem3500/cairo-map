@@ -30,6 +30,7 @@ controls.maxDistance = 6000
 
 const city = await CairoMap.load(new URL("../data/", location.href), { colourBySource: new URLSearchParams(location.search).get("source") === "1" })
 scene.add(city)
+const groundAt = (x, z) => city.ground?.sample(x, z) ?? 0
 
 // Named viewpoints (?view=name): the same three are used to compare every change with photos of the real place.
 export const views = {
@@ -64,9 +65,9 @@ for (const id of featured) {
     places.append(b)
 }
 function flyTo(l) {
-    const to = new THREE.Vector3(l.x, 0, l.z)
+    const to = new THREE.Vector3(l.x, groundAt(l.x, l.z), l.z)
     const dir = camera.position.clone().sub(controls.target).setY(0).normalize().multiplyScalar(420)
-    flight = { t: 0, fromT: controls.target.clone(), toT: to, fromP: camera.position.clone(), toP: to.clone().add(dir).setY(300) }
+    flight = { t: 0, fromT: controls.target.clone(), toT: to, fromP: camera.position.clone(), toP: to.clone().add(dir).setY(to.y + 300) }
 }
 
 const bySource = document.getElementById("by-source")
@@ -152,13 +153,15 @@ renderer.setAnimationLoop(() => {
         controls.target.add(move.setY(0))
     }
     controls.update()
+    camera.position.y = Math.max(camera.position.y, groundAt(camera.position.x, camera.position.z) + 3) // never below the ground
     city.update(camera)
     sun.position.copy(controls.target).add(new THREE.Vector3(-900, 1400, 700))
     sun.target.position.copy(controls.target)
     renderer.render(scene, camera)
     for (const t of tags) {
-        t.v.set(t.l.x, 40, t.l.z).project(camera)
-        const far = camera.position.distanceTo(new THREE.Vector3(t.l.x, 0, t.l.z))
+        const gy = groundAt(t.l.x, t.l.z)
+        t.v.set(t.l.x, gy + 40, t.l.z).project(camera)
+        const far = camera.position.distanceTo(new THREE.Vector3(t.l.x, gy, t.l.z))
         const show = t.v.z < 1 && Math.abs(t.v.x) < 1.1 && Math.abs(t.v.y) < 1.1 && far < 2600
         t.el.style.display = show ? "" : "none"
         if (show) t.el.style.transform = `translate(${((t.v.x + 1) / 2) * innerWidth}px, ${((1 - t.v.y) / 2) * innerHeight}px) translate(-50%, -100%)`

@@ -19,6 +19,7 @@ export const defaultPalette = {
     area: { grass: 0x9aa86a, park: 0x7f9a55, pitch: 0x8fa45f, cemetery: 0xb4a585, rail: 0x8d7e6c, wood: 0x6f8a4b, square: 0xcab79a, water: 0x3f7f8f, hill: 0xc6a77a, bank: 0x8d7f63 },
     pole: { minaret: 0xefe3cc, lamp: 0x4a4744, pier: 0x9b8f80, tower: 0xd9cdb5, mast: 0x777777, tree: 0x5e7a3c },
     ground: 0xd2bf9c,
+    slope: 0xb9a37c, // the ground where it is steep (Muqattam), blended in by slope
     /** Colours when showing where heights came from. */
     source: { real: 0x5ba870, guessed: 0xe0a33a, filler: 0xd2553f },
 }
@@ -44,10 +45,14 @@ function roofSteps(shape, rise) {
 /**
  * @param tile decoded tile (see format.js)
  * @param manifest the map's manifest (for district styles)
- * @param opts { palette, showFiller, colourBySource }
+ * @param opts { palette, showFiller, colourBySource, ground } where `ground` is a Ground (see ground.js); without
+ *   one everything stands on the flat plane, as in format 1.0
  */
 export function buildTile(tile, manifest, opts = {}) {
     const pal = opts.palette ?? defaultPalette
+    const G = opts.ground ?? null
+    const onGround = G ? (x, z) => G.sample(x, z) : null
+    const onDeck = G ? (x, z) => G.deck(x, z) : null
     const group = new THREE.Group()
     group.name = `tile ${tile.col}_${tile.row}`
     const walls = new Mesher(), ground = new Mesher(), poles = new Mesher()
@@ -55,15 +60,16 @@ export function buildTile(tile, manifest, opts = {}) {
 
     for (const a of tile.areas) {
         const col = rgb(pal.area[a.type] ?? pal.area.square)
-        if (a.line) ground.ribbon(a.pts, a.type === "rail" ? 2.2 : 0.8, 0.12, col)
-        else ground.cap(a.pts, a.type === "square" ? 0.1 : 0.05, col)
+        if (a.line) ground.ribbon(a.pts, a.type === "rail" ? 2.2 : 0.8, 0.12, col, onGround)
+        else if (G && a.type === "water") ground.cap(a.pts, Math.min(...Array.from({ length: a.pts.length / 2 }, (_, i) => G.sample(a.pts[i * 2], a.pts[i * 2 + 1]))) + 0.05, col)
+        else ground.cap(a.pts, a.type === "square" ? 0.1 : 0.05, col, onGround)
     }
     for (const r of tile.roads) {
         const col = rgb(pal.road[r.cls] ?? pal.road.other)
         if (r.deck) {
-            ground.ribbon(r.pts, r.half + 1, r.deck, rgb(pal.deck))
-            ground.ribbon(r.pts, r.half, r.deck + 0.05, col)
-        } else ground.ribbon(r.pts, r.half, r.cls === "footway" ? 0.16 : 0.2 + r.half * 0.01, col)
+            ground.ribbon(r.pts, r.half + 1, r.deck, rgb(pal.deck), onDeck)
+            ground.ribbon(r.pts, r.half, r.deck + 0.05, col, onDeck)
+        } else ground.ribbon(r.pts, r.half, r.cls === "footway" ? 0.16 : 0.2 + r.half * 0.01, col, onGround)
     }
 
     const sourceCol = b => rgb(b.outline === "filler" ? pal.source.filler : b.heightFrom === "guessed" ? pal.source.guessed : pal.source.real)
@@ -82,13 +88,29 @@ export function buildTile(tile, manifest, opts = {}) {
             rise = Math.min(b.roof === "dome" || b.roof === "onion" || b.roof === "round" ? r : r * 0.5, (b.height - b.base) * 0.6)
             top = b.height - rise
         }
-        walls.walls(b.pts, b.base > 0 ? b.base : -0.6, top, col, b.base > 0 ? 0.9 : 0.72)
+        // On a slope the walls start at the lowest ground under the outline and the roof sits its height above the highest.
+        let [low, high] = [0, 0]
+        if (G) {
+            low = Infinity
+            high = -Infinity
+            for (let i = 0; i < b.pts.length; i += 2) {
+                const h = G.sample(b.pts[i], b.pts[i + 1])
+                low = Math.min(low, h)
+                high = Math.max(high, h)
+            }
+        }
+        top += high
+        walls.walls(b.pts, b.base > 0 ? b.base + high : low - 0.6, top, col, b.base > 0 ? 0.9 : 0.72)
         if (steps) walls.shrinkRoof(b.pts, top, roofSteps(b.roof, rise), vary(rgb(b.roof === "dome" || b.roof === "onion" ? pal.dome : pal.roof), t))
         else walls.cap(b.pts, top, vary(opts.colourBySource ? base : rgb(pal.roof), t, 0.06))
         ranges.push({ end: walls.triangles, building: b, start })
     }
 
-    for (const p of tile.poles) {
+    for (const pole of tile.poles) {
+        // Poles stand on the ground; the lamps and piers of a bridge deck stand on the deck.
+        const onDeckPole = G && (pole.kind === "pier" || (pole.kind === "lamp" && pole.y0 > 0))
+        const [lift, bottom] = G ? [onDeckPole ? G.deck(pole.x, pole.z) : G.sample(pole.x, pole.z), pole.kind === "pier" ? G.sample(pole.x, pole.z) - 1 : null] : [0, null]
+        const p = G ? { ...pole, y0: bottom ?? pole.y0 + lift, y1: pole.y1 + lift } : pole
         const col = rgb(pal.pole[p.kind] ?? pal.pole.mast)
         if (p.kind === "minaret") {
             const shaft = p.y1 - p.y0
@@ -124,22 +146,66 @@ export function buildTile(tile, manifest, opts = {}) {
     return group
 }
 
-/** The base layer: the land, the Nile, its banks and the hills. */
+/**
+ * The ground as one indexed mesh, 0.6 m under the surface the streets and areas lie on. Steeper ground blends toward
+ * the palette's slope colour, so Muqattam reads as rock and the plain as sand.
+ */
+function groundMesh(G, pal) {
+    const { cols, rows, cell, x0, z0, heights } = G
+    const pos = new Float32Array(cols * rows * 3), colours = new Float32Array(cols * rows * 3)
+    const flat = rgb(pal.ground), steep = rgb(pal.slope ?? pal.ground)
+    for (let j = 0; j < rows; j++)
+        for (let i = 0; i < cols; i++) {
+            const k = j * cols + i
+            pos.set([x0 + i * cell, heights[k] - 0.6, z0 + j * cell], k * 3)
+            const dx = (heights[j * cols + Math.min(cols - 1, i + 1)] - heights[j * cols + Math.max(0, i - 1)]) / (2 * cell)
+            const dz = (heights[Math.min(rows - 1, j + 1) * cols + i] - heights[Math.max(0, j - 1) * cols + i]) / (2 * cell)
+            const t = Math.min(1, Math.max(0, (Math.hypot(dx, dz) - 0.06) / 0.25))
+            for (let c = 0; c < 3; c++) colours[k * 3 + c] = flat[c] + (steep[c] - flat[c]) * t
+        }
+    const index = new Uint32Array((cols - 1) * (rows - 1) * 6)
+    let n = 0
+    for (let j = 0; j + 1 < rows; j++)
+        for (let i = 0; i + 1 < cols; i++) {
+            const a = j * cols + i, b = a + 1, c = a + cols, d = c + 1
+            index.set([a, c, b, b, c, d], n)
+            n += 6
+        }
+    const g = new THREE.BufferGeometry()
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3))
+    g.setAttribute("color", new THREE.BufferAttribute(colours, 3))
+    g.setIndex(new THREE.BufferAttribute(index, 1))
+    g.computeVertexNormals()
+    g.computeBoundingSphere()
+    return g
+}
+
+/** The base layer: the land, the Nile, its banks and the hills. With `opts.ground` the land follows the ground. */
 export function buildBase(base, manifest, opts = {}) {
     const pal = opts.palette ?? defaultPalette
+    const G = opts.ground ?? null
     const m = new Mesher()
     const { x0, z0, x1, z1 } = manifest.rect
-    m.cap([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], -0.6, rgb(pal.ground))
+    if (!G) m.cap([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], -0.6, rgb(pal.ground))
     for (const a of base.areas) {
-        if (a.type === "water") m.cap(a.pts, -0.3, rgb(pal.area.water))
-        else if (a.type === "bank") m.ribbon(a.pts, 1.5, -0.1, rgb(pal.area.bank))
+        // The river lies at one level; a pond (one with an OSM id) lies at the top of the ground around it.
+        const level = ring => (a.osm ? Math.max(...Array.from({ length: ring.length / 2 }, (_, i) => G.sample(ring[i * 2], ring[i * 2 + 1]))) : G.waterLevel)
+        if (a.type === "water") m.cap(a.pts, (G ? level(a.pts) : 0) - 0.3, rgb(pal.area.water))
+        else if (a.type === "bank") m.ribbon(a.pts, 1.5, -0.1, rgb(pal.area.bank), G ? (x, z) => G.sample(x, z) : null)
         else if (a.type === "hill") {
             m.walls(a.pts, -0.6, a.height, rgb(pal.area.hill), 0.8)
             m.cap(a.pts, a.height, rgb(pal.area.hill))
         }
     }
-    const mesh = new THREE.Mesh(m.geometry(), new THREE.MeshLambertMaterial({ vertexColors: true }))
-    mesh.name = "base"
-    mesh.receiveShadow = true
-    return mesh
+    const group = new THREE.Group()
+    group.name = "base"
+    const add = (geometry, name) => {
+        const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true }))
+        mesh.name = name
+        mesh.receiveShadow = true
+        group.add(mesh)
+    }
+    if (G) add(groundMesh(G, pal), "ground")
+    add(m.geometry(), "base")
+    return group
 }

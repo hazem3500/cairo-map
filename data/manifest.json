@@ -1,9 +1,9 @@
 {
- "format": "cairo-map/1",
+ "format": "cairo-map/1.1",
  "version": "0.1.0",
  "name": "Central Cairo",
  "about": "About 5.6 by 5.1 km around Tahrir Square: Downtown, Garden City, Zamalek, Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo to the Citadel, and the Dokki bank.",
- "credit": "© OpenStreetMap contributors · Open Buildings by Google",
+ "credit": "© OpenStreetMap contributors · Open Buildings by Google · Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
  "licence": {
   "data": "ODbL-1.0",
   "url": "https://www.openstreetmap.org/copyright",
@@ -36,8 +36,17 @@
  "tileSize": 1000,
  "base": {
   "file": "base.bin",
-  "bytes": 6915,
-  "sha256": "ffd0310220a58852afc98d5fd4d54b88d3fd04c3ea73285d5fb1bcabae42f3a8"
+  "bytes": 6719,
+  "sha256": "7130c473be810d96ec52f942a1d0244916d0fc0a4dae5c933426652a1624b371"
+ },
+ "ground": {
+  "file": "ground.bin",
+  "bytes": 254423,
+  "sha256": "f5d080bfb5b2df157246095ec1e6205141f58c866c608043e7ccc83f9b04d85b",
+  "cell": 15,
+  "source": "Copernicus DEM GLO-30, smoothed to bare ground",
+  "licence": "Copernicus WorldDEM-30 licence (not the ODbL): see LICENSE.md",
+  "notice": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
  },
  "tiles": [
   {
@@ -361,7 +370,7 @@
    "row": 1,
    "file": "tiles/2_1.bin",
    "bytes": 109779,
-   "sha256": "d8ce46cea92575cee182ece1f3453590273cd308e5fd8cf937d9f77133252f01",
+   "sha256": "bdadf2a4d471ae9896f03916eb1433390002a37c62829d862d36aa7a51b457c3",
    "buildings": 1341
   },
   {

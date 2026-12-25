@@ -14,7 +14,7 @@ test("the manifest lists every tile and they all decode", () => {
         for (const b of tile.buildings) assert.ok(b.height > b.base, `${b.osm} is taller than its base`)
     }
     assert.ok(buildings > 10000)
-    assert.equal(m.credit, "© OpenStreetMap contributors · Open Buildings by Google")
+    assert.match(m.credit, /^© OpenStreetMap contributors · Open Buildings by Google · Produced using Copernicus WorldDEM-30/)
 })
 
 test("the counts add up", () => {

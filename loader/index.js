@@ -12,6 +12,7 @@
 import * as THREE from "three"
 import { decodeTile } from "./format.js"
 import { buildBase, buildTile, defaultPalette } from "./tile.js"
+import { decodeGround } from "./ground.js"
 
 export { decodeTile, encodeTile, FORMAT } from "./format.js"
 export { buildTile, buildBase, defaultPalette } from "./tile.js"
@@ -22,7 +23,8 @@ export class CairoMap extends THREE.Group {
      * @param {string} url the data folder (with manifest.json), ending in a slash
      * @param {object} [opts] radius: metres around the camera to keep loaded (default 2200); showFiller: draw the
      *   invented filler blocks (default true); colourBySource: colour buildings by where their height came from;
-     *   palette: colours (see defaultPalette); fetch: a fetch function
+     *   palette: colours (see defaultPalette); ground: false to ignore the ground layer and lie everything flat;
+     *   fetch: a fetch function
      */
     static async load(url, opts = {}) {
         const f = opts.fetch ?? fetch
@@ -31,7 +33,11 @@ export class CairoMap extends THREE.Group {
         const map = new CairoMap(url, manifest, opts)
         const base = decodeTile(new Uint8Array(await (await f(new URL(manifest.base.file, url))).arrayBuffer()))
         map.base = base
-        map.add(buildBase(base, manifest, opts))
+        if (manifest.ground && opts.ground !== false) {
+            map.ground = decodeGround(new Uint8Array(await (await f(new URL(manifest.ground.file, url))).arrayBuffer()))
+            map.opts.ground = map.ground
+        }
+        map.add(buildBase(base, manifest, map.opts))
         return map
     }
 
@@ -40,7 +46,7 @@ export class CairoMap extends THREE.Group {
         this.name = "cairo-map"
         this.url = url
         this.manifest = manifest
-        this.opts = { radius: 2200, showFiller: true, colourBySource: false, palette: defaultPalette, ...opts }
+        this.opts = { radius: 2200, showFiller: true, colourBySource: false, palette: defaultPalette, ...opts, ground: typeof opts.ground === "object" ? opts.ground : null }
         this.tiles = new Map() // key -> { state, group, data }
         this.landmarks = manifest.landmarks
     }
