@@ -49,8 +49,8 @@ model that includes rooftops: smooth it down to the ground before use.
 
 - Districts from their real borders and age (not today's nearest-seed sketch), each with the building types it
   really has: Khedivial downtown, Garden City's villas and towers, the Mamluk and Ottoman old city, Bulaq's brick.
-- Landmarks modelled one by one from freely licensed photos and drawings, with the source noted (Wikimedia Commons,
-  checked per file): the Cairo Tower, Qasr el-Nil bridge and its lions, the Egyptian Museum, Talaat Harb Square, the
+- Landmarks modelled one by one, the way [`docs/MODELLING.md`](docs/MODELLING.md) describes, from freely licensed
+  photos and drawings with the source noted (Wikimedia Commons, checked per file): the Cairo Tower, Qasr el-Nil bridge and its lions, the Egyptian Museum, Talaat Harb Square, the
   Ramses Hilton and Maspero silhouettes, Al-Azhar, Sultan Hassan, Muhammad Ali's mosque, Bab Zuweila.
 - Minarets with their real shapes and heights, mapped in OSM where missing.
 - The Nile bridges and the corniche: decks, railings, lamp rhythm, the river walls.
