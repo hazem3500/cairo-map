@@ -12,11 +12,11 @@ export const names = t => ({
     nameAr: t["name:ar"] || (arabic(t.name) ? t.name : null),
 })
 const ref = e => `${e.type[0]}${e.id}`
-/** A min_height at or above the height is a tagging slip in OSM: the walls start on the ground instead. */
+/** A min_height at or above the height is a tagging slip in OSM; most often the height was meant as the part's own. */
 export const sane = b => {
     if (b.base >= b.height) {
-        console.warn(`  ${b.osm}: min_height ${b.base} is not below height ${b.height.toFixed(1)}, starting it at the ground`)
-        b.base = 0
+        console.warn(`  ${b.osm}: min_height ${b.base} is not below height ${b.height.toFixed(1)}; reading height as the part's own`)
+        b.height += b.base
     }
     return b.height > 0
 }

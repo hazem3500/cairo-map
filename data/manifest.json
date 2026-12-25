@@ -467,6 +467,16 @@
    "z": 0
   },
   {
+   "id": "talaat-harb",
+   "name": "Talaat Harb Square",
+   "ar": "ميدان طلعت حرب",
+   "osm": "n96621123",
+   "lat": 30.047627,
+   "lon": 31.238469,
+   "x": 266.8,
+   "z": -356.7
+  },
+  {
    "id": "qasr-al-nil",
    "name": "Qasr al-Nil Bridge",
    "ar": "كوبري قصر النيل",
