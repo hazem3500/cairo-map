@@ -1,6 +1,6 @@
 # cairo-map
 
-**An open 3D map of central Cairo for the browser**, built from OpenStreetMap: about 23,000 buildings, every street,
+**An open 3D map of central Cairo for the browser**, built from OpenStreetMap: about 10,000 real building outlines, every street,
 the Nile and its bridges, parks, minarets and the landmarks people know, from Tahrir to the Citadel. Clone it and
 fly around in a minute, or load it into your own three.js scene.
 
@@ -54,6 +54,13 @@ kilometres. Options: `radius` (metres kept loaded around the camera), `showFille
 Every building in the tiles says where its outline and its height came from. Today:
 
 <!-- stats:start (written by npm run build, don't edit by hand) -->
+| Of 23,201 buildings | Count | Share |
+| --- | ---: | ---: |
+| Real outlines (OpenStreetMap or added by hand) | 10,166 | 43.8% |
+| Real heights (a mapped height or floor count, or set by hand) | 312 | 1.3% |
+| Invented (filler blocks along real streets) | 13,035 | 56.2% |
+
+OpenStreetMap as of 2026-12-01. Every building in the tiles says where its outline and its height came from.
 <!-- stats:end -->
 
 ![The same view coloured by source: green real height, amber real outline with a guessed height, red invented](docs/images/cairo-sources.jpg)
@@ -63,7 +70,7 @@ The honest list of what's wrong or made up:
 - **Most heights are guessed.** OpenStreetMap has a height or floor count for few buildings here, so the rest take
   a value from their district's usual range ([`corrections/districts.json`](corrections/districts.json)). The
   districts themselves are a rough sketch, not real borders.
-- **About half the buildings are invented.** Where OSM has no outlines yet, plain blocks fill the street frontage so
+- **More than half the buildings are invented.** Where OSM has no outlines yet, plain blocks fill the street frontage so
   the city doesn't look bombed out. They're marked `filler`, can be hidden, and are the first thing the roadmap
   replaces.
 - **Minarets are guessed** where a mosque has none mapped: one thin minaret near a corner.
