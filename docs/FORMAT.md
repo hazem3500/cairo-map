@@ -129,7 +129,7 @@ areas with no OSM id) lie flat at `waterLevel`, and any other water at the top o
 **Where it comes from.** The Copernicus DEM GLO-30 (a 30 m *surface* model: rooftops and treetops are in it),
 resampled onto the grid, then (`pipeline/ground.mjs`) each land node takes the 5th percentile of the land nodes within
 150 m (streets and open ground are the lowest things around), and a 75 m Gaussian blur over land takes the steps out.
-The river is set to one level (the median of the DEM's own flattened river) and land is kept at least 0.4 m above it.
+The river (its polygons plus half a cell of shore) is set to one level, the median of the DEM's own flattened river, and land is kept at least 0.4 m above it.
 This is a smoothed estimate of bare ground, not a survey: in packed blocks it can sit a metre or two above the real
 streets, and cliffs are rounded off over about a hundred metres.
 

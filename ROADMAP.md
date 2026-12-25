@@ -87,7 +87,7 @@ river, and the demo keeps the camera above it. The format is 1.1: tiles are unch
 | | Before | After |
 | --- | --- | --- |
 | Ground | flat, plus a hand-made 58 m ellipse for the Citadel | Copernicus GLO-30 smoothed to bare ground, 15 m grid |
-| Nile | one flat plane at 0 | one level, 7.2 m below Tahrir, banks 3.2 m above it |
+| Nile | one flat plane at 0 | one level, 7.2 m below Tahrir, banks 5.1 m above it |
 | Citadel | on a made-up plateau | on the Muqattam slope, 61 m up |
 
 Still to do here: the DEM is 30 m and a surface model, so the ground can sit a metre or two above packed streets and

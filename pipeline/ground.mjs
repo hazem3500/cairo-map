@@ -8,7 +8,7 @@
 //   2. Every land node takes a low value (the LOW-th quantile) of the land nodes within REACH metres: streets and
 //      open ground are the lowest things around, and buildings and trees only ever add height.
 //   3. A Gaussian blur (SIGMA metres, land only) takes the steps out and keeps buildings sitting on a smooth surface.
-//   4. The river (OSM's Nile polygons) is set to one water level, the median of the DEM's own flattened river, and
+//   4. The river (OSM's Nile polygons, plus half a cell of shore) is set to one water level, the median of the DEM's own flattened river, and
 //      land is never lower than WATER_CLEARANCE above it.
 //   5. Everything is moved so the ground at the origin (Tahrir Square, where building heights are measured from) is 0.
 
@@ -95,14 +95,17 @@ export function blurLand(values, wet, cols, rows, sigma) {
  */
 export function buildGround(dsm, { rect, unproject, river, origin = [0, 0], cell = CELL, reach = REACH, low = LOW, sigma = SIGMA }) {
     const cols = Math.ceil((rect.x1 - rect.x0) / cell) + 1, rows = Math.ceil((rect.z1 - rect.z0) / cell) + 1
-    const grid = new Grid(rect, cell)
+    // The river is laid on a 3 m grid and a node counts as river when any of the nine points within half a cell of it
+    // is water, so the ground under the water reaches a little past the shore and the shoreline is the polygon's.
+    const grid = new Grid(rect, 3)
     grid.fill(river, Bit.water)
+    const isWet = (x, z) => [-cell / 2, 0, cell / 2].some(dx => [-cell / 2, 0, cell / 2].some(dz => grid.get(x + dx, z + dz) & Bit.water))
     const surface = new Float32Array(cols * rows), wet = new Uint8Array(cols * rows)
     for (let j = 0; j < rows; j++)
         for (let i = 0; i < cols; i++) {
             const x = rect.x0 + i * cell, z = rect.z0 + j * cell, [lat, lon] = unproject(x, z)
             surface[j * cols + i] = sampleDsm(dsm, lon, lat)
-            wet[j * cols + i] = grid.get(x, z) & Bit.water ? 1 : 0
+            wet[j * cols + i] = isWet(x, z) ? 1 : 0
         }
     const wetValues = [...surface].filter((_, k) => wet[k]).sort((a, b) => a - b)
     const waterLevel = wetValues.length ? wetValues[wetValues.length >> 1] : -Infinity

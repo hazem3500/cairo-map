@@ -42,7 +42,7 @@
  "ground": {
   "file": "ground.bin",
   "bytes": 254424,
-  "sha256": "73380bb747283200064910169c69e87723bd8b405c905d8b0006ee78b4238fce",
+  "sha256": "16ca561fced8a304364c0668cd8284a14eecd8a41746907b1141a0088205cd88",
   "cell": 15,
   "source": "Copernicus DEM GLO-30, smoothed to bare ground",
   "licence": "Copernicus WorldDEM-30 licence (not the ODbL): see LICENSE.md",
@@ -741,7 +741,7 @@
    "min": -7.2,
    "max": 87.9,
    "waterLevel": -7.25,
-   "bankLevel": -4.03,
+   "bankLevel": -2.15,
    "cell": 15
   }
  }

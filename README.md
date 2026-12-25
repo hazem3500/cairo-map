@@ -68,7 +68,7 @@ Of the real heights, 312 are mapped or set by hand and 39,789 are read from the 
 
 OpenStreetMap as of 2026-12-01, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.
 
-**The ground** is the Copernicus DEM GLO-30 smoothed to bare ground on a 15 m grid: from the Nile, 7.2 m below Tahrir Square (its banks 3.2 m above the water), to 88 m above it at the Muqattam edge of the map. See [docs/FORMAT.md](docs/FORMAT.md#the-ground).
+**The ground** is the Copernicus DEM GLO-30 smoothed to bare ground on a 15 m grid: from the Nile, 7.2 m below Tahrir Square (its banks 5.1 m above the water), to 88 m above it at the Muqattam edge of the map. See [docs/FORMAT.md](docs/FORMAT.md#the-ground).
 <!-- stats:end -->
 
 ![The same view coloured by source: green real height, amber real outline with a guessed height, red invented](docs/images/cairo-sources.jpg)
@@ -92,7 +92,7 @@ The honest list of what's wrong or made up:
 - **The ground is a smoothed estimate.** It comes from the Copernicus DEM, a 30 m model of the surface with rooftops
   in it, which we smooth down to bare ground. It is right to a few metres: in packed blocks it can sit a metre or two
   above the real streets, cliffs are rounded off over about a hundred metres, and the Nile lies at one level
-  (about 7 m below Tahrir, with the banks about 3 m above the water) rather than following the real walls and slopes
+  (about 7 m below Tahrir, with the banks about 5 m above the water) rather than following the real walls and slopes
   of the corniche. Streets, areas and bridge decks follow it; no tunnels, underpasses or terraces.
 - **Roofs are mostly flat** (right for most of Cairo); domes and pyramids only where OSM maps a roof shape.
 - **Landmarks are simple shapes.** The Cairo Tower is a tapered shaft; nothing is modelled in detail yet.
