@@ -21,7 +21,7 @@ export class Mesher {
     }
     /**
      * A polygon at height y, facing up. `ring` is a flat [x0, z0, x1, z1, ...] array or a list of [x, z]. With `g`
-     * (a function of x and z), it follows the ground: y is then above the ground, and triangles longer than 30 m are
+     * (a function of x and z), it follows the ground: y is then above the ground, and triangles longer than 15 m (the ground's cell) are
      * cut up so the polygon stays on the surface between its corners.
      */
     cap(ring, y, col, g = null) {
@@ -37,7 +37,7 @@ export class Mesher {
     }
     #onGround(a, b, c, y, col, g) {
         const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
-        if (Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(b[0] - c[0], b[1] - c[1]), Math.hypot(c[0] - a[0], c[1] - a[1])) > 30) {
+        if (Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(b[0] - c[0], b[1] - c[1]), Math.hypot(c[0] - a[0], c[1] - a[1])) > 15) {
             const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a)
             for (const t of [[a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]]) this.#onGround(...t, y, col, g)
         } else this.tri([a[0], y + g(a[0], a[1]), a[1]], [b[0], y + g(b[0], b[1]), b[1]], [c[0], y + g(c[0], c[1]), c[1]], col)
