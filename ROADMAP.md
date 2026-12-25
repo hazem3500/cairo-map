@@ -40,15 +40,33 @@ never the whole set. The invented filler now only fills what neither source has.
 Still to do here: packed blocks keep some merged outlines (Open Buildings traces roofs from satellite images, so
 neighbouring flat roofs can join), and the footprints' heights are still the district guess (step 3).
 
-## 3. Real heights
+## 3. Real heights (done)
 
-Take heights from [Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), newest
-year (2016 to 2023, about 4 m effective resolution, same two licences, raw rasters at
-`gs://open-buildings-temporal-data/v1`). Use a robust high value inside each footprint (say the 90th percentile).
-Its 1.5 m average error was measured in North America, Europe and Japan, not Cairo: check it against 30 or more Cairo
-buildings whose height or floor count is known and publish our own error here. It caps at 100 m, so the towers
-(Ramses Hilton, Nile City, the Cairo Tower) come from OSM or by hand. This is also where the district guess gets
-real: heights and roof shapes that match each district, and the informal brick towers of Bulaq and the old city.
+Heights now come from [Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), the 2023
+raster (about 4 m effective resolution, same two licences, we take **ODbL**), for every building with a real outline
+whose height OSM doesn't give: the median of the raster's building cells inside its outline
+(`pipeline/heights.mjs`). OSM and by-hand heights still win, filler stays guessed, and nothing is read where the raster
+saw no building or sat at its 100 m cap, so the towers (Ramses Hilton, Nile City, the Cairo Tower) stay with OSM or by
+hand. The two GeoTIFFs (1.5 GB each, deflate with a floating-point predictor) are read block by block with a small
+dependency-free reader (`pipeline/geotiff.mjs`) into a 2 m grid pinned by `pipeline/heights.lock.json`.
+
+| | Before | After |
+| --- | ---: | ---: |
+| Real outlines | 46,849 (93.9%) | 46,849 (93.9%) |
+| Real heights | 312 (0.6%) | 40,101 (80.3%) |
+| Guessed heights | 49,600 (99.4%) | 9,811 (19.7%) |
+
+**Our own error, in Cairo.** Google's 1.5 m mean absolute error was measured in North America, Europe and Japan. Against
+the 297 Cairo buildings that OSM gives a height or floor count (floors × 3.3 + 1.8 m) and the raster saw, the heights are
+off by **7.0 m on average (median 4.6 m), and read 2.3 m too tall on average**; the district guess they replace was off by
+13.4 m (median 8.9 m). Smaller buildings do better (3.6 m under 300 m²) and tall ones worse (9.7 m over 30 m). Caveat: OSM
+only tags what mappers care about, so this sample leans toward big landmarks and offices (median footprint 759 m²
+against 190 m² for all OSM buildings here), and OSM floor counts have their own errors. The full table is in
+[`docs/height-check.md`](docs/height-check.md), rewritten by every build.
+
+Still to do here: heights and roof shapes that match each district, and the informal brick towers of Bulaq and the old
+city. About one building in seven (6,737 of 46,537) has no building in the raster and keeps its district guess, and
+towers the raster cuts off at its cap are only as good as OSM.
 
 ## 4. Real ground
 

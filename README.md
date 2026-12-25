@@ -57,23 +57,29 @@ Every building in the tiles says where its outline and its height came from. Tod
 | Of 49,912 buildings | Count | Share |
 | --- | ---: | ---: |
 | Real outlines (OpenStreetMap, Open Buildings or added by hand) | 46,849 | 93.9% |
-| Real heights (a mapped height or floor count, or set by hand) | 312 | 0.6% |
+| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 40,101 | 80.3% |
 | Invented (filler blocks along real streets) | 3,063 | 6.1% |
 
-OpenStreetMap as of 2026-12-01, Open Buildings v3. Every building in the tiles says where its outline and its height came from.
+Of the real heights, 312 are mapped or set by hand and 39,789 are read from the raster. **Checked against 297 Cairo buildings with a mapped height or floor count, the raster's heights are off by 7.0 m on average (median 4.6 m, bias +2.3 m); the district guess they replace was off by 13.4 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
+
+OpenStreetMap as of 2026-12-01, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.
 <!-- stats:end -->
 
 ![The same view coloured by source: green real height, amber real outline with a guessed height, red invented](docs/images/cairo-sources.jpg)
 
 The honest list of what's wrong or made up:
 
-- **Most heights are guessed.** OpenStreetMap has a height or floor count for few buildings here, so the rest take
-  a value from their district's usual range ([`corrections/districts.json`](corrections/districts.json)). The
-  districts themselves are a rough sketch, not real borders.
+- **Most heights come from a satellite raster, not a survey.** OpenStreetMap has a height or floor count for few
+  buildings here, so the rest take the median height of Google's
+  [Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/) raster inside their
+  outline: about 7 m off on average in Cairo ([measured](docs/height-check.md)), and often too tall by a few metres.
+  The raster stops at 100 m and reads towers low, so towers keep OSM's or hand-set heights; where it saw no building
+  (about one in seven) the height is still a guess from the district's usual range
+  ([`corrections/districts.json`](corrections/districts.json)), and the districts are a rough sketch, not real borders.
 - **Open Buildings outlines are satellite-traced, not surveyed.** Where OSM has no building, the map takes Google's
   [Open Buildings](https://sites.research.google/gr/open-buildings/) outline (confidence 0.70 or more), cut back from
   OSM buildings and streets. In packed blocks neighbours can merge into one shape, and a small shed or a courtyard
-  wall can be missing or added. They're marked `open-buildings`, and their heights are still guessed.
+  wall can be missing or added. They're marked `open-buildings`.
 - **A few blocks are still invented.** Where neither source has a building, plain blocks fill the street frontage.
   They're marked `filler` and can be hidden.
 - **Minarets are guessed** where a mosque has none mapped: one thin minaret near a corner.
@@ -97,7 +103,9 @@ It fetches the area from OpenStreetMap as it was on a pinned date (`pipeline/are
 the checksums in `pipeline/osm.lock.json`, applies the hand corrections in [`corrections/`](corrections/README.md),
 and writes `data/`, the numbers above and the OSM gaps list. Open Buildings' polygons come as one 1.3 GB file per S2
 cell; `npm run fetch` streams the one cell over Cairo, keeps the footprints inside the area (about 12 MB of text), and
-checks them against `pipeline/open-buildings.lock.json`. Set `CAIRO_MAP_OB_CACHE` to keep them outside the checkout. The same date and corrections always give the same
+checks them against `pipeline/open-buildings.lock.json`. Set `CAIRO_MAP_OB_CACHE` to keep them outside the checkout.
+The heights come from two 1.5 GB GeoTIFFs of which it reads only the blocks over the area, with range requests and a
+small reader of its own, into a 15 MB grid pinned by `pipeline/heights.lock.json` (`CAIRO_MAP_HEIGHTS_CACHE`). The same date and corrections always give the same
 tiles. To move to newer OSM data, change `osmDate` and run `node pipeline/fetch.mjs --update`. It takes about a
 minute and has no dependencies beyond Node.
 
