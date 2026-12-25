@@ -1,5 +1,5 @@
 {
- "format": "cairo-map/1.1",
+ "format": "cairo-map/1.2",
  "version": "0.1.0",
  "name": "Central Cairo",
  "about": "About 5.6 by 5.1 km around Tahrir Square: Downtown, Garden City, Zamalek, Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo to the Citadel, and the Dokki bank.",
@@ -54,12 +54,12 @@
    "name": "The Citadel of Cairo: the Mosque of Muhammad Ali, its courtyard, and the curtain wall on the rock spur",
    "ar": "مسجد محمد علي وقلعة صلاح الدين",
    "file": "models/citadel.json",
-   "bytes": 23082,
-   "sha256": "76a8f20020f1db09861cef25234968d6b89542f1d71a8e53d6eef452ba97994b",
+   "bytes": 31113,
+   "sha256": "875bd22f7f6b47cdfba686fdfc8c1e21620b6ebc88aa3bb7a67e6b6c8677db34",
    "x": 2325.43,
    "z": 1713.7,
    "heading": 132,
-   "triangles": 36238,
+   "triangles": 41854,
    "replaces": [
     "r446128",
     "w1104471451",
@@ -87,6 +87,44 @@
    "sources": "models/citadel/SOURCES.md"
   }
  ],
+ "far": [
+  {
+   "id": "giza",
+   "name": "The Giza pyramids and the Great Sphinx",
+   "ar": "أهرامات الجيزة وأبو الهول",
+   "file": "models/giza.json",
+   "bytes": 3019,
+   "sha256": "d488b7afa82dbbc45eb3a30a2f003bf4d5c1a51f1c310681fe72fdadfdb76256",
+   "x": -9779.65,
+   "y": 38,
+   "z": 7210.52,
+   "heading": 180,
+   "triangles": 272,
+   "plateau": {
+    "radius": 3000,
+    "colour": "#dac9a4",
+    "drop": 58.05
+   },
+   "haze": {
+    "range": 16000,
+    "max": 0.7
+   },
+   "licence": "ODbL-1.0",
+   "sources": "models/giza/SOURCES.md"
+  }
+ ],
+ "farGround": {
+  "y": -20,
+  "size": 400000,
+  "x": -12000,
+  "z": 9000,
+  "colour": "#d9c9a5",
+  "haze": {
+   "range": 16000,
+   "max": 1
+  },
+  "note": "a flat valley floor well below the Nile (-7.25 m), so it never shows inside the tiles; it fades into the sky at the horizon"
+ },
  "tiles": [
   {
    "id": "-1_-1",

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Renders the demo's named viewpoints to out/shots/<view>.png in headless Chromium (software WebGL, no GPU needed).
-#   bash tools/shots.sh                 tahrir, corniche, citadel and home
+#   bash tools/shots.sh                 tahrir, corniche, citadel, home and giza
 #   bash tools/shots.sh tahrir citadel  only these
 # Needs Node 20+ and network access the first time (installs Playwright into ~/.cache/cairo-map-pw).
 set -euo pipefail

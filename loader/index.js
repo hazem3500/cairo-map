@@ -14,12 +14,13 @@ import { decodeTile } from "./format.js"
 import { buildBase, buildTile, defaultPalette } from "./tile.js"
 import { decodeGround } from "./ground.js"
 import { buildModel } from "./model.js"
-import { buildFarLandmarks, hazeAt } from "./far.js"
+import { buildFarLandmarks } from "./far.js"
 
 export { decodeTile, encodeTile, FORMAT } from "./format.js"
 export { buildTile, buildBase, defaultPalette } from "./tile.js"
 export { buildModel } from "./model.js"
-export { buildFarLandmarks, hazeAt } from "./far.js"
+export { buildFarLandmarks } from "./far.js"
+export { hazeAt } from "./haze.js"
 export { buildGeometry } from "./model-geometry.js"
 export { checkModel } from "./model-check.js"
 export { CREDIT, GROUND_NOTICE, Ground, decodeGround, encodeGround } from "./ground.js"
@@ -68,7 +69,6 @@ export class CairoMap extends THREE.Group {
         const p = new THREE.Vector3()
         camera.getWorldPosition(p)
         this.worldToLocal(p)
-        this.far?.update(p)
         // Look a little ahead of the camera, and further when it flies high.
         const reach = this.opts.radius + Math.max(0, p.y) * 1.5
         for (const t of this.manifest.tiles) {

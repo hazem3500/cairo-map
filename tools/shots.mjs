@@ -4,7 +4,7 @@ import { createRequire } from "node:module"
 const { chromium } = createRequire(process.env.NODE_PATH + "/")("playwright")
 
 const [, , base, outDir, ...names] = process.argv
-const views = names.length ? names : ["tahrir", "corniche", "citadel", "home"]
+const views = names.length ? names : ["tahrir", "corniche", "citadel", "home", "giza"]
 const size = { width: Number(process.env.SHOT_W) || 1600, height: Number(process.env.SHOT_H) || 1000 }
 fs.mkdirSync(outDir, { recursive: true })
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] })

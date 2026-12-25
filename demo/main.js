@@ -21,7 +21,7 @@ Object.assign(sun.shadow.camera, { left: -700, right: 700, top: 700, bottom: -70
 sun.shadow.bias = -0.0004
 scene.add(sun, sun.target)
 
-const camera = new THREE.PerspectiveCamera(50, 1, 2, 20000)
+const camera = new THREE.PerspectiveCamera(50, 1, 2, 120000) // far enough for the valley floor to reach the horizon
 const controls = new MapControls(camera, canvas)
 controls.enableDamping = true
 controls.maxPolarAngle = Math.PI * 0.47
@@ -34,13 +34,17 @@ const groundAt = (x, z) => city.ground?.sample(x, z) ?? 0
 
 // Named viewpoints (?view=name): the same three are used to compare every change with photos of the real place.
 export const views = {
-    home: { from: [-650, 520, 650], target: [150, 0, -150] }, // over Tahrir, looking north-east toward the old city
+    home: { from: [650, 430, -650], target: [-2700, 40, 1900] }, // over Tahrir, looking south-west across the Nile toward the pyramids on the horizon
+    oldcity: { from: [-650, 520, 650], target: [150, 0, -150] }, // over Tahrir, looking north-east toward the old city (the old home view)
     tahrir: { from: [60, 520, 420], target: [0, 0, -40] }, // Tahrir Square from above
     corniche: { from: [-520, 17, 75], target: [-260, 12, -1100] }, // the east bank corniche from Qasr el-Nil bridge
     citadel: { from: [1650, 150, 250], target: [2450, 60, 1600] }, // the Citadel over the old city
     slope: { from: [2000, 110, 1050], target: [2540, 66, 1690] }, // the Citadel up close, to see its walls on the Muqattam slope
     // The Muhammad Ali Mosque from the qibla side, low, the way most photographs take it. `agl`: heights count from the ground there.
     mosque: { from: [2343, 17, 1844], target: [2318, 28, 1707], agl: true },
+    // The Giza pyramids, 12 km away, from the corniche at Qasr el-Nil bridge looking west-south-west, along the line to
+    // Khufu's pyramid. The target is close because the controls keep the camera 5 degrees or more above the line to it.
+    giza: { from: [-520, 130, 75], target: [-757, 95, 258], fov: 22 },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)
@@ -48,6 +52,7 @@ const view = views[query.get("view")] ?? views.home
 if (query.get("ui") === "0") document.getElementById("panel").hidden = true
 if (query.get("source") === "1") document.getElementById("by-source").checked = true
 const lift = (p, agl) => [p[0], p[1] + (agl ? groundAt(p[0], p[2]) : 0), p[2]]
+camera.fov = view.fov ?? 50
 camera.position.set(...lift(view.from, view.agl))
 controls.target.set(...lift(view.target, view.agl))
 
@@ -58,10 +63,11 @@ document.getElementById("stats").textContent =
     `${s.realHeights.toLocaleString("en")} real heights, ${s.invented.toLocaleString("en")} invented. OSM as of ${city.manifest.osmDate.slice(0, 10)}.`
 
 const places = document.getElementById("places")
-const featured = ["tahrir", "tower", "museum", "qasr-al-nil", "zamalek", "khan", "azhar", "sultan-hassan", "citadel"]
+const featured = ["tahrir", "tower", "museum", "qasr-al-nil", "zamalek", "khan", "azhar", "sultan-hassan", "citadel", "giza"]
+const farPlaces = (city.manifest.far ?? []).map(m => ({ id: m.id, name: m.name.replace(/^The /, "").replace(/ and the .*/, ""), x: m.x, y: m.y, z: m.z }))
 let flight = null
 for (const id of featured) {
-    const l = city.landmarks.find(l => l.id === id)
+    const l = city.landmarks.find(l => l.id === id) ?? farPlaces.find(l => l.id === id)
     if (!l) continue
     const b = document.createElement("button")
     b.textContent = l.name.replace(/^The /, "")
@@ -69,7 +75,7 @@ for (const id of featured) {
     places.append(b)
 }
 function flyTo(l) {
-    const to = new THREE.Vector3(l.x, groundAt(l.x, l.z), l.z)
+    const to = new THREE.Vector3(l.x, l.y ?? groundAt(l.x, l.z), l.z)
     const dir = camera.position.clone().sub(controls.target).setY(0).normalize().multiplyScalar(420)
     flight = { t: 0, fromT: controls.target.clone(), toT: to, fromP: camera.position.clone(), toP: to.clone().add(dir).setY(to.y + 300) }
 }
@@ -116,7 +122,7 @@ addEventListener("keyup", e => keys.delete(e.key.toLowerCase()))
 
 // --- labels
 const labels = document.getElementById("labels")
-const tags = city.landmarks.map(l => {
+const tags = [...city.landmarks, ...farPlaces.map(l => ({ ...l, far: 30000 }))].map(l => {
     const el = document.createElement("span")
     el.textContent = l.name
     labels.append(el)
@@ -163,10 +169,10 @@ renderer.setAnimationLoop(() => {
     sun.target.position.copy(controls.target)
     renderer.render(scene, camera)
     for (const t of tags) {
-        const gy = groundAt(t.l.x, t.l.z)
-        t.v.set(t.l.x, gy + 40, t.l.z).project(camera)
+        const gy = t.l.y ?? groundAt(t.l.x, t.l.z)
+        t.v.set(t.l.x, gy + (t.l.far ? 400 : 40), t.l.z).project(camera)
         const far = camera.position.distanceTo(new THREE.Vector3(t.l.x, gy, t.l.z))
-        const show = t.v.z < 1 && Math.abs(t.v.x) < 1.1 && Math.abs(t.v.y) < 1.1 && far < 2600
+        const show = t.v.z < 1 && Math.abs(t.v.x) < 1.1 && Math.abs(t.v.y) < 1.1 && far < (t.l.far ?? 2600)
         t.el.style.display = show ? "" : "none"
         if (show) t.el.style.transform = `translate(${((t.v.x + 1) / 2) * innerWidth}px, ${((1 - t.v.y) / 2) * innerHeight}px) translate(-50%, -100%)`
     }

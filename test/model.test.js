@@ -43,6 +43,26 @@ test("the Citadel model passes its own check, inside its budget", () => {
     assert.ok(r.triangles <= r.budget)
 })
 
+test("the Giza model passes its own check, inside its budget, and the far landmark sits where the pyramids really are", () => {
+    const spec = JSON.parse(fs.readFileSync(new URL("../models/giza/parts.json", import.meta.url), "utf8"))
+    const r = checkModel(spec, buildGeometry(spec))
+    assert.deepEqual(r.problems, [])
+    assert.ok(r.triangles <= r.budget)
+    const manifest = JSON.parse(fs.readFileSync(new URL("../data/manifest.json", import.meta.url), "utf8"))
+    const giza = manifest.far.find(m => m.id === "giza")
+    const km = Math.hypot(giza.x, giza.z) / 1000
+    assert.ok(km > 12.0 && km < 12.3, `${km} km from Tahrir`) // 12.17 km on the globe
+    assert.ok(giza.x < 0 && giza.z > 0) // south-west
+    assert.ok(manifest.farGround.y < manifest.stats.ground.waterLevel) // below the Nile, so it never shows in the tiles
+})
+
+test("far landmarks fade in with distance and never past their maximum", async () => {
+    const { hazeAt } = await import("../loader/haze.js")
+    assert.equal(hazeAt(0), 0)
+    assert.ok(hazeAt(12000) > hazeAt(3000))
+    assert.ok(hazeAt(1e9, { range: 16000, max: 0.7 }) <= 0.7 + 1e-9)
+})
+
 test("a plateau levels the ground inside its ring and blends back over its skirt", () => {
     const cols = 20, rows = 20, heights = new Float32Array(cols * rows)
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) heights[j * cols + i] = i // a slope
