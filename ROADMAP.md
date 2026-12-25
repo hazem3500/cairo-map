@@ -37,6 +37,10 @@ never the whole set. The invented filler now only fills what neither source has.
 | Real heights | 312 (1.3%) | 312 (0.6%, the same ones among more buildings) |
 | Invented | 13,035 (56.2%) | 3,063 (6.1%) |
 
+The filler also stopped filling under hand-built models: the OSM buildings a model replaces keep their footprint, and
+each model's cleared rectangle is closed to it, which took the invented blocks from 3,087 back down to 3,059 (the
+districts round then moved the count to 3,115, because each district has its own filler density).
+
 Still to do here: packed blocks keep some merged outlines (Open Buildings traces roofs from satellite images, so
 neighbouring flat roofs can join), and the footprints' heights are still the district guess (step 3).
 
@@ -98,8 +102,18 @@ underpasses still lie on the surface.
 
 ## 5. Real places
 
-- Districts from their real borders and age (not today's nearest-seed sketch), each with the building types it
-  really has: Khedivial downtown, Garden City's villas and towers, the Mamluk and Ottoman old city, Bulaq's brick.
+- **Done: districts from their real borders and age** (`corrections/districts.json`, `pipeline/districts.mjs`). OSM has
+  no qism boundaries here, but it has about 160 neighbourhood (shiakha) and island polygons: the build fetches them as a
+  pinned layer and each district is the union of the ones that belong together (Downtown 7, Garden City 3, Abdeen 8,
+  Bulaq 21, Islamic Cairo 43, Sayyida Zeinab 23, Ramses and Azbakeya 39, Dokki and Agouza 12, and the islands: Manial
+  and Gezira-Zamalek, which one hand-set latitude splits in two). No border needed a hand-drawn ring; the code
+  accepts one (`border.source: "hand"`) where OSM has none. Each district has an era, a wall palette, a roof colour, a
+  mix of roof shapes and a height range for guessed heights, read from its Wikipedia description (cited in the file;
+  the colours and roof shares are our reading of them). OSM's `building:colour`, `building:material` and
+  `roof:colour` win over them (the tiles carry them per building, format 1.3) and no measured height is changed. The
+  demo's "Show districts" colours each district flat. Still to do: the qism and shiakha borders are not OSM's own, so
+  the choice of which polygons belong to a district is ours; towers and informal brick infill have no separate
+  character yet; palettes are judged by eye against photographs, not measured; roofs on big buildings stay flat.
 - Landmarks modelled one by one, the way [`docs/MODELLING.md`](docs/MODELLING.md) describes, from freely licensed
   photos and drawings with the source noted (Wikimedia Commons, checked per file): the Cairo Tower, Qasr el-Nil bridge and its lions, the Egyptian Museum, Talaat Harb Square, the
   Ramses Hilton and Maspero silhouettes, Al-Azhar, Sultan Hassan, Muhammad Ali's mosque, Bab Zuweila.
