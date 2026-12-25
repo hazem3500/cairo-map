@@ -49,9 +49,10 @@ export async function buildFarLandmarks(manifest, fetchJson, haze) {
         at.rotation.y = ((180 - m.heading) * Math.PI) / 180
         at.add(model)
         if (m.plateau) {
-            // The rock the pyramids stand on: a flat disc, with a cliff down to the valley floor.
+            // The rock the pyramids stand on: a flat top with a long, gentle slope down to the valley floor. It fades like
+            // the floor, not like the pyramids, so from the city it melts into the plain instead of reading as a disc.
             const { radius, colour, drop } = m.plateau
-            const disc = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.04, drop, 48, 1), hazed(new THREE.MeshLambertMaterial({ color: colour }), sky, m.haze))
+            const disc = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius + drop * 25, drop, 96, 1), hazed(new THREE.MeshLambertMaterial({ color: colour }), sky, g?.haze ?? m.haze))
             disc.position.y = -drop / 2 - 0.05
             disc.name = "plateau"
             at.add(disc)
