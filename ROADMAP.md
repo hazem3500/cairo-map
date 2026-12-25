@@ -21,12 +21,24 @@ Every building says where its outline (`osm`, `open-buildings`, `by-hand`, `fill
 `osm-levels`, `open-buildings`, `by-hand`, `guessed`) came from; the demo can colour them that way, and the README
 shows the counts. [`docs/osm-gaps.md`](docs/osm-gaps.md) lists what OSM is missing here so people can fix it there.
 
-## 2. Real footprints
+## 2. Real footprints (done)
 
-Replace the invented filler blocks with [Google Open Buildings v3](https://sites.research.google/open-buildings/)
-polygons (covers Egypt; offered under CC BY 4.0 or ODbL, we take **ODbL** so it combines with OSM). OSM wins wherever
-both have a building. In the packed blocks of the old city and Bulaq its outlines merge or drift: align them to the
-OSM street edges and check downtown and Bulaq by eye. Fetch only Cairo's S2 cells, never the whole set.
+[Google Open Buildings v3](https://sites.research.google/open-buildings/) polygons (covers Egypt; offered under CC BY
+4.0 or ODbL, we take **ODbL** so it combines with OSM) now fill the street frontage OSM has no buildings on. OSM wins
+wherever both have a building: a polygon is dropped when more than a fifth of it, or its centre, lies on an OSM
+building, and what is left is cut back from every OSM building and street, with scraps and slivers removed. Only
+Cairo's one S2 cell is streamed (`pipeline/fetch-open-buildings.mjs`, pinned in `pipeline/open-buildings.lock.json`),
+never the whole set. The invented filler now only fills what neither source has.
+
+| | Before | After |
+| --- | ---: | ---: |
+| Buildings | 23,201 | 49,912 |
+| Real outlines | 10,166 (43.8%) | 46,849 (93.9%) |
+| Real heights | 312 (1.3%) | 312 (0.6%, the same ones among more buildings) |
+| Invented | 13,035 (56.2%) | 3,063 (6.1%) |
+
+Still to do here: packed blocks keep some merged outlines (Open Buildings traces roofs from satellite images, so
+neighbouring flat roofs can join), and the footprints' heights are still the district guess (step 3).
 
 ## 3. Real heights
 
