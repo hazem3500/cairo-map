@@ -1,0 +1,81 @@
+#!/usr/bin/env node
+// Builds the map in data/ from the pinned OpenStreetMap layers in .cache/osm (run pipeline/fetch.mjs first, or
+// `npm run map` for both) and the hand corrections in corrections/.
+//
+// Map data © OpenStreetMap contributors, ODbL 1.0. The output is a derived database under the same licence.
+
+import crypto from "node:crypto"
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+import { centroid, projection } from "./geo.mjs"
+import { Grid } from "./raster.mjs"
+import { loadCorrections } from "./corrections.mjs"
+import { buildBuildings } from "./buildings.mjs"
+import { buildAreas, buildRoads, buildWater } from "./network.mjs"
+import { buildFiller } from "./fill.mjs"
+import { buildLandmarks, liftOntoHills } from "./places.mjs"
+import { updateReadme, writeData } from "./write.mjs"
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const root = path.join(here, "..")
+const area = JSON.parse(fs.readFileSync(path.join(here, "area.json"), "utf8"))
+const lock = JSON.parse(fs.readFileSync(path.join(here, "osm.lock.json"), "utf8"))
+const cache = path.join(root, ".cache", "osm")
+
+// Exactly the pinned data, or nothing.
+const osm = {}
+for (const [name, { sha256 }] of Object.entries(lock.layers)) {
+    const file = path.join(cache, `${name}.json`)
+    if (!fs.existsSync(file)) {
+        console.error(`missing ${path.relative(root, file)}: run npm run fetch first`)
+        process.exit(1)
+    }
+    const bytes = fs.readFileSync(file)
+    if (crypto.createHash("sha256").update(bytes).digest("hex") !== sha256) {
+        console.error(`${name}.json is not the pinned data (checksum differs from pipeline/osm.lock.json)`)
+        process.exit(1)
+    }
+    osm[name] = JSON.parse(bytes).elements
+}
+
+const { project, unproject, kx, kz } = projection(area.origin)
+const [x0, z1] = project(area.bbox.south, area.bbox.west)
+const [x1, z0] = project(area.bbox.north, area.bbox.east)
+const rect = { x0: +x0.toFixed(1), z0: +z0.toFixed(1), x1: +x1.toFixed(1), z1: +z1.toFixed(1) }
+const corr = loadCorrections(path.join(root, "corrections"))
+
+// Districts: nearest seed wins.
+const districts = corr.districts.map((d, index) => ({ ...d, index, xz: d.seeds.map(s => project(...s)) }))
+const districtAt = (x, z) => {
+    let best = districts[0], bd = Infinity
+    for (const d of districts) for (const [sx, sz] of d.xz) {
+        const dd = (x - sx) ** 2 + (z - sz) ** 2
+        if (dd < bd) [bd, best] = [dd, d]
+    }
+    return best
+}
+
+const ctx = { project, unproject, rect, corr, districtAt, grid: new Grid(rect, 2) }
+const { water, banks } = buildWater(osm, ctx)
+const areas = buildAreas(osm, ctx)
+const net = buildRoads(osm, ctx)
+const bld = buildBuildings(osm, ctx)
+const filler = buildFiller(net.roads, ctx)
+const places = buildLandmarks(osm, net.roads, ctx)
+
+// The Cairo Tower's shaft replaces its own small, tall footprint.
+const towers = places.poles.filter(p => p.kind === "tower")
+const nearTower = b => b.height > 100 && towers.some(t => Math.hypot(centroid(b.pts)[0] - t.x, centroid(b.pts)[1] - t.z) < t.r * 3)
+const poles = [...net.poles, ...bld.poles, ...places.poles]
+const buildings = liftOntoHills(places.hills, [...bld.buildings.filter(b => !nearTower(b)), ...filler], poles)
+
+for (const id of corr.features.keys()) if (!corr.used.has(id)) console.warn(`  correction for ${id} matched nothing in this area`)
+const map = { buildings, roads: net.roads, areas, water, banks, hills: places.hills, poles, landmarks: places.landmarks }
+const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts })
+updateReadme(path.join(root, "README.md"), stats, area.osmDate)
+
+const kb = manifest.tiles.reduce((a, t) => a + t.bytes, manifest.base.bytes) / 1024
+console.log(`${stats.total} buildings: ${stats.realOutlines} real outlines, ${stats.realHeights} real heights, ${stats.invented} invented`)
+console.log(`${net.roads.length} streets, ${areas.length} areas, ${water.length} water, ${poles.length} poles, ${places.landmarks.length} landmarks`)
+console.log(`${manifest.tiles.length} tiles, ${kb.toFixed(0)} KB in data/`)
