@@ -19,10 +19,11 @@ semi-dome crown about 35 m, central dome crown 45 m) and the finial tip is raise
 ## Photographs looked at (Wikimedia Commons)
 
 Used only to judge proportions and colour by eye. None is copied or traced; the final close shot is shown next to
-one of them in the pull request.
+Alabastermoschee.jpg in the pull request.
 
 | File | Author | Licence |
 | --- | --- | --- |
+| Alabastermoschee.jpg (the exterior from the qibla side; the pull request shows it next to the model) | Christian Rosenbaum | CC BY-SA 3.0 |
 | Mosque of Muhammad Ali (14792688831).jpg | Jorge Láscar | CC BY 2.0 |
 | Flickr - Gaspa - Cairo, moschea di Muhammad Ali (5).jpg | Francesco Gasparetti | CC BY 2.0 |
 | Kairo Zitadelle Muhammad-Ali-Moschee 21.jpg | Olaf Tausch | CC BY 3.0 |
@@ -39,6 +40,6 @@ change and the worst thing fixed first, and the check script (`npm run check-mod
 Rounds, worst thing each time: (1) plain box hall and over-tall minaret bases, so bases cut to 20 m and windows and
 portal added; (2) clock tower too dark and blocky, wall and domes too heavy, speckled texture, so lighter iron, wall
 raised, flatter domes, a coarser texture cell; (3) hall front bare, so the colonnade; (4) the curtain wall with 33
-round towers on the rock.
+round towers on the rock; (5) against the exterior photo: minarets too fat, corner turrets buried in the roof, domes too dark, so slimmer shafts, turrets standing on the raised square, lighter lead. Still wrong: the semi-domes have no window band, the hall walls no carved panels, the mihrab apse and the interior are missing.
 
-Budget: 80,000 triangles. Result: see the pull request (the check prints it).
+Budget: 80,000 triangles. Result: 36,238 triangles, 265 parts, no gaps, cuts or floating parts (also on the real ground, at every build).
