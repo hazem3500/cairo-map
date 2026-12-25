@@ -23,13 +23,14 @@ in [`../LICENSE`](../LICENSE). The two licences don't mix: MIT never covers the 
 
 ## Sources by layer
 
-| Layer | Source | Licence |
-| --- | --- | --- |
-| Building outlines, heights and levels where mapped, roof shapes where mapped, names | OpenStreetMap | ODbL 1.0 |
-| Streets, bridges, rail, the Nile, parks, squares, places | OpenStreetMap | ODbL 1.0 |
-| Estimated heights and roofs (marked `guessed` in the tiles) | Rules in `pipeline/`, from `corrections/districts.json` | ODbL 1.0 (derived) |
-| Street-wall blocks where OSM has no outlines yet (marked `filler`) | Generated along OSM streets | ODbL 1.0 (derived) |
-| Hand corrections in `corrections/` | Contributors to this repository | ODbL 1.0 |
+| Layer | Source | Licence | Data as of |
+| --- | --- | --- | --- |
+| Building outlines; heights, floors and roof shapes where mapped; names | OpenStreetMap | ODbL 1.0 | 2026-12-01 (pinned in `pipeline/osm.lock.json`) |
+| Streets, bridges, rail, the Nile, parks, squares, places | OpenStreetMap | ODbL 1.0 | 2026-12-01 |
+| Estimated heights where OSM has none (marked `guessed` in the tiles) | Rules in `pipeline/`, from `corrections/districts.json` | ODbL 1.0 (derived) | every build |
+| Street-wall blocks where OSM has no outlines yet (marked `filler`) | Generated along OSM streets | ODbL 1.0 (derived) | every build |
+| The Citadel's hill, the Cairo Tower's shaft | Hand-made shapes in `corrections/landmarks.json` | ODbL 1.0 | 2026-12-25 |
+| Hand corrections in `corrections/` | Contributors to this repository | ODbL 1.0 | per commit |
 
 No other map source is used. Nothing was copied or traced from Google Maps, Bing, Apple Maps or any other commercial
 map, photo or 3D model.
