@@ -46,7 +46,7 @@
    "row": -1,
    "file": "tiles/-1_-1.bin",
    "bytes": 42277,
-   "sha256": "6054648053fd7e3a65bbae2f35c01f52c495bdbd073d353fafbee0a1810ffe2b",
+   "sha256": "9b2bcff09e43d922058485037f8ddb6145bbd408d001cb648bcd11e3db3ab35a",
    "buildings": 393
   },
   {
@@ -55,7 +55,7 @@
    "row": -2,
    "file": "tiles/-1_-2.bin",
    "bytes": 157691,
-   "sha256": "820473f27b15e9905d9fc13eb7f7cfaf39e8b141b08ffb36fb9d544c31f49bcf",
+   "sha256": "d9870a0d47d9710c28e0673daa62e669b860453b6d1c0cfefc96582758d1b39e",
    "buildings": 2462
   },
   {
@@ -64,7 +64,7 @@
    "row": -3,
    "file": "tiles/-1_-3.bin",
    "bytes": 89284,
-   "sha256": "a807830d32a427a77c9286c9289379d978c3a4c4b0d3db50898d122a12af129a",
+   "sha256": "1aa3b76d93e8a9dc2e8c3d1790c209f6a90d9d4466e69f6cd17eab1f0c1b3959",
    "buildings": 1353
   },
   {
@@ -73,7 +73,7 @@
    "row": 0,
    "file": "tiles/-1_0.bin",
    "bytes": 40072,
-   "sha256": "1b11970aa528b35298054eeda844eb55019afa02a5e1ba396b786f37e7271f92",
+   "sha256": "e5bea8c5d7258ca61d1c9ed41db3d4472e69de512450b8917c682e721f762680",
    "buildings": 460
   },
   {
@@ -82,7 +82,7 @@
    "row": 1,
    "file": "tiles/-1_1.bin",
    "bytes": 71189,
-   "sha256": "e649db80325f29a49b5d74f70cb4a4968d0adb9f102ab7486a7fe9b987a8acc2",
+   "sha256": "f5e06cee5ae6e4d86ff15f8c8e811bfab539badc7776b2f0b4f2fb3dd31350b1",
    "buildings": 904
   },
   {
@@ -91,7 +91,7 @@
    "row": 2,
    "file": "tiles/-1_2.bin",
    "bytes": 26982,
-   "sha256": "e32fd4ea05945cc37ddb89068f7738454521e66ae0d1f3c1b6cf3f9532f4c641",
+   "sha256": "3aafcd89928a4fcd66521517f2ded034f6badecd7620ebe619450f3296428f23",
    "buildings": 412
   },
   {
@@ -100,7 +100,7 @@
    "row": -1,
    "file": "tiles/-2_-1.bin",
    "bytes": 34959,
-   "sha256": "7db4a99d87e60f2a3e28f39403310604e03d21dbfe5ee1dafb39320b0784093a",
+   "sha256": "571f7338c9584cd29f5b6009dd68d3984c227e4933a35e1b47a3a6878b5a1146",
    "buildings": 406
   },
   {
@@ -109,7 +109,7 @@
    "row": -2,
    "file": "tiles/-2_-2.bin",
    "bytes": 56752,
-   "sha256": "4b6c3b94420ac062ba2f7ea0b33aee344e5e4f545dfe8cf4ede81890c322eb0d",
+   "sha256": "1f5fda0c9c594cf2c1ede5436754a8424416c301723685ead81735e883b59fb9",
    "buildings": 754
   },
   {
@@ -118,7 +118,7 @@
    "row": -3,
    "file": "tiles/-2_-3.bin",
    "bytes": 54338,
-   "sha256": "605c537e8b80e553a7d4770d99020b183638dc6438db632a6bbb79d6c3dc2111",
+   "sha256": "1c05de0729728bc59d5bfb3f2b265096bc5ef04c88bcb97a82b374c516b6c10d",
    "buildings": 802
   },
   {
@@ -127,7 +127,7 @@
    "row": 0,
    "file": "tiles/-2_0.bin",
    "bytes": 51418,
-   "sha256": "03fb47ff6dc1609ccaf0d088f6d158b729ecb30409666000cc2b9fa54787a6e9",
+   "sha256": "23da4bc09470a277eb0393387fcf1745d7e0111f37ba96e1c182275356dd76da",
    "buildings": 727
   },
   {
@@ -136,7 +136,7 @@
    "row": 1,
    "file": "tiles/-2_1.bin",
    "bytes": 38595,
-   "sha256": "42fa2c2b6330d22a9f8cd3137be65a9e30e717c794a708063c55295078f66c12",
+   "sha256": "482a60176aabd6525c11e88caca4be6e8d2ce0aaf10994e2f1c489426245a92d",
    "buildings": 551
   },
   {
@@ -145,7 +145,7 @@
    "row": 2,
    "file": "tiles/-2_2.bin",
    "bytes": 14805,
-   "sha256": "1929982b923b7a0084e97a9db49f5dedc9091be936352ba126a29d58f966a668",
+   "sha256": "9814365036c20a73d59c9ba220aa1a32dda0fc461540e7e956104365093da50a",
    "buildings": 235
   },
   {
@@ -154,7 +154,7 @@
    "row": -1,
    "file": "tiles/-3_-1.bin",
    "bytes": 39107,
-   "sha256": "377cee62f928cd1d58f6609bbb7f0765a163f8ae9a092ef45146810d47284a4f",
+   "sha256": "bf73d71abb64942b313de6308f5ddf4144b1bdd28fad65d77c3c12134d023403",
    "buildings": 599
   },
   {
@@ -163,7 +163,7 @@
    "row": -2,
    "file": "tiles/-3_-2.bin",
    "bytes": 35288,
-   "sha256": "bd71dadb6666824920811760a6a4d1a64579ec37a14da7f76596a25ab4d4f09c",
+   "sha256": "8d5c1a3201137bce50fddc64c43989a5792f3e32d67f6d924bb012d3f58b1f52",
    "buildings": 527
   },
   {
@@ -172,7 +172,7 @@
    "row": -3,
    "file": "tiles/-3_-3.bin",
    "bytes": 46790,
-   "sha256": "14bdf6d5189747aae910474f905cd37678db87eeb5da5f137648d6e23e6e24ed",
+   "sha256": "556b17486ac31662fac6d35014feef857f3204c9c67fe2a1df5fc45d29957e75",
    "buildings": 668
   },
   {
@@ -181,7 +181,7 @@
    "row": 0,
    "file": "tiles/-3_0.bin",
    "bytes": 56342,
-   "sha256": "a320ef32fb1c3324dc479bdd513969ba66e6f369d41a609c6b70396060c02e34",
+   "sha256": "8bec0631e1faf7f8635c62bf411b79f0e3205987e8cdfa8733e5f684301fbdd2",
    "buildings": 806
   },
   {
@@ -190,7 +190,7 @@
    "row": 1,
    "file": "tiles/-3_1.bin",
    "bytes": 30265,
-   "sha256": "f4d8e4d76d6e790f3808d4c15fc63011524f5d2fe2d01fabf12783f2de0925d7",
+   "sha256": "76992c6775334d0ba6f2a161ae1cc6148e9957552a940b7564cd275c5d204214",
    "buildings": 423
   },
   {
@@ -199,7 +199,7 @@
    "row": 2,
    "file": "tiles/-3_2.bin",
    "bytes": 8301,
-   "sha256": "d3923166d069882608ee1b79eb45e4b9ba0db6b82639242ea29bc00cafbf5c09",
+   "sha256": "e969c59d1a460eee2fb5860aa63198ffa37be09dce7617ca50ea0161bd35117d",
    "buildings": 71
   },
   {
@@ -208,7 +208,7 @@
    "row": -1,
    "file": "tiles/0_-1.bin",
    "bytes": 81118,
-   "sha256": "291db7e2a0345ae6efc98b75e0f8a27f9d4cf2aec00fd69f5986861cbac2ef9b",
+   "sha256": "090d3c83230ac7c11c0c4610c1e777a7835f25d89ebfab6c9ad4ae49808db352",
    "buildings": 1114
   },
   {
@@ -217,7 +217,7 @@
    "row": -2,
    "file": "tiles/0_-2.bin",
    "bytes": 124829,
-   "sha256": "28c8e5cf9c0de4b1201369392a1ca2b775d4e9b11f920faf98e12e0887973157",
+   "sha256": "405b2d05bab09fe18c5bfbe4f96d46af1d160888cb49d75e766dea080300ee01",
    "buildings": 1908
   },
   {
@@ -226,7 +226,7 @@
    "row": -3,
    "file": "tiles/0_-3.bin",
    "bytes": 131074,
-   "sha256": "136b7d9d7e653a0c22ecada9a92538c70ffcb84edaa23980cad02cbfec92bfeb",
+   "sha256": "239b4b165d8279725de553c00fe6f1cca247cab892b0034994c4c06abf4f3378",
    "buildings": 2118
   },
   {
@@ -235,7 +235,7 @@
    "row": 0,
    "file": "tiles/0_0.bin",
    "bytes": 126623,
-   "sha256": "0a3d682000a6d0552f26056b840fcb19fdda99266ab2d44838b3cd492d731fd5",
+   "sha256": "20e88cac00ca4fa6cc00f7c0201e9ec8cac1678e039dc4c8acdd096324fa8d7f",
    "buildings": 1918
   },
   {
@@ -244,7 +244,7 @@
    "row": 1,
    "file": "tiles/0_1.bin",
    "bytes": 158488,
-   "sha256": "539bd6a6494fa714a257193ef5969d028ca652b48b0f1fc566ccc202a7ce44a5",
+   "sha256": "0fdf1dba23b788155a9f7a1f52509871892c934cc7a19d828c3d2a306b805b07",
    "buildings": 2440
   },
   {
@@ -253,7 +253,7 @@
    "row": 2,
    "file": "tiles/0_2.bin",
    "bytes": 36775,
-   "sha256": "97e560c12e15c84fc89377a59296f1a02dbade0d2d8bf409f9044bf7a3ef4394",
+   "sha256": "d29862aa3c45a7b799417fb8ef9e97b087210cbf957664a16a89c569b5ee8df3",
    "buildings": 569
   },
   {
@@ -262,7 +262,7 @@
    "row": -1,
    "file": "tiles/1_-1.bin",
    "bytes": 157330,
-   "sha256": "00905dec0515052cbc4c1808f60d35507b7740855c51411f37f7901815e0c5ff",
+   "sha256": "e174833a881578c1285fe1823a562ecbbb70b723f1d5b2928b4342d635773106",
    "buildings": 2236
   },
   {
@@ -271,7 +271,7 @@
    "row": -2,
    "file": "tiles/1_-2.bin",
    "bytes": 185530,
-   "sha256": "8bb11f1bf9445493470d478d116de6305f93f4654d22d78d5299caff20de05d1",
+   "sha256": "a0fc26d450ac4bf3a4c29fb6f187be753027378a9766a159da37716b3c743162",
    "buildings": 2861
   },
   {
@@ -280,7 +280,7 @@
    "row": -3,
    "file": "tiles/1_-3.bin",
    "bytes": 110489,
-   "sha256": "8806c28f5f6d32b1412e963a3ea1b839301ae61d411bb6c5bc988bdc717cb1f1",
+   "sha256": "816de07f32df416d3279bfb2b5e2c9a50c3cab67d97bd8f3ecb414c3560ad6c1",
    "buildings": 1703
   },
   {
@@ -289,7 +289,7 @@
    "row": 0,
    "file": "tiles/1_0.bin",
    "bytes": 174414,
-   "sha256": "6a920fbebbbbce167c4a3ae0c8a4b64465e199f98a054b9df7fb6b73fb123167",
+   "sha256": "54e3f7b0f642d8cf2a7182a2571755568d9bc9b2c5a242e2a794bb3c05ecc750",
    "buildings": 2745
   },
   {
@@ -298,7 +298,7 @@
    "row": 1,
    "file": "tiles/1_1.bin",
    "bytes": 196809,
-   "sha256": "df111d44c074ccd72f685aa61faed5085a90bcb4884ad28e6f7d820be4c8228e",
+   "sha256": "e503416f53e0fea340fe013942ad525d9e1539a1a30030bc5fdcd3ad06c869c0",
    "buildings": 3093
   },
   {
@@ -307,7 +307,7 @@
    "row": 2,
    "file": "tiles/1_2.bin",
    "bytes": 50815,
-   "sha256": "e1f1b2de39096ad9bff026d16e18fa920be18619b27d321c52bbd686aeb2f44f",
+   "sha256": "3b154e3a2ed6407d948d08a0ceef46420b925ee9264eb336612b9a953b8d2681",
    "buildings": 795
   },
   {
@@ -316,7 +316,7 @@
    "row": -1,
    "file": "tiles/2_-1.bin",
    "bytes": 212562,
-   "sha256": "8901bf75aa7a509e94151d5fed673df28ab81e834831b7386ad8c28600c68c07",
+   "sha256": "72ccd7e7492b1f154a5f7137563faaa1d910c628a1e709185ebbb76ab21b6da1",
    "buildings": 3244
   },
   {
@@ -325,7 +325,7 @@
    "row": -2,
    "file": "tiles/2_-2.bin",
    "bytes": 196432,
-   "sha256": "2b25066dc08818f921e5eb917e6b0c94b50c697f15988cf3d22970ae522789ca",
+   "sha256": "d4b34b3e70f10ca1bf057b71de3b8e435cdf9769ac1fe93ebcf00107d9192125",
    "buildings": 3174
   },
   {
@@ -333,8 +333,8 @@
    "col": 2,
    "row": -3,
    "file": "tiles/2_-3.bin",
-   "bytes": 106355,
-   "sha256": "313fcebf400264c3eabed895f7bfb4b152a185016dbbb6ac3e7dda13aa478780",
+   "bytes": 106359,
+   "sha256": "5c4222edd17dde70a4d842899b6bf7704cefe8372c220863f5823b2d008bec4f",
    "buildings": 1612
   },
   {
@@ -351,8 +351,8 @@
    "col": 2,
    "row": 0,
    "file": "tiles/2_0.bin",
-   "bytes": 177129,
-   "sha256": "8210ab807f236e5b8e53af37d859526493615e9ca07741187eed71eaee8fd871",
+   "bytes": 177137,
+   "sha256": "ed5844b8a8f8fdcd39d53ec69090801fe0e1dcd4cc90413ff3218382bb6fa90e",
    "buildings": 2695
   },
   {
@@ -361,7 +361,7 @@
    "row": 1,
    "file": "tiles/2_1.bin",
    "bytes": 109779,
-   "sha256": "83349e0794f0b9b618348de73fa3ee88de4b2909fd595c86564275ac3fbf8336",
+   "sha256": "d8ce46cea92575cee182ece1f3453590273cd308e5fd8cf937d9f77133252f01",
    "buildings": 1341
   },
   {
@@ -370,7 +370,7 @@
    "row": 2,
    "file": "tiles/2_2.bin",
    "bytes": 22727,
-   "sha256": "bcfb12d039bc85a237c3b65e6cb4781e2ea715c9cceb7a49173ccd700062c48a",
+   "sha256": "0ed6262534e3a0518012cbb91b2a030c8f60c4f9a308ac5b6fe546abfac6e4f4",
    "buildings": 340
   },
   {
@@ -379,7 +379,7 @@
    "row": -1,
    "file": "tiles/3_-1.bin",
    "bytes": 21197,
-   "sha256": "ae1a03629df857d28abd8fda44ab42b53fdd6686dc7b4839fc24eab0c8df370e",
+   "sha256": "deefd1df1d5c729d8562cd30874e8c9d2af30d4bb50e933e4dbfbd9e9d564e1f",
    "buildings": 318
   },
   {
@@ -388,7 +388,7 @@
    "row": -2,
    "file": "tiles/3_-2.bin",
    "bytes": 34024,
-   "sha256": "0b33ada08d664e13c7a374d73e41040777142fd37c15b581eb974d49fcf7da78",
+   "sha256": "ae277e7ce99eece15f10e77b0aed18b98aaaa334bccbc2f0ad053a4faa559794",
    "buildings": 656
   },
   {
@@ -397,7 +397,7 @@
    "row": -3,
    "file": "tiles/3_-3.bin",
    "bytes": 16009,
-   "sha256": "9d3ac504106b59bc851b7e5ae7653d98c2ae25c77a1afb057758c247d68596ce",
+   "sha256": "415559cf945a09e2c51f838e6e8321237a62853702cccd3254ceff85d1f8ecca",
    "buildings": 239
   },
   {
@@ -406,7 +406,7 @@
    "row": 0,
    "file": "tiles/3_0.bin",
    "bytes": 16979,
-   "sha256": "fa941d1a72cc8530ddd2ae0c8c60c9b90f212b472121a1d885a8d120ff727cc3",
+   "sha256": "3702e070923a57aed1b93e97dc180d4ca62645cb50e913d912bb1949282372da",
    "buildings": 315
   },
   {
@@ -415,7 +415,7 @@
    "row": 1,
    "file": "tiles/3_1.bin",
    "bytes": 6090,
-   "sha256": "b7acad7f54db52ea65ff7e3a91af9b338b0299f2e2fb56556b86b45326eb6502",
+   "sha256": "5018321ad42b702485ce7064a4d502f24e07f3233d52a0bd0a90e3ebcf27922b",
    "buildings": 68
   },
   {
@@ -424,7 +424,7 @@
    "row": 2,
    "file": "tiles/3_2.bin",
    "bytes": 540,
-   "sha256": "0c2ca2a1cfcbfa05442d1d8449989409647b03eb9137900dfca3eda9e4b67a8a",
+   "sha256": "51dce1070c7adce0d357c0e6fecd96758ed6d966d9a0f2f91be968c3b22c0caa",
    "buildings": 8
   }
  ],
@@ -695,7 +695,7 @@
  "stats": {
   "total": 49912,
   "realOutlines": 46849,
-  "realHeights": 312,
+  "realHeights": 40101,
   "invented": 3063,
   "outline": {
    "osm": 10166,
@@ -706,9 +706,27 @@
   "height": {
    "osm-height": 79,
    "osm-levels": 233,
-   "open-buildings": 0,
+   "open-buildings": 39789,
    "by-hand": 0,
-   "guessed": 49600
+   "guessed": 9811
+  },
+  "heightCheck": {
+   "known": 312,
+   "compared": 297,
+   "noSignal": 6,
+   "atCap": 9,
+   "raster": {
+    "n": 297,
+    "mae": 7,
+    "median": 4.6,
+    "bias": 2.3
+   },
+   "districtGuess": {
+    "n": 297,
+    "mae": 13.4,
+    "median": 8.9,
+    "bias": 2.2
+   }
   }
  }
 }
