@@ -13,10 +13,12 @@ export const names = t => ({
 })
 const ref = e => `${e.type[0]}${e.id}`
 /** A min_height at or above the height is a tagging slip in OSM; most often the height was meant as the part's own. */
+export const gaps = { slips: [] }
 export const sane = b => {
     if (b.base >= b.height) {
         console.warn(`  ${b.osm}: min_height ${b.base} is not below height ${b.height.toFixed(1)}; reading height as the part's own`)
         b.height += b.base
+        gaps.slips.push(b.osm)
     }
     return b.height > 0
 }
@@ -137,6 +139,7 @@ export function buildBuildings(osm, ctx) {
         const [px, pz] = b.pts[Math.floor(r * b.pts.length)]
         poles.push({ kind: "minaret", x: px + (cx - px) * 0.12, z: pz + (cz - pz) * 0.12, r: 1.9, y0: 0, y1: b.height + 18 + r * 16, guessed: true })
         b.flags |= 2
+        ctx.gaps.noMinaret.push(b)
     }
     return { buildings: out, poles }
 }

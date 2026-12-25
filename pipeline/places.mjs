@@ -27,6 +27,7 @@ export function buildLandmarks(osm, roads, ctx) {
         }
         if (!at) {
             console.warn(`  landmark not found in OSM: ${l.name} (fix its match in corrections/landmarks.json)`)
+            ctx.gaps.landmarks.push(l)
             continue
         }
         const [lat, lon] = unproject(...at)

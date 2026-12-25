@@ -57,7 +57,7 @@ export function buildFiller(roads, ctx) {
                         const [lo, hi] = d.height
                         let h = lo + (hi - lo) * rnd()
                         if (row === 1) h *= 0.85
-                        out.push({ pts, height: h, base: 0, levels: 0, roof: "flat", use: "building", outline: "filler", heightFrom: "guessed", district: d.index, flags: 0, osm: null, name: null, nameAr: null })
+                        out.push({ pts, height: h, base: 0, levels: 0, roof: "flat", use: "building", outline: "filler", heightFrom: "guessed", district: d.index, flags: 0, osm: null, name: null, nameAr: null, street: road })
                     }
                 }
             }

@@ -16,6 +16,8 @@ import { buildAreas, buildRoads, buildWater } from "./network.mjs"
 import { buildFiller } from "./fill.mjs"
 import { buildLandmarks, liftOntoHills } from "./places.mjs"
 import { updateReadme, writeData } from "./write.mjs"
+import { writeGaps } from "./gaps.mjs"
+import { gaps } from "./buildings.mjs"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, "..")
@@ -56,7 +58,7 @@ const districtAt = (x, z) => {
     return best
 }
 
-const ctx = { project, unproject, rect, corr, districtAt, grid: new Grid(rect, 2) }
+const ctx = { project, unproject, rect, corr, districtAt, grid: new Grid(rect, 2), gaps: { noMinaret: [], landmarks: [] } }
 const { water, banks } = buildWater(osm, ctx)
 const areas = buildAreas(osm, ctx)
 const net = buildRoads(osm, ctx)
@@ -74,6 +76,7 @@ for (const id of corr.features.keys()) if (!corr.used.has(id)) console.warn(`  c
 const map = { buildings, roads: net.roads, areas, water, banks, hills: places.hills, poles, landmarks: places.landmarks }
 const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts })
 updateReadme(path.join(root, "README.md"), stats, area.osmDate)
+writeGaps(path.join(root, "docs", "osm-gaps.md"), map, { ...ctx.gaps, ...gaps, districts, date: area.osmDate })
 
 const kb = manifest.tiles.reduce((a, t) => a + t.bytes, manifest.base.bytes) / 1024
 console.log(`${stats.total} buildings: ${stats.realOutlines} real outlines, ${stats.realHeights} real heights, ${stats.invented} invented`)
