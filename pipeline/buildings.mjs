@@ -80,6 +80,7 @@ export function buildBuildings(osm, ctx) {
     // Parts: domes, minaret shafts and the stepped masses of the big monuments. Small tall parts become minarets.
     for (const e of osm.parts) {
         const t = e.tags ?? {}
+        if (corr.features.get(`${e.type[0]}${e.id}`)?.hide === "yes") { corr.used.add(`${e.type[0]}${e.id}`); continue } // replaced by a model
         if (e.type === "node") {
             const [x, z] = project(e.lat, e.lon)
             const h = num(t.height)

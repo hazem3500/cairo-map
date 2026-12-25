@@ -1,0 +1,40 @@
+{
+  "about": "Hand-built 3D models that replace what OpenStreetMap has for the same place. Each entry names a parts file under models/ (see docs/MODELLING.md and docs/FORMAT.md), where the model's origin goes (at: latitude, longitude), which way its +z axis points (heading: compass degrees), and the OpenStreetMap elements it replaces: those are dropped from the tiles when the map is built, so nothing is drawn twice.",
+  "models": [
+    {
+      "id": "citadel",
+      "name": "The Citadel of Cairo: the Mosque of Muhammad Ali, its courtyard, and the curtain wall on the rock spur",
+      "ar": "مسجد محمد علي وقلعة صلاح الدين",
+      "file": "models/citadel/parts.json",
+      "at": [
+        30.028897,
+        31.259832
+      ],
+      "heading": 132,
+      "replaces": [
+        "r446128",
+        "w1104471451",
+        "w1104471452",
+        "w1104471453",
+        "w1104471454",
+        "w1104471455",
+        "w1104471456",
+        "w1104471457",
+        "w1104471458",
+        "w1104471459",
+        "w1104471460",
+        "w1104471461",
+        "w1104471462",
+        "w1104471463",
+        "w1104471464",
+        "w1104471465",
+        "w1104471466",
+        "w1104471467",
+        "w1104471468",
+        "w1104471469",
+        "w1104471470"
+      ],
+      "replacesNote": "r446128 is the mosque, w1104471451 to w1104471470 are its mapped parts (domes, minarets, the stepped masses)"
+    }
+  ]
+}

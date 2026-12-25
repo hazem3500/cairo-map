@@ -78,6 +78,7 @@ export function writeData(dir, map, meta) {
             file: "ground.bin", bytes: ground.length, sha256: sha(ground), cell: meta.ground.cell, source: "Copernicus DEM GLO-30, smoothed to bare ground",
             licence: "Copernicus WorldDEM-30 licence (not the ODbL): see LICENSE.md", notice: GROUND_NOTICE,
         },
+        models: meta.models,
         tiles: list,
         districts: meta.districts.map(({ id, name, ar, style, height }) => ({ id, name, ar, style, height })),
         landmarks: map.landmarks,

@@ -222,7 +222,7 @@ function crenels(soup, { path, closed = true, pitch, size: [w, h, d], offset = 0
         const [a, b] = [pts[i], pts[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
         for (let s = carry; s < l; s += pitch) {
             const cx = a[0] + t[0] * s + -t[1] * offset * side, cz = a[1] + t[1] * s + t[0] * offset * side, yaw = Math.atan2(t[0], t[1])
-            const y = terrain(cx, cz) + up, [cs, sn] = [Math.cos(yaw), Math.sin(yaw)]
+            const y = terrain(a[0] + t[0] * s, a[1] + t[1] * s) + up, [cs, sn] = [Math.cos(yaw), Math.sin(yaw)]
             const rot = ([x, z]) => [cx + x * cs + z * sn, cz - x * sn + z * cs]
             const [lo, hi] = [chamfered(d, w, 0).map(rot).map(([x, z]) => [x, y, z]), chamfered(d, w, 0).map(rot).map(([x, z]) => [x, y + h, z])]
             skin(soup, [lo, hi])

@@ -53,9 +53,16 @@ export function loadCorrections(dir) {
     const { landmarks } = JSON.parse(read("landmarks.json"))
     const { districts } = JSON.parse(read("districts.json"))
     const { plateaus } = JSON.parse(read("ground.json"))
+    const { models } = JSON.parse(read("models.json"))
+    // What a model replaces is hidden like any other hand correction, so the build log lists a ref that matched nothing.
+    for (const m of models)
+        for (const ref of m.replaces ?? []) {
+            if (!/^[nwr]\d+$/.test(ref)) problems.push(`models.json ${m.id}: "${ref}" must look like w123, r456 or n789`)
+            else if (!features.has(ref)) features.set(ref, { osm: ref, hide: "yes", note: `replaced by the model ${m.id}` })
+        }
     if (problems.length) {
         for (const p of problems) console.error(`correction problem: ${p}`)
         process.exit(1)
     }
-    return { features, added, landmarks, districts, plateaus, used: new Set() }
+    return { features, added, landmarks, districts, plateaus, models, used: new Set() }
 }

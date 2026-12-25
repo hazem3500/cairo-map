@@ -1,0 +1,43 @@
+// Hand-built models (corrections/models.json): checks each parts file against the ground it will stand on, and copies it
+// to data/models/ with its place on the map. A model that fails its own checks stops the build.
+
+import crypto from "node:crypto"
+import fs from "node:fs"
+import path from "node:path"
+import { buildGeometry } from "../loader/model-geometry.js"
+import { checkModel } from "../loader/model-check.js"
+import { Ground } from "../loader/ground.js"
+
+const RAD = Math.PI / 180
+
+/** Where a model's own frame lands on the map: position, the ground there, and a terrain(x, z) in its own frame. */
+export function placement(m, project, ground) {
+    const [x, z] = project(...m.at), yaw = (180 - m.heading) * RAD, y = ground.sample(x, z)
+    const terrain = (lx, lz) => ground.sample(x + lx * Math.cos(yaw) + lz * Math.sin(yaw), z - lx * Math.sin(yaw) + lz * Math.cos(yaw)) - y
+    return { x, z, y, yaw, terrain }
+}
+
+export function buildModels(models, { root, dir, project, groundData }) {
+    const ground = new Ground(groundData), out = []
+    fs.rmSync(path.join(dir, "models"), { recursive: true, force: true })
+    for (const m of models) {
+        const spec = JSON.parse(fs.readFileSync(path.join(root, m.file), "utf8"))
+        const at = placement(m, project, ground)
+        const geometry = buildGeometry(spec, { terrain: at.terrain })
+        const check = checkModel(spec, geometry, { terrain: at.terrain })
+        if (check.problems.length) {
+            console.error(`model ${m.id} fails its checks:\n  ${check.problems.join("\n  ")}`)
+            process.exit(1)
+        }
+        const bytes = Buffer.from(JSON.stringify(spec))
+        fs.mkdirSync(path.join(dir, "models"), { recursive: true })
+        fs.writeFileSync(path.join(dir, "models", `${m.id}.json`), bytes)
+        console.log(`Model ${m.id}: ${check.parts} parts, ${check.triangles} triangles (budget ${check.budget}), no gaps, cuts or floating parts; stands ${at.y.toFixed(1)} m above Tahrir`)
+        out.push({
+            id: m.id, name: m.name, ar: m.ar, file: `models/${m.id}.json`, bytes: bytes.length, sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
+            x: +at.x.toFixed(2), z: +at.z.toFixed(2), heading: m.heading, triangles: check.triangles, replaces: m.replaces ?? [],
+            licence: "ODbL-1.0", sources: path.posix.join(path.posix.dirname(m.file), "SOURCES.md"),
+        })
+    }
+    return out
+}

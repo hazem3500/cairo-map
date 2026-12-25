@@ -13,9 +13,13 @@ import * as THREE from "three"
 import { decodeTile } from "./format.js"
 import { buildBase, buildTile, defaultPalette } from "./tile.js"
 import { decodeGround } from "./ground.js"
+import { buildModel } from "./model.js"
 
 export { decodeTile, encodeTile, FORMAT } from "./format.js"
 export { buildTile, buildBase, defaultPalette } from "./tile.js"
+export { buildModel } from "./model.js"
+export { buildGeometry } from "./model-geometry.js"
+export { checkModel } from "./model-check.js"
 export { CREDIT, GROUND_NOTICE, Ground, decodeGround, encodeGround } from "./ground.js"
 
 export class CairoMap extends THREE.Group {
@@ -24,6 +28,7 @@ export class CairoMap extends THREE.Group {
      * @param {object} [opts] radius: metres around the camera to keep loaded (default 2200); showFiller: draw the
      *   invented filler blocks (default true); colourBySource: colour buildings by where their height came from;
      *   palette: colours (see defaultPalette); ground: false to ignore the ground layer and lie everything flat;
+     *   models: false to skip the hand-built models (the Citadel; what they replace stays out of the tiles either way);
      *   fetch: a fetch function
      */
     static async load(url, opts = {}) {
@@ -38,6 +43,7 @@ export class CairoMap extends THREE.Group {
             map.opts.ground = map.ground
         }
         map.add(buildBase(base, manifest, map.opts))
+        if (opts.models !== false) await map.#loadModels(f)
         return map
     }
 
@@ -49,6 +55,7 @@ export class CairoMap extends THREE.Group {
         this.opts = { radius: 2200, showFiller: true, colourBySource: false, palette: defaultPalette, ...opts, ground: typeof opts.ground === "object" ? opts.ground : null }
         this.tiles = new Map() // key -> { state, group, data }
         this.landmarks = manifest.landmarks
+        this.models = new Map() // id -> THREE.Group
     }
 
     /** Loads tiles near the camera and drops far ones. Cheap to call every frame. */
@@ -73,6 +80,22 @@ export class CairoMap extends THREE.Group {
     async ready(camera) {
         this.update(camera)
         await Promise.all([...this.tiles.values()].map(t => t.promise))
+    }
+
+    /** The hand-built models in manifest.models, each standing on the ground at its own place. */
+    async #loadModels(f) {
+        const G = this.ground
+        await Promise.all((this.manifest.models ?? []).map(async m => {
+            const spec = await (await f(new URL(m.file, this.url))).json()
+            const yaw = ((180 - m.heading) * Math.PI) / 180, y = G ? G.sample(m.x, m.z) : 0
+            const terrain = (lx, lz) => (G ? G.sample(m.x + lx * Math.cos(yaw) + lz * Math.sin(yaw), m.z - lx * Math.sin(yaw) + lz * Math.cos(yaw)) - y : 0)
+            const group = buildModel(spec, { terrain })
+            group.name = `model ${m.id}`
+            group.position.set(m.x, y, m.z)
+            group.rotation.y = yaw
+            this.add(group)
+            this.models.set(m.id, group)
+        }))
     }
 
     async #load(key, t) {

@@ -23,6 +23,7 @@ import { applyHeights, readGrid } from "./heights.mjs"
 import { utm } from "./utm.mjs"
 import { checkHeights, writeHeightCheck } from "./height-check.mjs"
 import { buildGround, readDsm } from "./ground.mjs"
+import { buildModels } from "./models.mjs"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, "..")
@@ -94,9 +95,10 @@ console.log(`Ground: ${gs.min.toFixed(1)} to ${gs.max.toFixed(1)} m around Tahri
 
 if (gaps.slips.length) console.warn(`  ${gaps.slips.length} OSM buildings have min_height at or above height; read as the part's own height (listed in docs/osm-gaps.md)`)
 for (const id of corr.features.keys()) if (!corr.used.has(id)) console.warn(`  correction for ${id} matched nothing in this area`)
+const models = buildModels(corr.models, { root, dir: path.join(root, "data"), project: (lat, lon) => project(lat, lon), groundData: ground })
 const map = { buildings, roads: net.roads, areas, water, banks, poles, landmarks: places.landmarks }
 writeHeightCheck(path.join(root, "docs", "height-check.md"), check, area.osmDate, real)
-const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts, heightCheck: check.stats, ground, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
+const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts, heightCheck: check.stats, ground, models, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
 updateReadme(path.join(root, "README.md"), stats, area.osmDate)
 writeGaps(path.join(root, "docs", "osm-gaps.md"), map, { ...ctx.gaps, ...gaps, districts, date: area.osmDate })
 
