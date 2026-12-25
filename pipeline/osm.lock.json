@@ -1,0 +1,35 @@
+{
+  "osmDate": "2026-12-01T00:00:00Z",
+  "bbox": {
+    "south": 30.024,
+    "west": 31.21,
+    "north": 30.07,
+    "east": 31.268
+  },
+  "layers": {
+    "buildings": {
+      "sha256": "60c170de8f0c949e5ff1993b9d6d395e6be71388b1d704c318e708d6e7276222",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(way[\"building\"];relation[\"building\"][\"type\"=\"multipolygon\"];);out geom(30.024,31.21,30.07,31.268);"
+    },
+    "parts": {
+      "sha256": "7efe83e1f54569fca100fef46081c991721a8d733d54b30583fcb9369537c112",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(way[\"building:part\"];relation[\"building:part\"];node[\"tower:type\"=\"minaret\"];way[\"tower:type\"=\"minaret\"];);out geom(30.024,31.21,30.07,31.268);"
+    },
+    "roads": {
+      "sha256": "6c4d3b4db16a71499a44a22cfe42f48d73d0919447a3563009a10d993affa6aa",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];way[\"highway\"];out geom(30.024,31.21,30.07,31.268);"
+    },
+    "areas": {
+      "sha256": "55cff0a219006a27ff2e0b70a5412718c0d441de00a448714e0fabb691d6841c",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(nwr[\"leisure\"~\"^(park|garden|pitch|stadium|sports_centre|golf_course|playground)$\"];nwr[\"landuse\"~\"^(grass|recreation_ground|cemetery|railway|forest|meadow)$\"];nwr[\"natural\"~\"^(water|wood|scrub|grassland)$\"];way[\"railway\"~\"^(rail|light_rail|subway|tram|narrow_gauge)$\"];nwr[\"place\"=\"square\"];nwr[\"area:highway\"];way[\"highway\"=\"pedestrian\"][\"area\"=\"yes\"];);out geom(30.024,31.21,30.07,31.268);"
+    },
+    "nile": {
+      "sha256": "183c1a20afbf89e705b4030e815361625026f36e6e55ccf8354fc2fd76299c9d",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(relation[\"natural\"=\"water\"][\"water\"=\"river\"];relation[\"waterway\"=\"riverbank\"];);way(r);out geom(30.024,31.21,30.07,31.268);"
+    },
+    "places": {
+      "sha256": "b9ded438a01e1242434222e90a9a20e19b151f274aaada7bd88f033412c35bd1",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(nwr[\"name\"][\"tourism\"~\"^(attraction|museum|hotel|viewpoint)$\"];nwr[\"name\"][\"historic\"];nwr[\"name\"][\"amenity\"=\"place_of_worship\"];nwr[\"place\"~\"^(suburb|neighbourhood|quarter|square|island)$\"];nwr[\"name\"][\"man_made\"=\"tower\"];nwr[\"name\"][\"railway\"=\"station\"];);out center tags;"
+    }
+  }
+}
