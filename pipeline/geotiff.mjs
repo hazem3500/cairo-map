@@ -66,7 +66,7 @@ export async function openTiff(url) {
 }
 
 /** Undoes the floating-point predictor: bytes are delta coded along a row and split into byte planes, high byte first. */
-function unpredict(buf, w, h) {
+export function unpredict(buf, w, h) {
     const out = new Float32Array(w * h)
     const bytes = new Uint8Array(out.buffer)
     const row = new Uint8Array(w * 4)
