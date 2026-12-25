@@ -105,7 +105,7 @@ async function download() {
     // A fixed order, so the same source always gives the same bytes.
     rows.sort((a, b) => a.plus.localeCompare(b.plus) || a.ring[0][0] - b.ring[0][0] || a.ring[0][1] - b.ring[0][1])
     const body = rows.map(r => JSON.stringify([r.conf, r.area, r.plus, r.ring])).join("\n") + "\n"
-    return { body, source: { url, bytes: size, sha256: raw.digest("hex"), rows: seen }, kept: rows.length }
+    return { body, source: { url, bytes: size, published: new Date(res.headers.get("last-modified")).toISOString().slice(0, 10), sha256: raw.digest("hex"), rows: seen }, kept: rows.length }
 }
 
 if (update || !fs.existsSync(kept)) {

@@ -13,9 +13,9 @@
   "files": ["loader/", "data/", "LICENSE"],
   "engines": { "node": ">=20" },
   "scripts": {
-    "fetch": "node pipeline/fetch.mjs",
+    "fetch": "node pipeline/fetch.mjs && node pipeline/fetch-open-buildings.mjs",
     "build": "node pipeline/build.mjs",
-    "map": "node pipeline/fetch.mjs && node pipeline/build.mjs",
+    "map": "npm run fetch && node pipeline/build.mjs",
     "geojson": "node pipeline/geojson.mjs",
     "test": "node --test test/*.test.js",
     "demo": "node demo/serve.mjs"
