@@ -11,6 +11,9 @@
 //   4. The river (OSM's Nile polygons, plus half a cell of shore) is set to one water level, the median of the DEM's own flattened river, and
 //      land is never lower than WATER_CLEARANCE above it.
 //   5. Everything is moved so the ground at the origin (Tahrir Square, where building heights are measured from) is 0.
+//   6. Plateaus from corrections/ground.json (the Citadel's spur): inside a ring the ground is one level, read from the
+//      top of the smoothed ground inside it (the smoothing only wears a plateau down), and outside it blends back to
+//      the smoothed ground over a skirt, so the scarp stays steep.
 
 import fs from "node:fs"
 import crypto from "node:crypto"
@@ -93,7 +96,7 @@ export function blurLand(values, wet, cols, rows, sigma) {
  * The ground under `rect`: { cols, rows, cell, x0, z0, waterLevel, bankLevel, heights, stats }.
  * `unproject(x, z)` gives [lat, lon]; `river` is a list of rings in map metres; `origin` is [x, z] of the zero point.
  */
-export function buildGround(dsm, { rect, unproject, river, origin = [0, 0], cell = CELL, reach = REACH, low = LOW, sigma = SIGMA }) {
+export function buildGround(dsm, { rect, unproject, river, origin = [0, 0], cell = CELL, reach = REACH, low = LOW, sigma = SIGMA, plateaus = [] }) {
     const cols = Math.ceil((rect.x1 - rect.x0) / cell) + 1, rows = Math.ceil((rect.z1 - rect.z0) / cell) + 1
     // The river is laid on a 3 m grid and a node counts as river when any of the nine points within half a cell of it
     // is water, so the ground under the water reaches a little past the shore and the shoreline is the polygon's.
@@ -127,8 +130,57 @@ export function buildGround(dsm, { rect, unproject, river, origin = [0, 0], cell
     const [i, j] = [Math.floor(oi), Math.floor(oj)], [tx, tz] = [oi - i, oj - j], k = j * cols + i
     const zero = (ground[k] * (1 - tx) + ground[k + 1] * tx) * (1 - tz) + (ground[k + cols] * (1 - tx) + ground[k + cols + 1] * tx) * tz
     const heights = ground.map(v => v - zero)
+    const laid = applyPlateaus(heights, { cols, rows, cell, x0: rect.x0, z0: rect.z0 }, plateaus)
     let min = Infinity, max = -Infinity
     for (const v of heights) [min, max] = [Math.min(min, v), Math.max(max, v)]
-    const stats = { min, max, waterLevel: waterLevel - zero, bankLevel: bankLevel - zero, originAboveSea: zero, wetNodes: wet.reduce((a, b) => a + b, 0), cols, rows }
+    const stats = { min, max, waterLevel: waterLevel - zero, bankLevel: bankLevel - zero, originAboveSea: zero, wetNodes: wet.reduce((a, b) => a + b, 0), cols, rows, plateaus: laid }
     return { cols, rows, cell, x0: rect.x0, z0: rect.z0, waterLevel: waterLevel - zero, bankLevel: bankLevel - zero, heights, stats }
+}
+
+const inRing = (ring, x, z) => {
+    let inside = false
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, zi] = ring[i], [xj, zj] = ring[j]
+        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside
+    }
+    return inside
+}
+const distToRing = (ring, x, z) => {
+    let best = Infinity
+    for (let i = 0; i < ring.length; i++) {
+        const [ax, az] = ring[i], [bx, bz] = ring[(i + 1) % ring.length]
+        const dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)))
+        best = Math.min(best, Math.hypot(x - ax - t * dx, z - az - t * dz))
+    }
+    return best
+}
+
+/**
+ * Lays each plateau (`{ id, ring: [[x, z]...] in map metres, levelQuantile, skirt }`) into `heights` (cols x rows, metres).
+ * Returns what it did, per plateau, for the build log.
+ */
+export function applyPlateaus(heights, { cols, rows, cell, x0, z0 }, plateaus) {
+    return plateaus.map(p => {
+        const [xs, zs] = [p.ring.map(q => q[0]), p.ring.map(q => q[1])]
+        const [i0, i1] = [Math.max(0, Math.floor((Math.min(...xs) - p.skirt - x0) / cell)), Math.min(cols - 1, Math.ceil((Math.max(...xs) + p.skirt - x0) / cell))]
+        const [j0, j1] = [Math.max(0, Math.floor((Math.min(...zs) - p.skirt - z0) / cell)), Math.min(rows - 1, Math.ceil((Math.max(...zs) + p.skirt - z0) / cell))]
+        const near = []
+        for (let j = j0; j <= j1; j++)
+            for (let i = i0; i <= i1; i++) {
+                const x = x0 + i * cell, z = z0 + j * cell, inside = inRing(p.ring, x, z), d = distToRing(p.ring, x, z)
+                if (inside || d < p.skirt) near.push({ k: j * cols + i, x, z, out: inside ? -d : d })
+            }
+        const inside = near.filter(n => n.out <= 0).map(n => heights[n.k]).sort((a, b) => a - b)
+        if (!inside.length) throw new Error(`plateau ${p.id} covers no ground node`)
+        const level = inside[Math.floor((p.levelQuantile ?? 0.9) * (inside.length - 1))]
+        let raised = 0, lowered = 0
+        for (const n of near) {
+            const t = n.out <= 0 ? 1 : 1 - n.out / p.skirt, w = t * t * (3 - 2 * t)
+            const h = heights[n.k] + (level - heights[n.k]) * w
+            raised = Math.max(raised, h - heights[n.k])
+            lowered = Math.max(lowered, heights[n.k] - h)
+            heights[n.k] = h
+        }
+        return { id: p.id, nodes: near.length, inside: inside.length, level, raised, lowered }
+    })
 }

@@ -52,9 +52,10 @@ export function loadCorrections(dir) {
     })
     const { landmarks } = JSON.parse(read("landmarks.json"))
     const { districts } = JSON.parse(read("districts.json"))
+    const { plateaus } = JSON.parse(read("ground.json"))
     if (problems.length) {
         for (const p of problems) console.error(`correction problem: ${p}`)
         process.exit(1)
     }
-    return { features, added, landmarks, districts, used: new Set() }
+    return { features, added, landmarks, districts, plateaus, used: new Set() }
 }

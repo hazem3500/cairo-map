@@ -85,10 +85,11 @@ const check = checkHeights(real, grid, { toUtm, districts })
 const raised = applyHeights(real, grid, toUtm)
 console.log(`Open Buildings heights: ${raised.set} of ${raised.tried} guessed heights read from the raster (${raised.noSignal} with no building seen, ${raised.saturated} at its cap)`)
 const buildings = [...real, ...filler]
-const ground = buildGround(readDsm(root, JSON.parse(fs.readFileSync(path.join(here, "ground.lock.json"), "utf8"))), { rect, unproject, river: water.filter(w => !w.osm).map(w => w.pts), origin: project(area.origin.lat, area.origin.lon) })
+const ground = buildGround(readDsm(root, JSON.parse(fs.readFileSync(path.join(here, "ground.lock.json"), "utf8"))), { rect, unproject, river: water.filter(w => !w.osm).map(w => w.pts), origin: project(area.origin.lat, area.origin.lon), plateaus: corr.plateaus.map(p => ({ ...p, ring: p.ring.map(q => project(...q)) })) })
 ground.waterLevel = Math.round(ground.waterLevel * 100) / 100
 ground.bankLevel = Math.round(ground.bankLevel * 100) / 100
 const gs = ground.stats
+for (const p of gs.plateaus) console.log(`Plateau ${p.id}: level ${p.level.toFixed(1)} m above Tahrir over ${p.inside} nodes (${p.nodes} touched), raised by up to ${p.raised.toFixed(1)} m and lowered by up to ${p.lowered.toFixed(1)} m`)
 console.log(`Ground: ${gs.min.toFixed(1)} to ${gs.max.toFixed(1)} m around Tahrir (${gs.originAboveSea.toFixed(1)} m above the geoid), the Nile at ${ground.waterLevel} m, its banks at ${ground.bankLevel} m`)
 
 if (gaps.slips.length) console.warn(`  ${gaps.slips.length} OSM buildings have min_height at or above height; read as the part's own height (listed in docs/osm-gaps.md)`)
