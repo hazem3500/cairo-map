@@ -28,7 +28,7 @@ controls.maxPolarAngle = Math.PI * 0.47
 controls.minDistance = 30
 controls.maxDistance = 6000
 
-const city = await CairoMap.load(new URL("../data/", location.href))
+const city = await CairoMap.load(new URL("../data/", location.href), { colourBySource: new URLSearchParams(location.search).get("source") === "1" })
 scene.add(city)
 
 // Named viewpoints (?view=name): the same three are used to compare every change with photos of the real place.
@@ -38,7 +38,10 @@ export const views = {
     corniche: { from: [-520, 17, 75], target: [-260, 12, -1100] }, // the east bank corniche from Qasr el-Nil bridge
     citadel: { from: [1650, 150, 250], target: [2450, 60, 1600] }, // the Citadel over the old city
 }
-const view = views[new URLSearchParams(location.search).get("view")] ?? views.home
+const query = new URLSearchParams(location.search)
+const view = views[query.get("view")] ?? views.home
+if (query.get("ui") === "0") document.getElementById("panel").hidden = true
+if (query.get("source") === "1") document.getElementById("by-source").checked = true
 camera.position.set(...view.from)
 controls.target.set(...view.target)
 
@@ -66,6 +69,7 @@ function flyTo(l) {
 }
 
 const bySource = document.getElementById("by-source")
+document.getElementById("legend").hidden = !bySource.checked
 bySource.onchange = () => {
     document.getElementById("legend").hidden = !bySource.checked
     city.restyle({ colourBySource: bySource.checked })
