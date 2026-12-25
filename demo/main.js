@@ -54,9 +54,9 @@ export const views = {
     // Khedival Downtown from above Talaat Harb Street, looking north-east over the Beaux-Arts blocks toward Ezbekiya.
     downtown: { from: [-330, 170, -40], target: [-70, 0, -330] },
     // Garden City's curving streets and villas from over the Nile corniche, looking south-east.
-    gardencity: { from: [-1000, 45, 1100], target: [-560, 55, 880], fov: 55 },
+    gardencity: { from: [-1150, 110, 1450], target: [-560, 70, 900], fov: 42 },
     // Talaat Harb Street at street level, looking toward its square, to set beside a photograph of the street.
-    talaatharb: { from: [120, 40, -125], target: [267, 18, -357], fov: 62, agl: true },
+    talaatharb: { from: [84, 13, -22], target: [242, 12, -295], fov: 60, agl: true },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)
