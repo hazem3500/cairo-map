@@ -1,0 +1,156 @@
+// The demo: fly around Cairo. Everything map-specific comes from ../loader/.
+import * as THREE from "three"
+import { MapControls } from "three/addons/controls/MapControls.js"
+import { CairoMap } from "../loader/index.js"
+
+const canvas = document.getElementById("view")
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true })
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.PCFSoftShadowMap
+
+const scene = new THREE.Scene()
+const sky = new THREE.Color(0xe9d9bd)
+scene.background = sky
+scene.fog = new THREE.Fog(sky, 1800, 6500)
+scene.add(new THREE.HemisphereLight(0xfff4e0, 0x8a6f50, 1.6))
+const sun = new THREE.DirectionalLight(0xffe2b8, 2.2)
+sun.castShadow = true
+sun.shadow.mapSize.set(2048, 2048)
+Object.assign(sun.shadow.camera, { left: -700, right: 700, top: 700, bottom: -700, near: 10, far: 3000 })
+sun.shadow.bias = -0.0004
+scene.add(sun, sun.target)
+
+const camera = new THREE.PerspectiveCamera(50, 1, 2, 20000)
+const controls = new MapControls(camera, canvas)
+controls.enableDamping = true
+controls.maxPolarAngle = Math.PI * 0.47
+controls.minDistance = 30
+controls.maxDistance = 6000
+
+const city = await CairoMap.load(new URL("../data/", location.href))
+scene.add(city)
+
+// Start over Tahrir, looking north-east across downtown toward the old city.
+const home = { target: new THREE.Vector3(150, 0, -150), from: new THREE.Vector3(-650, 520, 650) }
+camera.position.copy(home.from)
+controls.target.copy(home.target)
+
+// --- panel
+const s = city.manifest.stats
+document.getElementById("stats").textContent =
+    `${s.total.toLocaleString("en")} buildings: ${s.realOutlines.toLocaleString("en")} real outlines, ` +
+    `${s.realHeights.toLocaleString("en")} real heights, ${s.invented.toLocaleString("en")} invented. OSM as of ${city.manifest.osmDate.slice(0, 10)}.`
+
+const places = document.getElementById("places")
+const featured = ["tahrir", "tower", "museum", "qasr-al-nil", "zamalek", "khan", "azhar", "sultan-hassan", "citadel"]
+let flight = null
+for (const id of featured) {
+    const l = city.landmarks.find(l => l.id === id)
+    if (!l) continue
+    const b = document.createElement("button")
+    b.textContent = l.name.replace(/^The /, "")
+    b.onclick = () => flyTo(l)
+    places.append(b)
+}
+function flyTo(l) {
+    const to = new THREE.Vector3(l.x, 0, l.z)
+    const dir = camera.position.clone().sub(controls.target).setY(0).normalize().multiplyScalar(420)
+    flight = { t: 0, fromT: controls.target.clone(), toT: to, fromP: camera.position.clone(), toP: to.clone().add(dir).setY(300) }
+}
+
+const bySource = document.getElementById("by-source")
+bySource.onchange = () => {
+    document.getElementById("legend").hidden = !bySource.checked
+    city.restyle({ colourBySource: bySource.checked })
+}
+const filler = document.getElementById("filler")
+filler.onchange = () => city.restyle({ showFiller: filler.checked })
+
+// --- picking
+const card = document.getElementById("card")
+const heightWords = { "osm-height": "mapped height in OpenStreetMap", "osm-levels": "floor count in OpenStreetMap", "open-buildings": "Open Buildings", "by-hand": "set by hand", guessed: "guessed from the district" }
+const outlineWords = { osm: "OpenStreetMap", "open-buildings": "Open Buildings", "by-hand": "drawn by hand", filler: "invented to fill the street" }
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
+let down = null
+canvas.addEventListener("pointerdown", e => (down = [e.clientX, e.clientY]))
+canvas.addEventListener("pointerup", e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return
+    const ray = new THREE.Raycaster()
+    ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera)
+    const hit = city.pick(ray)
+    if (!hit) return (card.hidden = true)
+    const b = hit.building
+    const osmUrl = b.osm ? `https://www.openstreetmap.org/${{ n: "node", w: "way", r: "relation" }[b.osm[0]]}/${b.osm.slice(1)}` : null
+    card.innerHTML =
+        `<h2>${esc(b.name ?? (b.outline === "filler" ? "Invented block" : "Building"))}</h2>` +
+        (b.nameAr ? `<p class="ar" lang="ar" dir="rtl">${esc(b.nameAr)}</p>` : "") +
+        `<dl><dt>Height</dt><dd>${(b.height - b.base).toFixed(0)} m, ${heightWords[b.heightFrom]}</dd>` +
+        `<dt>Outline</dt><dd>${outlineWords[b.outline]}</dd>` +
+        `<dt>District</dt><dd>${esc(hit.district?.name ?? "")}</dd>` +
+        (osmUrl ? `<dt>OSM</dt><dd><a href="${osmUrl}" target="_blank" rel="noopener">${b.osm}</a> (fix it there)</dd>` : "") +
+        `</dl>`
+    card.hidden = false
+})
+
+// --- WASD flying
+const keys = new Set()
+addEventListener("keydown", e => !e.target.closest?.("input,button") && keys.add(e.key.toLowerCase()))
+addEventListener("keyup", e => keys.delete(e.key.toLowerCase()))
+
+// --- labels
+const labels = document.getElementById("labels")
+const tags = city.landmarks.map(l => {
+    const el = document.createElement("span")
+    el.textContent = l.name
+    labels.append(el)
+    return { l, el, v: new THREE.Vector3() }
+})
+
+function resize() {
+    renderer.setSize(innerWidth, innerHeight, false)
+    camera.aspect = innerWidth / innerHeight
+    camera.updateProjectionMatrix()
+}
+addEventListener("resize", resize)
+resize()
+
+const clock = new THREE.Clock()
+renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.1)
+    if (flight) {
+        flight.t = Math.min(1, flight.t + dt / 1.6)
+        const k = 1 - Math.pow(1 - flight.t, 3)
+        controls.target.lerpVectors(flight.fromT, flight.toT, k)
+        camera.position.lerpVectors(flight.fromP, flight.toP, k)
+        if (flight.t === 1) flight = null
+    }
+    if (keys.size) {
+        const fwd = controls.target.clone().sub(camera.position).setY(0).normalize()
+        const right = new THREE.Vector3(-fwd.z, 0, fwd.x)
+        const speed = Math.max(80, camera.position.y * 1.2) * dt
+        const move = new THREE.Vector3()
+        if (keys.has("w")) move.add(fwd)
+        if (keys.has("s")) move.sub(fwd)
+        if (keys.has("d")) move.add(right)
+        if (keys.has("a")) move.sub(right)
+        move.multiplyScalar(speed)
+        if (keys.has("e")) move.y += speed
+        if (keys.has("q")) move.y -= speed
+        camera.position.add(move)
+        controls.target.add(move.setY(0))
+    }
+    controls.update()
+    city.update(camera)
+    sun.position.copy(controls.target).add(new THREE.Vector3(-900, 1400, 700))
+    sun.target.position.copy(controls.target)
+    renderer.render(scene, camera)
+    for (const t of tags) {
+        t.v.set(t.l.x, 40, t.l.z).project(camera)
+        const far = camera.position.distanceTo(new THREE.Vector3(t.l.x, 0, t.l.z))
+        const show = t.v.z < 1 && Math.abs(t.v.x) < 1.1 && Math.abs(t.v.y) < 1.1 && far < 2600
+        t.el.style.display = show ? "" : "none"
+        if (show) t.el.style.transform = `translate(${((t.v.x + 1) / 2) * innerWidth}px, ${((1 - t.v.y) / 2) * innerHeight}px) translate(-50%, -100%)`
+    }
+})
+window.cairo = { city, camera, controls, scene }
