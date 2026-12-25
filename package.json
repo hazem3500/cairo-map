@@ -1,0 +1,24 @@
+{
+  "name": "cairo-map",
+  "version": "0.1.0",
+  "description": "An open 3D map of Cairo for the browser, built from OpenStreetMap",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hazem Osama Ibrahim",
+  "repository": "github:hazem3500/cairo-map",
+  "exports": {
+    ".": "./loader/index.js",
+    "./format": "./loader/format.js"
+  },
+  "files": ["loader/", "data/", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fetch": "node pipeline/fetch.mjs",
+    "build": "node pipeline/build.mjs",
+    "map": "node pipeline/fetch.mjs && node pipeline/build.mjs",
+    "geojson": "node pipeline/geojson.mjs",
+    "test": "node --test test/",
+    "demo": "node demo/serve.mjs"
+  },
+  "peerDependencies": { "three": ">=0.160.0" }
+}
