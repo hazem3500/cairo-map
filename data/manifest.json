@@ -611,12 +611,12 @@
    "era": "Early 20th century: villas and mansions, many in Art Deco, later apartment blocks; the northern third of the island",
    "about": "A residential and diplomatic quarter in the northern third of Gezira, with at least 52 embassies and consulates, many in what is left of its early 20th century villas and mansions, many of them Art Deco.",
    "walls": [
-    "#efe5d2",
-    "#e8dcc2",
-    "#dfd2b9",
-    "#f3ecdc"
+    "#f4ecdc",
+    "#ece1cb",
+    "#e6d8c0",
+    "#f7f1e4"
    ],
-   "roof": "#b3664b",
+   "roof": "#a9654b",
    "material": "plaster",
    "border": {
     "source": "osm",
@@ -642,7 +642,7 @@
     "#e0d2b6",
     "#d6c7a9"
    ],
-   "roof": "#b3664b",
+   "roof": "#a9654b",
    "material": "plaster",
    "border": {
     "source": "osm",
@@ -664,10 +664,10 @@
    "era": "1860s to 1930s: laid out for Khedive Ismail by French architects on a grid of broad streets; Beaux-Arts and Moorish Revival facades",
    "about": "The 19th century western expansion of Cairo, designed by French architects for Khedive Ismail with broad gridded streets and European-style buildings; its Qasr El Nil Street is lined with Beaux-Arts and Egyptian-Islamic-Moorish Revival buildings.",
    "walls": [
-    "#e6d3b1",
-    "#dcc6a0",
-    "#efe0c3",
-    "#d6bf99"
+    "#efdcb8",
+    "#e4c99a",
+    "#f3e6c9",
+    "#dcc08e"
    ],
    "roof": "#b8a88c",
    "material": "stone",
@@ -691,12 +691,12 @@
    "era": "Early 20th century: a private development loosely based on the English garden city movement; villas and mansions, now embassies, with later apartment towers",
    "about": "Planned by private investors in the early 20th century with curving streets and gardens; a quiet, upscale quarter between Qasr al-Ayni Street and the Nile Corniche, home to several embassies. It also covers the Qasr al-Dubara shiakha to the north.",
    "walls": [
-    "#ecdcc0",
-    "#e4d0b0",
-    "#f1e6d0",
-    "#dccaa8"
+    "#f1e4cb",
+    "#e9d3b0",
+    "#f4ead6",
+    "#e2cfae"
    ],
-   "roof": "#b9694a",
+   "roof": "#a9654b",
    "material": "plaster",
    "border": {
     "source": "osm",
@@ -718,10 +718,10 @@
    "era": "1860s onward: grew around Abdeen Palace (built 1863 to 1874 for Khedive Ismail); European-style blocks and older lanes",
    "about": "The district of Abdeen Palace, part of Khedival Cairo to the west of Historic Cairo.",
    "walls": [
-    "#d9c7a4",
-    "#e0cfae",
-    "#cdb893",
-    "#d3bf9a"
+    "#dbc19a",
+    "#e4cca4",
+    "#cdb08a",
+    "#d6bb92"
    ],
    "roof": "#b4a283",
    "material": "plaster",
@@ -746,10 +746,10 @@
    "era": "From the 15th century, when it became Cairo's main river port; later workshops and printing presses, and dense working-class housing",
    "about": "A dense district of small workshops (printing, metalworking, machine shops) with a working-class population that grew in the 19th century; north of it are newer industrial plants.",
    "walls": [
-    "#b9704f",
-    "#a9633f",
-    "#c48a64",
-    "#b07a58"
+    "#b4654a",
+    "#a35a40",
+    "#c47a58",
+    "#9f5f48"
    ],
    "roof": "#a89478",
    "material": "brick",
@@ -773,10 +773,10 @@
    "era": "From 969: Fatimid, Ayyubid, Mamluk and Ottoman Cairo, with the great Mamluk monuments and the dense lanes between them",
    "about": "The medieval city from the Muslim conquest to Khedive Ismail's expansion: the walled old city, the area around the Citadel, with Mamluk religious and funerary complexes and the souqs along the old main avenue. It is one of the most overcrowded parts of the city.",
    "walls": [
-    "#cdb28a",
-    "#c2a47a",
-    "#d3bb96",
-    "#b99a6e"
+    "#c4a67c",
+    "#b8996d",
+    "#cdb089",
+    "#a98c62"
    ],
    "roof": "#aa9068",
    "material": "stone",
@@ -800,10 +800,10 @@
    "era": "19th and 20th century: dense housing around the mosque of Sayyida Zeinab, between Khedival Cairo and the old city; plaster and brick apartment blocks",
    "about": "A dense, mostly 19th and 20th century residential area south of Khedival Cairo and Garden City; Wikipedia notes the protected Khedival Cairo extends south to Sayeda Zeinab.",
    "walls": [
-    "#d4b58a",
-    "#c9a47a",
-    "#bd8a62",
-    "#d0ad84"
+    "#d1a67e",
+    "#c49670",
+    "#d8b48c",
+    "#b98764"
    ],
    "roof": "#a89478",
    "material": "plaster",
@@ -828,10 +828,10 @@
    "era": "From the 1930s: royal and waqf farmland turned into planned suburbs, then Mohandessin's 1950s housing cooperatives; mid-rise concrete blocks",
    "about": "Former royal and waqf (endowment) estates with villages like Awlad Allam, Bein al-Sarayat and Dayr al-Nahya; from the 1930s the Ministry of Awqaf planned a new suburb here, and Agouza is mostly known as Mohandessin, a 1950s planned community.",
    "walls": [
-    "#b9b6aa",
-    "#c8c2b0",
-    "#aab0b0",
-    "#cfc7b2"
+    "#b4b3ab",
+    "#c3bfb0",
+    "#a7aeb0",
+    "#cfcbbd"
    ],
    "roof": "#9a9588",
    "material": "concrete",
@@ -856,10 +856,10 @@
    "era": "19th and early 20th century: the area north and east of Khedival Cairo around Azbakeya and the station, plastered apartment blocks and workshops",
    "about": "Neighbours Downtown Cairo to the north-east (Azbakeya) with 19th century street grids and mixed housing, workshops and markets.",
    "walls": [
-    "#d8bf94",
-    "#cfae82",
-    "#c4a47c",
-    "#dcc8a2"
+    "#d6bd92",
+    "#c9aa82",
+    "#dcc9a6",
+    "#c2a07a"
    ],
    "roof": "#a89478",
    "material": "plaster",
