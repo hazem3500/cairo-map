@@ -97,7 +97,7 @@ export function encodeTile(tile) {
         body.u8(osmType(b.osm)); body.f64(osmId(b.osm)); body.u16(str(b.name)); body.u16(str(b.nameAr)); body.pts(b.pts)
     }
     for (const r of tile.roads) {
-        body.u8(RoadClass.indexOf(r.cls)); body.u8(r.flags ?? 0); body.u8(Math.round(r.half * 4)); body.i16(r.layer ?? 0)
+        body.u8(RoadClass.indexOf(r.cls)); body.u8(r.flags ?? 0); body.u8(Math.round(r.half * 4)); body.i16(Math.round((r.deck ?? 0) * 10))
         body.u8(osmType(r.osm)); body.f64(osmId(r.osm)); body.u16(str(r.name)); body.u16(str(r.nameAr)); body.pts(r.pts)
     }
     for (const a of tile.areas) {
@@ -133,8 +133,8 @@ export function decodeTile(bytes) {
         buildings.push({ outline, heightFrom, roof, use, district, flags, height, base, levels, osm, name: s(r.u16()), nameAr: s(r.u16()), pts: r.pts() })
     }
     for (let i = 0; i < head.count.roads; i++) {
-        const cls = RoadClass[r.u8()], flags = r.u8(), half = r.u8() / 4, layer = r.i16(), osm = osmRef(r.u8(), r.f64())
-        roads.push({ cls, flags, half, layer, osm, name: s(r.u16()), nameAr: s(r.u16()), pts: r.pts() })
+        const cls = RoadClass[r.u8()], flags = r.u8(), half = r.u8() / 4, deck = r.i16() / 10, osm = osmRef(r.u8(), r.f64())
+        roads.push({ cls, flags, half, deck, osm, name: s(r.u16()), nameAr: s(r.u16()), pts: r.pts() })
     }
     for (let i = 0; i < head.count.areas; i++) {
         const type = AreaType[r.u8()], line = r.u8() === 1, height = r.u16() / 10, osm = osmRef(r.u8(), r.f64())
