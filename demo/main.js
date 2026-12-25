@@ -52,9 +52,9 @@ export const views = {
     // The Sultan Hassan and Al-Rifai mosques from the Citadel side, the way the old photographs take them (the model in models/sultan-hassan).
     mosques: { from: [2242, 70, 1485], target: [2037, 38, 1294], fov: 38, agl: true },
     // Khedival Downtown from above Talaat Harb Street, looking north-east over the Beaux-Arts blocks toward Ezbekiya.
-    downtown: { from: [-120, 190, 360], target: [90, 0, 40] },
+    downtown: { from: [-330, 170, -40], target: [-70, 0, -330] },
     // Garden City's curving streets and villas from over the Nile corniche, looking south-east.
-    gardencity: { from: [-120, 190, 640], target: [330, 0, 1010] },
+    gardencity: { from: [-950, 160, 700], target: [-480, 0, 900] },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)
