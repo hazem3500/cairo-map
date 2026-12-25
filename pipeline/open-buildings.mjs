@@ -1,7 +1,7 @@
 // Footprints from Google Open Buildings v3 (pinned by pipeline/open-buildings.lock.json) wherever OpenStreetMap has no
 // building. OSM wins: an Open Buildings polygon is dropped when more than a fifth of it lies on an OSM building or its
 // centre does, and what remains is cut back from every OSM building and street so nothing overlaps or sits on a road.
-// Heights stay "guessed" from the district until ROADMAP step 3.
+// Their heights start as the district guess; pipeline/heights.mjs replaces it where the height raster saw the building.
 //
 // Open Buildings © Google, ODbL 1.0 (one of its two offered licences; see data/LICENSE.md).
 

@@ -24,7 +24,7 @@ export function writeGaps(file, map, g) {
     ]
     for (const d of g.districts) {
         const here = real.filter(b => b.district === d.index)
-        const known = here.filter(b => b.heightFrom !== "guessed").length
+        const known = here.filter(b => b.heightFrom !== "guessed" && b.heightFrom !== "open-buildings").length
         lines.push(`| ${d.name} | ${here.length} | ${known} (${pct(known, here.length)}) |`)
     }
     const byStreet = new Map()

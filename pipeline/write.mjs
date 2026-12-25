@@ -54,7 +54,7 @@ export function writeData(dir, map, meta) {
     const base = encodeTile({ col: null, row: null, buildings: [], roads: [], areas: [...map.water, ...map.banks, ...map.hills], poles: [] })
     fs.writeFileSync(path.join(dir, "base.bin"), base)
 
-    const stats = countSources(map.buildings)
+    const stats = { ...countSources(map.buildings), heightCheck: meta.heightCheck }
     const manifest = {
         format: FORMAT,
         version: meta.version,
@@ -102,8 +102,10 @@ export function updateReadme(file, stats, date) {
         `| Of ${s.total.toLocaleString("en")} buildings | Count | Share |`,
         "| --- | ---: | ---: |",
         `| Real outlines (OpenStreetMap, Open Buildings or added by hand) | ${s.realOutlines.toLocaleString("en")} | ${pct(s.realOutlines, s.total)} |`,
-        `| Real heights (a mapped height or floor count, or set by hand) | ${s.realHeights.toLocaleString("en")} | ${pct(s.realHeights, s.total)} |`,
+        `| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | ${s.realHeights.toLocaleString("en")} | ${pct(s.realHeights, s.total)} |`,
         `| Invented (filler blocks along real streets) | ${s.invented.toLocaleString("en")} | ${pct(s.invented, s.total)} |`,
+        "",
+        `Of the real heights, ${(s.height["osm-height"] + s.height["osm-levels"] + s.height["by-hand"]).toLocaleString("en")} are mapped or set by hand and ${s.height["open-buildings"].toLocaleString("en")} are read from the raster. **Checked against ${s.heightCheck.raster.n} Cairo buildings with a mapped height or floor count, the raster's heights are off by ${s.heightCheck.raster.mae} m on average (median ${s.heightCheck.raster.median} m, bias ${s.heightCheck.raster.bias > 0 ? "+" : "−"}${Math.abs(s.heightCheck.raster.bias)} m, the district guess it replaces: ${s.heightCheck.districtGuess.mae} m)**, and the mapped buildings lean toward big landmarks: see [docs/height-check.md](docs/height-check.md).`,
         "",
         `OpenStreetMap as of ${date.slice(0, 10)}, Open Buildings v3. Every building in the tiles says where its outline and its height came from.`,
         "<!-- stats:end -->",

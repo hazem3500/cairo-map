@@ -46,7 +46,7 @@ const TOL = 0.3
 test("Open Buildings footprints are in the tiles and marked as such", () => {
     const ob = tiles.flatMap(t => t.buildings).filter(b => b.outline === "open-buildings")
     assert.ok(ob.length > 20000)
-    assert.ok(ob.every(b => b.heightFrom === "guessed" && b.osm === null))
+    assert.ok(ob.every(b => (b.heightFrom === "guessed" || b.heightFrom === "open-buildings") && b.osm === null))
     assert.equal(m.stats.outline["open-buildings"], ob.length)
 })
 
