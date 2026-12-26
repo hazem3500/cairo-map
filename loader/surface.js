@@ -20,8 +20,9 @@ const use = `
     vec2 q = vWorld.xz;
     float mpp = length(fwidth(q)) + 1e-5; // metres per pixel on the ground
     float k = floor(vKind + 0.5);
-    float tone = 0.95 + 0.1 * vnoise2(q * 0.04) + 0.04 * (vnoise2(q * 0.4) - 0.5);
-    if (k > 0.5 && k < 1.5) { // asphalt: grain, patches, a worn centre
+    float tone = 0.95 + 0.1 * vnoise2(q * 0.04);
+    if (mpp > 0.3) {
+    } else if (k > 0.5 && k < 1.5) { // asphalt: grain, patches, a worn centre
         float l = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(l * 0.82), 0.45); // a greyer, darker road than the warm palette
         tone *= 0.97 + 0.06 * vnoise2(q * 0.9);

@@ -1,6 +1,6 @@
 // Procedural facades (1.5): floors, window rows, balconies, cornices and shopfronts drawn in the fragment shader from numbers
 // the tile builder puts on each wall (style, floor height, wall length, shop). No textures and no extra geometry, so the
-// cost is one shader on the buildings layer; beyond about 480 m a wall falls back to its plain colour with a little weathering.
+// cost is one shader on the buildings layer; beyond about 360 m a wall falls back to its plain colour with a little weathering.
 //
 // Styles: 1 Khedivial (tall windows, string courses, balconies, cornice), 2 old city (small irregular openings, shutters,
 // timber screens), 3 modern (glass bands), 4 villa (shuttered windows), 5 plain apartment block (windows and balconies).
@@ -148,14 +148,15 @@ if (vFace.x > 0.5 && abs(vNrm.y) < 0.5) {
     float dist = distance(vWorld, cameraPosition);
     float h = vWorld.y - vFace.z, u = vWall.x, seed = vWall.w;
     vec3 wall = diffuseColor.rgb;
-    wall *= 0.94 + 0.1 * vnoise(vec2(u * 0.5 + seed * 40.0, h * 0.25));
-    wall *= mix(0.8, 1.0, smoothstep(0.0, 1.0, h));
-    // City grime: soot streaks running down the wall, heavier low down and on the older styles.
-    float streak = vnoise(vec2(u * 1.7 + seed * 30.0, h * 0.07));
-    float soot = smoothstep(0.42, 0.85, streak) * (0.14 + 0.1 * (1.0 - smoothstep(0.0, 25.0, h)));
-    wall = mix(wall, wall * vec3(0.72, 0.70, 0.68), soot);
-    float detail = 1.0 - smoothstep(220.0, 480.0, dist);
+    float detail = 1.0 - smoothstep(150.0, 360.0, dist);
     float aa = (fwidth(u) + fwidth(h)) * 0.7 + 1e-4;
+    if (dist < 300.0) { // weathering: broad stains, dirt at the foot, soot streaks running down the wall (nearer than 300 m only)
+        wall *= 0.94 + 0.1 * vnoise(vec2(u * 0.5 + seed * 40.0, h * 0.25));
+        wall *= mix(0.8, 1.0, smoothstep(0.0, 1.0, h));
+        float streak = vnoise(vec2(u * 1.7 + seed * 30.0, h * 0.07));
+        float soot = smoothstep(0.42, 0.85, streak) * (0.14 + 0.1 * (1.0 - smoothstep(0.0, 25.0, h)));
+        wall = mix(wall, wall * vec3(0.72, 0.70, 0.68), soot);
+    }
     if (detail > 0.0 && vWall.y > 2.5 && h > 0.0 && vFace.w - vWorld.y > 0.0) {
         wall = mix(wall * 0.93, facade(wall, floor(vFace.x + 0.5), h, vFace.w - vFace.z, u, vWall.y, seed, floor(vWall.z + 0.5), vFace.y, aa), detail);
     }

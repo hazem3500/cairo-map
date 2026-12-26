@@ -299,7 +299,7 @@ renderer.setAnimationLoop(() => {
         if (show) t.el.style.transform = `translate(${((t.v.x + 1) / 2) * innerWidth}px, ${((1 - t.v.y) / 2) * innerHeight}px) translate(-50%, -100%)`
     }
 })
-window.cairo = { city, camera, controls, scene, renderer }
+window.cairo = { city, camera, controls, scene, renderer, THREE }
 if (view.walk) enterWalk(...view.walk)
 // Lets tools wait until the first view has fully loaded.
 if (!walk) controls.update()
