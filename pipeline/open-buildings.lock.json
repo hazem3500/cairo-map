@@ -1,13 +1,13 @@
 {
   "dataset": "Google Open Buildings v3 (polygons)",
   "licence": "ODbL-1.0 (offered as CC-BY-4.0 or ODbL-1.0; ODbL chosen)",
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "cell": "145",
   "bbox": {
-    "south": 30.024,
-    "west": 31.21,
-    "north": 30.07,
-    "east": 31.268
+    "south": 29.995,
+    "west": 31.19,
+    "north": 30.076,
+    "east": 31.284
   },
   "minConfidence": 0.7,
   "source": {
@@ -19,7 +19,7 @@
   },
   "kept": {
     "file": "145.filtered.jsonl",
-    "rows": 57685,
-    "sha256": "679a925b17126c04aa02ae19cc132f9cec89a0e774902626972a1e3503ed7192"
+    "rows": 176756,
+    "sha256": "88a90fffc69f18662ce5eac073780158774f40530b03b8c93c4118ba46498191"
   }
 }

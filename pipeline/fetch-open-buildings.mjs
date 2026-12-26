@@ -93,7 +93,8 @@ async function download() {
         const lat = Number(f[head.latitude]), lon = Number(f[head.longitude]), conf = Number(f[head.confidence])
         if (lat < south || lat > north || lon < west || lon > east || !(conf >= MIN_CONFIDENCE)) return
         const ring = ringOfWkt(f[head.geometry])
-        if (ring) rows.push({ conf, area: Number(f[head.area_in_meters]), plus: f[head.full_plus_code] ?? "", ring })
+        // keep the finished line, not the parsed ring: the area is big enough now for the arrays to fill the heap
+        if (ring) rows.push({ plus: f[head.full_plus_code] ?? "", a: ring[0][0], b: ring[0][1], line: JSON.stringify([conf, Number(f[head.area_in_meters]), f[head.full_plus_code] ?? "", ring]) })
     }
     for await (const chunk of text) {
         const lines = (tail + chunk).split("\n")
@@ -103,8 +104,8 @@ async function download() {
     take(tail)
     if (got !== size) throw new Error(`download ended at ${got} of ${size} bytes`)
     // A fixed order, so the same source always gives the same bytes.
-    rows.sort((a, b) => a.plus.localeCompare(b.plus) || a.ring[0][0] - b.ring[0][0] || a.ring[0][1] - b.ring[0][1])
-    const body = rows.map(r => JSON.stringify([r.conf, r.area, r.plus, r.ring])).join("\n") + "\n"
+    rows.sort((a, b) => a.plus.localeCompare(b.plus) || a.a - b.a || a.b - b.b)
+    const body = rows.map(r => r.line).join("\n") + "\n"
     return { body, source: { url, bytes: size, published: new Date(res.headers.get("last-modified")).toISOString().slice(0, 10), sha256: raw.digest("hex"), rows: seen }, kept: rows.length }
 }
 
