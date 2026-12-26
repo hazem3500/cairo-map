@@ -192,10 +192,43 @@ maps few), parked cars and people, lane lines that follow lanes and arrows, sign
 in the tiles), arched ground floors, rustication by the real building, window rows that follow the real building's bays,
 and roofs: a rooftop clutter of water tanks and aerials.
 
-## 7. Grow outwards, tile by tile
+## 7. Grow outwards, tile by tile (first ring done)
 
-Zamalek and Dokki complete, then Old Cairo, Heliopolis, Maadi, and Giza out to the pyramids. The tiles and the
-loader already stream; growing is a bigger area in `pipeline/area.json` plus the checks above.
+The tiles and the loader already stream, so growing is a bigger box in `pipeline/area.json` plus the checks above. Tile
+ids and their meaning never change (the origin stays at Tahrir); a bigger area only adds tiles and fills the edge ones.
+
+**Ring 1 (done):** all of Al-Azhar Park and the Citadel's east side up the first of the Muqattam, Zamalek complete to its
+north end, Dokki and Mohandessin on the west bank, and Old Cairo with Coptic Cairo, Fustat and Roda's south tip. The box
+went from 5.6 by 5.1 km (28 km²) to 9.1 by 9.0 km (81 km²), south 29.995, west 31.19, north 30.076, east 31.284.
+
+| | Before | After |
+| --- | ---: | ---: |
+| Area | 28 km² | 81 km² |
+| Buildings | 50,024 | 131,226 |
+| Real outlines | 46,875 (93.7%) | 122,152 (93.1%) |
+| Real heights | 40,102 (80.2%) | 85,609 (65.2%) |
+| Tiles | 43 | 100 |
+| Tile data, with the Nile | 3.46 MB | 8.75 MB |
+| Ground | 0.25 MB | 0.72 MB |
+| Tahrir view: tiles and tile data fetched | 37, 3.2 MB | 32, 3.5 MB |
+| Height error (mapped buildings that the raster saw) | 6.9 m on average, 295 buildings | 6.1 m on average, 505 buildings |
+
+What it took: `pipeline/area.json` and re-pinned locks for OSM, Open Buildings (same S2 cell), the height raster (same two
+GeoTIFFs) and the Copernicus DEM, which now reads two 1 degree squares because the south edge is below 30 N
+(`pipeline/fetch-ground.mjs`); `pipeline/find-height-tiles.mjs` lists the height tiles an area needs. Six new districts
+from OSM's own polygons (Old Cairo and Fustat, Muqattam, Manshiyat Nasir with the quarries, the Northern Cemetery,
+Mohandessin, and the west bank of Giza, Imbaba and Omraneya), and the two small islands south of Roda joined Manial.
+
+**Streaming.** The default view used to load nearly the whole map. With a map three times the size the loader now asks for
+the nearest tiles first and keeps tiles behind the camera to 60% of the reach in front, so the first view loads about what
+it did on the small map and fills in from under the camera outwards.
+
+Still to do in this ring: the height raster saw no building for 30% of the buildings now (informal blocks, the Muqattam
+slope), so those keep a district guess; guessed heights were drawn again for the old area (they are seeded by the place of
+a footprint in the file, which moved); Abbasiya, Dar al-Salam and the north-east of the box have no district of their own
+yet and read as "the rest of the map"; Zamalek's and Mohandessin's streets have few trees in OSM.
+
+**Next rings:** Giza out to the pyramids (the pyramids stay a far landmark until their tiles exist), Heliopolis, Maadi.
 
 ## What street-level games need
 

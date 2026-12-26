@@ -48,7 +48,7 @@ renderer.setAnimationLoop(() => {
 
 The map lies on the ground plane in metres: x east, z south, y up, with Tahrir Square at the origin
 (`city.project(lat, lon)` converts). Use a renderer with `logarithmicDepthBuffer: true` when the camera sees
-kilometres. Options: `radius` (metres kept loaded around the camera, 1900 by default, and more the higher it flies), `showFiller` (draw the invented blocks),
+kilometres. Options: `radius` (metres kept loaded around the camera, 2200 by default in front of the camera and 60% of that behind it, and more the higher it flies), `showFiller` (draw the invented blocks),
 `colourBySource`, `palette`, `ground: false` (lie everything on a flat plane). `city.ground.sample(x, z)` gives the
 height of the ground anywhere (metres above Tahrir Square's street), for putting a camera or a character on it.
 `city.pick(raycaster)` returns the building under the pointer.
