@@ -97,7 +97,7 @@ export const views = {
     zuweila: { from: [2115, 30, 245], target: [2127, 22, 181], fov: 40, agl: true },
     // Qasr el-Nil Bridge from above its east end, looking west along the deck, and its east lions and pylons close (the model in models/qasr-el-nil).
     qasrbridge: { from: [-388, 24, 37], target: [-417, 12, 64], fov: 52, agl: true },
-    lions: { from: [-403, 14.5, 54.5], target: [-414, 16, 64], fov: 45, agl: true },
+    lions: { from: [-437, 14.8, 63.7], target: [-423.4, 14.2, 65.3], fov: 45, agl: true },
     zamaleknorth: { from: [-1060, 185, -230], target: [-1500, 0, -2400], fov: 60 },
     coptic: { from: [-600, 24, 4335], target: [-545, 8, 4240], agl: true },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
