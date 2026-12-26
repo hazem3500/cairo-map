@@ -215,6 +215,63 @@
    "part": "giza",
    "licence": "ODbL-1.0",
    "sources": "models/giza/SOURCES.md"
+  },
+  {
+   "id": "azhar",
+   "name": "Al-Azhar Mosque: the sahn with its arcades, the prayer hall, the three gates and four minarets",
+   "ar": "الجامع الأزهر",
+   "file": "models/azhar.json",
+   "bytes": 16522,
+   "sha256": "4ba3a67c6fe1817c45a454a5e739c67e937c7dac2daf591b80892e06e40d768d",
+   "x": 2599.48,
+   "z": -147.46,
+   "heading": 126,
+   "triangles": 15696,
+   "replaces": [
+    "w24749059",
+    "w1312943041",
+    "w1312943042",
+    "w1312943043",
+    "w1312943044"
+   ],
+   "licence": "ODbL-1.0",
+   "sources": "models/azhar/SOURCES.md"
+  },
+  {
+   "id": "bab-zuweila",
+   "name": "Bab Zuweila: the medieval gate with its two round towers and the twin minarets of the Mosque of al-Mu'ayyad Shaykh",
+   "ar": "باب زويلة",
+   "file": "models/bab-zuweila.json",
+   "bytes": 8860,
+   "sha256": "ba830ad7c46811bb73db1557bc1998cb2feb87cf5e5ad0a94e97ea357acbf4f2",
+   "x": 2125.96,
+   "z": 183.05,
+   "heading": 199,
+   "triangles": 2954,
+   "replaces": [
+    "w775853319"
+   ],
+   "licence": "ODbL-1.0",
+   "sources": "models/bab-zuweila/SOURCES.md"
+  },
+  {
+   "id": "qasr-el-nil",
+   "name": "Qasr el-Nil Bridge: its seven spans, rails and lamps, the four pylons and the four bronze lions",
+   "ar": "كوبري قصر النيل",
+   "file": "models/qasr-el-nil.json",
+   "bytes": 34832,
+   "sha256": "ef4be8c512ba1eac23ba3394cd2f8e8f0afbe5b475408cc779b9a1c9ca5b5a8f",
+   "x": -405.98,
+   "z": 56.82,
+   "heading": 263,
+   "triangles": 19904,
+   "replaces": [
+    "w671616073",
+    "w688630289",
+    "w671616075"
+   ],
+   "licence": "ODbL-1.0",
+   "sources": "models/qasr-el-nil/SOURCES.md"
   }
  ],
  "far": [
@@ -460,8 +517,8 @@
    "col": -1,
    "row": 0,
    "file": "tiles/-1_0.bin",
-   "bytes": 41371,
-   "sha256": "4eb0dfc42a573edddc79d93f1d24f280a017e99746e959fbe4e5205e470cdb6a",
+   "bytes": 40544,
+   "sha256": "b34a1e63f57cf2687b068e0ec97db1f437a17482ca194e00f8c02e309ed35f1f",
    "buildings": 424
   },
   {
@@ -1297,8 +1354,8 @@
    "col": 2,
    "row": -1,
    "file": "tiles/2_-1.bin",
-   "bytes": 215072,
-   "sha256": "b516e23d7982de7163d04090713478f7062f166fe57063aaf68c17e994fce3e2",
+   "bytes": 215002,
+   "sha256": "e43927507f4c726969e8af3f08f917a863cd88f3b8aa66acb959a1322811d8cd",
    "buildings": 3229
   },
   {
@@ -1333,9 +1390,9 @@
    "col": 2,
    "row": 0,
    "file": "tiles/2_0.bin",
-   "bytes": 194804,
-   "sha256": "cf3985d6a088f1c502d23d88317e7f4d0458655e20628f64ec9cbc1a3600fa20",
-   "buildings": 2877
+   "bytes": 194684,
+   "sha256": "831a5c9ed1be8e4759e874352f68bbb8a686414764a4d0ae804c5b3dbee15f7a",
+   "buildings": 2876
   },
   {
    "id": "2_1",
@@ -2295,22 +2352,22 @@
   }
  ],
  "stats": {
-  "total": 206274,
-  "realOutlines": 188458,
-  "realHeights": 162542,
+  "total": 206273,
+  "realOutlines": 188457,
+  "realHeights": 162539,
   "invented": 17816,
   "outline": {
-   "osm": 31456,
-   "open-buildings": 157002,
+   "osm": 31453,
+   "open-buildings": 157004,
    "by-hand": 0,
    "filler": 17816
   },
   "height": {
    "osm-height": 546,
    "osm-levels": 362,
-   "open-buildings": 161634,
+   "open-buildings": 161631,
    "by-hand": 0,
-   "guessed": 43732
+   "guessed": 43734
   },
   "street": {
    "trees": 3243,
@@ -2318,7 +2375,7 @@
    "treeRows": 68,
    "treesFromRows": 808,
    "lamps": 454,
-   "inventedLampsDropped": 68,
+   "inventedLampsDropped": 65,
    "pois": 2936,
    "poisByKind": {
     "education": 127,

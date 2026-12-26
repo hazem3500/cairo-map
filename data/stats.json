@@ -1,20 +1,20 @@
 {
-  "total": 206274,
-  "realOutlines": 188458,
-  "realHeights": 162542,
+  "total": 206273,
+  "realOutlines": 188457,
+  "realHeights": 162539,
   "invented": 17816,
   "outline": {
-    "osm": 31456,
-    "open-buildings": 157002,
+    "osm": 31453,
+    "open-buildings": 157004,
     "by-hand": 0,
     "filler": 17816
   },
   "height": {
     "osm-height": 546,
     "osm-levels": 362,
-    "open-buildings": 161634,
+    "open-buildings": 161631,
     "by-hand": 0,
-    "guessed": 43732
+    "guessed": 43734
   },
   "street": {
     "trees": 3243,
@@ -22,7 +22,7 @@
     "treeRows": 68,
     "treesFromRows": 808,
     "lamps": 454,
-    "inventedLampsDropped": 68,
+    "inventedLampsDropped": 65,
     "pois": 2936,
     "poisByKind": {
       "education": 127,

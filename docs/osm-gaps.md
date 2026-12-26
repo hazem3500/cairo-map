@@ -17,7 +17,7 @@ Add `building:levels` (floors above ground) or `height` (metres) to buildings yo
 | Garden City | 437 | 23 (5%) |
 | Abdeen | 93 | 0 (0%) |
 | Bulaq | 1959 | 17 (1%) |
-| Islamic Cairo | 4115 | 6 (0%) |
+| Islamic Cairo | 4112 | 6 (0%) |
 | Sayyida Zeinab | 2602 | 20 (1%) |
 | Dokki and Agouza | 5850 | 108 (2%) |
 | Ramses and Azbakeya | 964 | 41 (4%) |
@@ -88,7 +88,7 @@ A few without English names:
 
 ## Mosques with no minaret mapped
 
-128 mosques have no minaret in OSM, so the map guesses one at a corner. Map it as a node or a
+127 mosques have no minaret in OSM, so the map guesses one at a corner. Map it as a node or a
 small way with `man_made=tower` + `tower:type=minaret` (and a `height` if you know it).
 
 - Mosque of Ahmed Ibn Tulun [r74081](https://www.openstreetmap.org/relation/74081)
@@ -101,7 +101,6 @@ small way with `man_made=tower` + `tower:type=minaret` (and a `height` if you kn
 - Ahmad Katkhuda mosque [r16919817](https://www.openstreetmap.org/relation/16919817)
 - Al-Tala'ee Mosque [r17770431](https://www.openstreetmap.org/relation/17770431)
 - Hussein Mosque [w24748791](https://www.openstreetmap.org/way/24748791)
-- El Azhar Mosque [w24749059](https://www.openstreetmap.org/way/24749059)
 - Chaar Hachamaim Synagogue [w28828010](https://www.openstreetmap.org/way/28828010)
 - Sultan Alzahir Bebars Mosque [w28848324](https://www.openstreetmap.org/way/28848324)
 - Al-Sultan Farg Bin Barquq Mosque [w29418247](https://www.openstreetmap.org/way/29418247)
@@ -111,6 +110,7 @@ small way with `man_made=tower` + `tower:type=minaret` (and a `height` if you kn
 - Blue Mosque [w29973707](https://www.openstreetmap.org/way/29973707)
 - El-Sayeda Zeinab Mosque [w29974177](https://www.openstreetmap.org/way/29974177)
 - Al-Aqmar Mosque [w34204833](https://www.openstreetmap.org/way/34204833)
+- Al-Fakahani Mosque [w34205430](https://www.openstreetmap.org/way/34205430)
 
 ## Street level
 
@@ -153,7 +153,7 @@ Mapped nodes only (`natural=tree`, `highway=street_lamp`, shops and amenities, `
 | Manial and Roda Island | 469 | 0 | 0 | 138 | 8 |
 | Downtown (Khedival Cairo) | 1295 | 26 | 0 | 260 | 2 |
 | Garden City | 679 | 15 | 0 | 78 | 0 |
-| Abdeen | 2328 | 56 | 0 | 42 | 10 |
+| Abdeen | 2327 | 56 | 0 | 42 | 10 |
 | Bulaq | 8255 | 55 | 81 | 38 | 5 |
 | Islamic Cairo | 20514 | 678 | 0 | 178 | 138 |
 | Sayyida Zeinab | 8681 | 20 | 0 | 94 | 20 |
