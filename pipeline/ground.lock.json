@@ -3,8 +3,8 @@
   "licence": "Copernicus WorldDEM-30 licence (free, open; credit and no-liability notice required): see data/LICENSE.md",
   "fetched": "2026-12-26",
   "bbox": {
-    "south": 29.995,
-    "west": 31.19,
+    "south": 29.965,
+    "west": 31.118,
     "north": 30.076,
     "east": 31.284
   },
@@ -26,11 +26,11 @@
   "grid": {
     "file": "dsm.bin",
     "step": 0.0002777777777777778,
-    "width": 427,
-    "height": 380,
-    "west": 31.177777777777777,
-    "north": 30.088055555555556,
+    "width": 960,
+    "height": 762,
+    "west": 31.067777777777778,
+    "north": 30.12611111111111,
     "format": "float32 metres, rows from the north",
-    "sha256": "4c9200ca70f9e8d9e80900d1c65a34315ca352b44081f622e827f64fcd1b2d2c"
+    "sha256": "84e3bd215ecc1e731c0eedd3e52cb2a2e5f680d44629fdce27c6653f9a5b86c4"
   }
 }

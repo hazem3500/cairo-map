@@ -4,11 +4,39 @@
   "fetched": "2026-12-26",
   "cell": "145",
   "bbox": {
-    "south": 29.995,
-    "west": 31.19,
+    "south": 29.965,
+    "west": 31.118,
     "north": 30.076,
     "east": 31.284
   },
+  "parts": [
+    {
+      "id": "central",
+      "name": "Central Cairo",
+      "bbox": {
+        "south": 29.995,
+        "west": 31.19,
+        "north": 30.076,
+        "east": 31.284
+      }
+    },
+    {
+      "id": "giza",
+      "name": "Giza to the plateau",
+      "bbox": {
+        "south": 29.965,
+        "west": 31.118,
+        "north": 30.014,
+        "east": 31.19
+      },
+      "apron": {
+        "west": 5000,
+        "south": 5000,
+        "north": 300
+      },
+      "apronNote": "metres of bare ground the part's ground file carries beyond its outer edges (the desert west and south of the plateau), so the map does not end in a cliff; no tiles are built there"
+    }
+  ],
   "minConfidence": 0.7,
   "source": {
     "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/145_buildings.csv.gz",
@@ -19,7 +47,7 @@
   },
   "kept": {
     "file": "145.filtered.jsonl",
-    "rows": 176756,
-    "sha256": "88a90fffc69f18662ce5eac073780158774f40530b03b8c93c4118ba46498191"
+    "rows": 249336,
+    "sha256": "1bc797474ff8217ff960e6cc133c382f1c2e05a8633d78c5cbed5d79d274f0eb"
   }
 }

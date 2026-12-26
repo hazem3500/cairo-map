@@ -1,63 +1,38 @@
 {
   "osmDate": "2026-12-01T00:00:00Z",
   "bbox": {
-    "south": 29.995,
-    "west": 31.19,
+    "south": 29.965,
+    "west": 31.118,
     "north": 30.076,
     "east": 31.284
   },
-  "layers": {
-    "buildings": {
-      "sha256": "27419ea861cad73618c356ea53e096b5316651f64ff9cc591897ff09ecbd1da2",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(way[\"building\"];relation[\"building\"][\"type\"=\"multipolygon\"];);out geom(29.995,31.19,30.076,31.284);"
+  "layers": {},
+  "parts": [
+    {
+      "id": "central",
+      "name": "Central Cairo",
+      "bbox": {
+        "south": 29.995,
+        "west": 31.19,
+        "north": 30.076,
+        "east": 31.284
+      }
     },
-    "parts": {
-      "sha256": "5779f4d47230afb158cdfd85eda2cf3a7df16fb443805d8d7093ddffb4abffb9",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(way[\"building:part\"];relation[\"building:part\"];node[\"tower:type\"=\"minaret\"];way[\"tower:type\"=\"minaret\"];);out geom(29.995,31.19,30.076,31.284);"
-    },
-    "roads": {
-      "sha256": "267a5be2d496a9675d83b5ecdfd5f8d3f8f33c2b3896438a75221396672bc81d",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];way[\"highway\"];out geom(29.995,31.19,30.076,31.284);"
-    },
-    "areas": {
-      "sha256": "5d8751c983c1c593f0c0f87aae885fbcf42874f8b6ad7a85110c016afcb63000",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(nwr[\"leisure\"~\"^(park|garden|pitch|stadium|sports_centre|golf_course|playground)$\"];nwr[\"landuse\"~\"^(grass|recreation_ground|cemetery|railway|forest|meadow)$\"];nwr[\"natural\"~\"^(water|wood|scrub|grassland)$\"];way[\"railway\"~\"^(rail|light_rail|subway|tram|narrow_gauge)$\"];nwr[\"place\"=\"square\"];nwr[\"area:highway\"];way[\"highway\"=\"pedestrian\"][\"area\"=\"yes\"];);out geom(29.995,31.19,30.076,31.284);"
-    },
-    "nile": {
-      "sha256": "496b080071bf234148849dd3d99d4c9882578a19b60f938e063b9c76eca4899e",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(relation[\"natural\"=\"water\"][\"water\"=\"river\"];relation[\"waterway\"=\"riverbank\"];);way(r);out geom(29.995,31.19,30.076,31.284);"
-    },
-    "trees": {
-      "sha256": "937e0cacb0c5e1c1d055922bb55c0192c00c4b3afd50aafc4103a7f5b5e27c3b",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(node[\"natural\"=\"tree\"];way[\"natural\"=\"tree_row\"];);out geom(29.995,31.19,30.076,31.284);"
-    },
-    "lamps": {
-      "sha256": "1405b8c4aafe546d8bb2818805bbe2fc77d32c73d5da75c7adf8e78ef148d507",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(node[\"highway\"=\"street_lamp\"];node[\"man_made\"=\"street_lamp\"];);out geom(29.995,31.19,30.076,31.284);"
-    },
-    "calming": {
-      "sha256": "301db6d82a8887f5d75256e1018498c475a35187f6680a100721eff475ac45d2",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(nwr[\"traffic_calming\"];node[\"highway\"=\"crossing\"];node[\"kerb\"];);out center tags;"
-    },
-    "entrances": {
-      "sha256": "497c7dc9096145976df25ded17141e97109ecf7936d3b35c6e7ab71b1b85ab96",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];node[\"entrance\"];out geom(29.995,31.19,30.076,31.284);"
-    },
-    "metro": {
-      "sha256": "ce7656f35751029d95b13aef3863200be6899b1a492b403c0c1623ffc9f0bb51",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(nwr[\"railway\"=\"subway_entrance\"];nwr[\"railway\"=\"station\"][\"station\"=\"subway\"];nwr[\"public_transport\"=\"station\"][\"subway\"=\"yes\"];nwr[\"station\"=\"subway\"];);out center tags;"
-    },
-    "pois": {
-      "sha256": "ae7d7dc58029ca9bde02c5dd4e8b494fdf887a5b6e41128b2c9e3380d80861db",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(nwr[\"shop\"];nwr[\"amenity\"~\"^(cafe|restaurant|fast_food|food_court|ice_cream|pharmacy|bank|atm|marketplace|clinic|hospital|doctors|dentist|post_office|cinema|theatre|fuel|kiosk|bar|pub|library|school|university|police|place_of_worship)$\"];);out center tags;"
-    },
-    "districts": {
-      "sha256": "412bd0d7d3e59646166bbe9329dd10d86fbc7fc732e51115611a2f802b04c020",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(way[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"];relation[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"];way[\"landuse\"=\"residential\"][\"name\"];);out geom(29.995,31.19,30.076,31.284);"
-    },
-    "places": {
-      "sha256": "8cfc02f007cef3105f3104c1fe4ed1e8c9e745c0f76f1b7f7952305095e0cc48",
-      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:29.995,31.19,30.076,31.284];(nwr[\"name\"][\"tourism\"~\"^(attraction|museum|hotel|viewpoint)$\"];nwr[\"name\"][\"historic\"];nwr[\"name\"][\"amenity\"=\"place_of_worship\"];nwr[\"place\"~\"^(suburb|neighbourhood|quarter|square|island)$\"];nwr[\"name\"][\"man_made\"=\"tower\"];nwr[\"name\"][\"railway\"=\"station\"];);out center tags;"
+    {
+      "id": "giza",
+      "name": "Giza to the plateau",
+      "bbox": {
+        "south": 29.965,
+        "west": 31.118,
+        "north": 30.014,
+        "east": 31.19
+      },
+      "apron": {
+        "west": 5000,
+        "south": 5000,
+        "north": 300
+      },
+      "apronNote": "metres of bare ground the part's ground file carries beyond its outer edges (the desert west and south of the plateau), so the map does not end in a cliff; no tiles are built there"
     }
-  }
+  ]
 }
