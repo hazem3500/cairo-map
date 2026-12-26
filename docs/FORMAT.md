@@ -1,4 +1,4 @@
-# The cairo-map format (version 1.4)
+# The cairo-map format (version 1.5)
 
 Everything lives in `data/`:
 
@@ -6,7 +6,8 @@ Everything lives in `data/`:
 | --- | --- |
 | `manifest.json` | The map's description: origin, projection, tile list, districts, landmarks, credit, and the source counts |
 | `base.bin` | The layers that span the whole map: the Nile and other water, the river banks |
-| `ground.bin` | The ground under all of it, as a grid of heights (new in 1.1, with its own licence: see [The ground](#the-ground)) |
+| `ground.bin` | The ground under the first part of the map, as a grid of heights (new in 1.1, with its own licence: see [The ground](#the-ground)) |
+| `ground-<part>.bin` | The ground of every other part (1.5), loaded when the camera comes near: see [Parts](#parts) |
 | `tiles/<col>_<row>.bin` | Everything else, cut into 1 km squares: buildings, streets, parks and squares, poles, and (1.4) street details, places, entrances and marks |
 | `stats.json` | How many buildings have real outlines and real heights (also in the manifest) |
 
@@ -165,6 +166,31 @@ blends back to the DEM over a skirt, which is how the Citadel's rock spur keeps 
 so the database stays separate. See `data/LICENSE.md`; wherever the map is shown, the credit in `manifest.credit` (which
 includes the Copernicus notice) must be shown.
 
+## Parts
+
+The map need not be one rectangle (1.5). `manifest.parts` lists the rectangles it is made of, the first being the original map, each
+`{ id, name, rect: { x0, z0, x1, z1 } }` in map metres; `manifest.rect` is still the one box that holds them all, and `manifest.tiles`
+still lists exactly the tiles that exist (a tile id is `<col>_<row>` as before, and a gap in the map is just ids that are not listed).
+The first Giza block, west of the original map, is the second part: a 7.0 by 5.4 km block from Giza Square to the plateau, joined
+to the first along a 2 km edge, where Haram Street crosses. The loader treats a tile like any other; what is different is the ground.
+
+- **`ground.bin` is the first part's ground only**, exactly as in 1.1 to 1.4, so the first view loads what it always did and a reader
+  that knows nothing about parts draws every tile, the second part's too, on the nearest edge of that grid (flat, as in 1.0).
+- **Every other part has `ground-<id>.bin`**, listed in `manifest.ground.parts` as `{ id, file, bytes, sha256, rect }` where `rect` is
+  the ground's own extent: the part and some bare ground beyond its outer edges (5 km of desert west and south of Giza, so the
+  plateau does not end in a cliff). It is the same file format as `ground.bin`, cut from the same grid with the same 15 m lattice, so
+  where two files overlap their numbers are equal and the seam cannot show.
+- **How a reader loads it** (the bundled loader does exactly this): when the camera is within reach of a part's `rect`, fetch its ground file
+  once, add its mesh, and `Ground.attach()` it so `sample(x, z)` reads the file that covers the point (the first one that holds it, else the
+  nearest). A tile that lies in the part waits for the file before it is built. `manifest.models[i].part` names a model that belongs to a
+  part: it is loaded with it, not at the start.
+- **The far landmark and the model that replaces it.** The pyramids are a model on real ground (`models/giza/parts.json`, `part: "giza"`)
+  once the part is loaded, and the far landmark of the same place (`manifest.far[i].replacedBy` is the model's id) stays on the horizon
+  until the tiles near it could be loaded; the loader swaps them by the camera's distance and fades the model into the sky the same
+  way, so the swap does not show.
+- **Levelled patches.** Where the real thing stands on levelled rock (each pyramid, the Sphinx's terrace), `corrections/ground.json` levels
+  the ground under it like the Citadel's plateau, and the model rests on it.
+
 ## Models
 
 Hand-built landmarks are not tiles. `manifest.models` lists them, each as a small JSON file under `models/` that the
@@ -210,7 +236,7 @@ in its own file, apart from the Copernicus ground. Sources and credits for each 
 
 ## Far landmarks
 
-Some landmarks are far outside the tiles: the Giza pyramids are 12 km from Tahrir, and the map only covers about 5 km.
+Some landmarks are far outside the tiles. The Giza pyramids are 12 km from Tahrir and now have tiles of their own (a part of the map, above), but the far landmark is still what shows on the horizon until those tiles are near.
 `manifest.far` lists them, each a parts file like any model (above), and the loader shows them without any tile or
 ground layer there:
 
@@ -236,14 +262,14 @@ ground layer there:
 
 ## Versioning
 
-`manifest.format` is `cairo-map/1.4`. New fields go at the end of the JSON header or in new files, so version 1 readers
+`manifest.format` is `cairo-map/1.5`. New fields go at the end of the JSON header or in new files, so version 1 readers
 keep working; a change that breaks readers becomes `cairo-map/2`. 1.1 adds `ground.bin` and `manifest.ground` (an
 older reader ignores both and draws everything on the flat plane, as before) and drops the hand-made Citadel hill from
 `base.bin`, so with an older reader the Citadel now stands on flat ground like the rest. `manifest.credit` grew the
 Copernicus notice: show the whole string. 1.2 adds `manifest.far` and `manifest.farGround` (an older reader ignores both and
 draws the map without the pyramids). 1.3 gives
 `manifest.districts` real borders and a character each (below), and tiles the `paint` header key; the building record is
-unchanged, so an older reader still reads every tile (its district colours come from `style`, as before). 1.4 adds the street-level lists after the poles (above) and `manifest.stats.street` with their counts; the first four lists are unchanged, so an older reader reads every tile and draws the trees as posts.
+unchanged, so an older reader still reads every tile (its district colours come from `style`, as before). 1.4 adds the street-level lists after the poles (above) and `manifest.stats.street` with their counts; the first four lists are unchanged, so an older reader reads every tile and draws the trees as posts. 1.5 adds `manifest.parts`, `manifest.ground.parts`, a `part` on a model and `replacedBy` on a far landmark, and `ground-<id>.bin`; tiles are unchanged, so an older reader loads every tile and draws the second part on the first part's edge ground.
 
 ## Districts
 

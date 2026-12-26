@@ -24,7 +24,7 @@ test("the counts add up", () => {
 })
 
 test("street level (1.4): the tiles carry what the manifest counts", () => {
-    assert.equal(m.format, "cairo-map/1.4")
+    assert.equal(m.format, "cairo-map/1.5")
     const s = m.stats.street
     const sum = { pois: 0, entrances: 0, marks: 0, trees: 0, lamps: 0, details: 0 }
     for (const t of m.tiles) {

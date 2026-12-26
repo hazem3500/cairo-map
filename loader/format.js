@@ -4,7 +4,7 @@
 // point as two int16 deltas.
 
 export const MAGIC = 0x31544d43 // "CMT1"
-export const FORMAT = "cairo-map/1.4" // 1.1 adds the ground layer (data/ground.bin), 1.2 the far landmarks (manifest.far), 1.3 real district borders, their character in the manifest and per-building paint in the tile header, 1.4 street level: sections after the poles (street details, places, entrances, street marks); the first four record lists are unchanged, so 1.0 readers still work
+export const FORMAT = "cairo-map/1.5" // 1.1 adds the ground layer (data/ground.bin), 1.2 the far landmarks (manifest.far), 1.3 real district borders, their character in the manifest and per-building paint in the tile header, 1.4 street level: sections after the poles (street details, places, entrances, street marks); the first four record lists are unchanged, so 1.0 readers still work, 1.5 the map in parts: a map that is not one rectangle (manifest.parts), a ground file per part, models that load with a part
 
 export const OutlineSource = ["osm", "open-buildings", "by-hand", "filler"]
 export const HeightSource = ["osm-height", "osm-levels", "open-buildings", "by-hand", "guessed"]
