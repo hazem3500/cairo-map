@@ -12,22 +12,25 @@ Add `building:levels` (floors above ground) or `height` (metres) to buildings yo
 | --- | ---: | ---: |
 | Gezira | 173 | 8 (5%) |
 | Zamalek | 602 | 54 (9%) |
-| Manial and Roda Island | 468 | 29 (6%) |
+| Manial and Roda Island | 469 | 29 (6%) |
 | Downtown (Khedival Cairo) | 581 | 64 (11%) |
 | Garden City | 437 | 23 (5%) |
 | Abdeen | 93 | 0 (0%) |
 | Bulaq | 1959 | 17 (1%) |
-| Islamic Cairo | 4113 | 6 (0%) |
+| Islamic Cairo | 4115 | 6 (0%) |
 | Sayyida Zeinab | 2602 | 20 (1%) |
-| Dokki and Agouza | 5891 | 108 (2%) |
+| Dokki and Agouza | 5850 | 108 (2%) |
 | Ramses and Azbakeya | 964 | 41 (4%) |
-| Rest of the map | 186 | 39 (21%) |
-| Old Cairo, Fustat and Roda's south | 2938 | 325 (11%) |
-| Muqattam | 299 | 0 (0%) |
+| Nazlet El-Semman | 511 | 38 (7%) |
+| Haram and Faisal | 71 | 1 (1%) |
+| Giza Plateau | 98 | 0 (0%) |
+| Rest of the map | 168 | 46 (27%) |
+| Old Cairo, Fustat and Roda's south | 2943 | 330 (11%) |
+| Muqattam | 300 | 0 (0%) |
 | Manshiyat Nasir and the quarries | 134 | 0 (0%) |
 | Northern Cemetery (City of the Dead) | 2841 | 1 (0%) |
-| Mohandessin | 2421 | 119 (5%) |
-| Giza, Imbaba and Omraneya | 4044 | 5 (0%) |
+| Mohandessin | 2414 | 119 (5%) |
+| Giza, Imbaba and Omraneya | 4133 | 5 (0%) |
 
 ## Streets with the most frontage and no building outlines
 
@@ -35,35 +38,35 @@ Here the map invents plain blocks. Drawing the real buildings along these street
 
 | Street | Invented blocks | An OSM way of it |
 | --- | ---: | --- |
-| Yaser Rezq Axis | 146 | [w174698876](https://www.openstreetmap.org/way/174698876) |
-| Talal Mohamed Saad Allah Street | 105 | [w29219947](https://www.openstreetmap.org/way/29219947) |
-| 26th July Street | 93 | [w174550363](https://www.openstreetmap.org/way/174550363) |
+| Teraa Al Maryotia Street | 407 | [w174482632](https://www.openstreetmap.org/way/174482632) |
+| Nahya Street | 299 | [w30082312](https://www.openstreetmap.org/way/30082312) |
+| Talal Mohamed Saad Allah Street | 246 | [w29219947](https://www.openstreetmap.org/way/29219947) |
+| Al Bahr Al Aazam Street | 225 | [w30071168](https://www.openstreetmap.org/way/30071168) |
+| Tersa Street | 168 | [w361896231](https://www.openstreetmap.org/way/361896231) |
+| Yaser Rezq Axis | 152 | [w174698876](https://www.openstreetmap.org/way/174698876) |
+| Al Adawy Selim Street | 141 | [w30080745](https://www.openstreetmap.org/way/30080745) |
+| Al Ahram Street | 127 | [w24893834](https://www.openstreetmap.org/way/24893834) |
+| Teraa Al Mansoureya Street | 118 | [w930597936](https://www.openstreetmap.org/way/930597936) |
+| Al Kordy Street | 117 | [w688603711](https://www.openstreetmap.org/way/688603711) |
+| Al Mansoureya Road | 109 | [w680506126](https://www.openstreetmap.org/way/680506126) |
+| Gamal Al Din Al Bana Street | 107 | [w51996684](https://www.openstreetmap.org/way/51996684) |
+| Teraa Tersa Street | 101 | [w680119441](https://www.openstreetmap.org/way/680119441) |
+| Ali Ibn Abi Taleb Street | 100 | [w687326825](https://www.openstreetmap.org/way/687326825) |
+| Teraa Al Zomor Street | 97 | [w38284622](https://www.openstreetmap.org/way/38284622) |
+| 26th July Street | 96 | [w174550363](https://www.openstreetmap.org/way/174550363) |
+| Doctor Mohamed Fouad Saeid Street | 89 | [w30081020](https://www.openstreetmap.org/way/30081020) |
+| Gamal Abd Al Naser Axis | 88 | [w690729675](https://www.openstreetmap.org/way/690729675) |
 | Ramsis Street | 85 | [w28848135](https://www.openstreetmap.org/way/28848135) |
-| Al Nasr Road | 82 | [w55356698](https://www.openstreetmap.org/way/55356698) |
-| w689991897 | 81 | [w689991897](https://www.openstreetmap.org/way/689991897) |
-| Salah Salem Street | 77 | [w28864715](https://www.openstreetmap.org/way/28864715) |
-| Al Bahr Al Aazam Street | 71 | [w30071168](https://www.openstreetmap.org/way/30071168) |
-| Magra Al Eyoun Street | 69 | [w55356198](https://www.openstreetmap.org/way/55356198) |
-| Al Nil Street | 67 | [w153834046](https://www.openstreetmap.org/way/153834046) |
-| Al Fostat Street | 67 | [w914701400](https://www.openstreetmap.org/way/914701400) |
-| Tersa Street | 67 | [w52727414](https://www.openstreetmap.org/way/52727414) |
-| Ein El Seirah Street | 66 | [w24617974](https://www.openstreetmap.org/way/24617974) |
-| Gamaa Al Doul Al Arabiya Street | 58 | [w378291712](https://www.openstreetmap.org/way/378291712) |
-| Al Sudan Street | 56 | [w25007400](https://www.openstreetmap.org/way/25007400) |
-| Roxy Ramsis Axis | 54 | [w819401959](https://www.openstreetmap.org/way/819401959) |
-| w753826594 | 54 | [w753826594](https://www.openstreetmap.org/way/753826594) |
-| Teraa Al Zomor Street | 51 | [w38284622](https://www.openstreetmap.org/way/38284622) |
-| Port Said Street | 50 | [w25026332](https://www.openstreetmap.org/way/25026332) |
-| Al Mokattam Road | 50 | [w174698874](https://www.openstreetmap.org/way/174698874) |
-| Al Seka Al Hadid Street | 49 | [w192434898](https://www.openstreetmap.org/way/192434898) |
-| Al Tahrir Street | 42 | [w24749403](https://www.openstreetmap.org/way/24749403) |
-| Ahmed Orabi Street | 41 | [w5096152](https://www.openstreetmap.org/way/5096152) |
-| Al Tamer Street | 40 | [w725900851](https://www.openstreetmap.org/way/725900851) |
-| w1137625942 | 40 | [w1137625942](https://www.openstreetmap.org/way/1137625942) |
+| w689991897 | 83 | [w689991897](https://www.openstreetmap.org/way/689991897) |
+| Teraa Nasar Street | 79 | [w681044466](https://www.openstreetmap.org/way/681044466) |
+| Al Nasr Road | 75 | [w55356698](https://www.openstreetmap.org/way/55356698) |
+| w753826594 | 74 | [w753826594](https://www.openstreetmap.org/way/753826594) |
+| Magra Al Eyoun Street | 72 | [w55356198](https://www.openstreetmap.org/way/55356198) |
+| Salah Salem Street | 69 | [w28864715](https://www.openstreetmap.org/way/28864715) |
 
 ## Street names
 
-13150 named street pieces: 44 have no Arabic name (`name` or `name:ar`), 21 have no English one (`name:en`).
+18741 named street pieces: 47 have no Arabic name (`name` or `name:ar`), 24 have no English one (`name:en`).
 
 A few without English names:
 
@@ -72,20 +75,20 @@ A few without English names:
 - حارة علي الجارم [w701260737](https://www.openstreetmap.org/way/701260737)
 - كوبري مشاه ارض اللواء [w849454058](https://www.openstreetmap.org/way/849454058)
 - سلم غمره [w894992098](https://www.openstreetmap.org/way/894992098)
+- بداية محور عمرو بن عاص -طريق الدائري- [w1253280852](https://www.openstreetmap.org/way/1253280852)
 - الطريق الصحراوي [w1353651179](https://www.openstreetmap.org/way/1353651179)
 - الطريق الثاني [w1354368127](https://www.openstreetmap.org/way/1354368127)
 - طريق جانبي مخصص لموقف بولاق الدكرور [w1385735655](https://www.openstreetmap.org/way/1385735655)
+- دوران الي شارع خالد امين [w1455111832](https://www.openstreetmap.org/way/1455111832)
 - شارع القادريه [w1456962750](https://www.openstreetmap.org/way/1456962750)
+- شارع مصطفى المصري [w1457135720](https://www.openstreetmap.org/way/1457135720)
 - نازلة مسجد الشافعي [w1496938746](https://www.openstreetmap.org/way/1496938746)
 - طريق موقف بولاق الدكرور [w1497889315](https://www.openstreetmap.org/way/1497889315)
 - سلم البالون [w1532459071](https://www.openstreetmap.org/way/1532459071)
-- ميدان المطافي [w1552198367](https://www.openstreetmap.org/way/1552198367)
-- شارع ٢٦ يوليو [w1553338607](https://www.openstreetmap.org/way/1553338607)
-- شارع ترعه الزمر [w1573332989](https://www.openstreetmap.org/way/1573332989)
 
 ## Mosques with no minaret mapped
 
-125 mosques have no minaret in OSM, so the map guesses one at a corner. Map it as a node or a
+128 mosques have no minaret in OSM, so the map guesses one at a corner. Map it as a node or a
 small way with `man_made=tower` + `tower:type=minaret` (and a `height` if you know it).
 
 - Mosque of Ahmed Ibn Tulun [r74081](https://www.openstreetmap.org/relation/74081)
@@ -117,27 +120,27 @@ class default (a width by street class, no sidewalks, no trees, no lamps). Addin
 
 ### Streets: width, lanes and sidewalks
 
-Of 862 named primary, secondary and tertiary street pieces (360 km), 775 (308 km) have neither `width` nor `lanes`, and 795 (328 km) have no `sidewalk` tag (`both`, `left`, `right`, `no` or `separate`; a mapped `highway=footway` + `footway=sidewalk` also works). Longest without width or lanes:
+Of 1031 named primary, secondary and tertiary street pieces (528 km), 941 (460 km) have neither `width` nor `lanes`, and 949 (471 km) have no `sidewalk` tag (`both`, `left`, `right`, `no` or `separate`; a mapped `highway=footway` + `footway=sidewalk` also works). Longest without width or lanes:
 
 | Street | Km | An OSM way of it |
 | --- | ---: | --- |
+| Teraa Al Maryotia Street (شارع ترعه المريوطية) | 16.3 | [w174482632](https://www.openstreetmap.org/way/174482632) |
+| Gamal Al Din Al Bana Street (شارع جمال الدين البنا) | 10.8 | [w51996684](https://www.openstreetmap.org/way/51996684) |
 | Port Said Street (شارع بورسعيد) | 10.5 | [w24943211](https://www.openstreetmap.org/way/24943211) |
 | Ramsis Street (شارع رمسيس) | 9.9 | [w11138522](https://www.openstreetmap.org/way/11138522) |
+| Al Ahram Street (شارع الاهرام) | 9.8 | [w24893834](https://www.openstreetmap.org/way/24893834) |
 | 26th July Street (شارع 26 يوليو) | 9.2 | [w11138519](https://www.openstreetmap.org/way/11138519) |
+| Al Sudan Street (شارع السودان) | 8.8 | [w25007400](https://www.openstreetmap.org/way/25007400) |
 | Kornish Al Nil Street (شارع كورنيش النيل) | 8.7 | [w24869131](https://www.openstreetmap.org/way/24869131) |
-| Al Sudan Street (شارع السودان) | 8.5 | [w25007400](https://www.openstreetmap.org/way/25007400) |
-| Al Fostat Street (شارع الفسطاط) | 5.1 | [w914701400](https://www.openstreetmap.org/way/914701400) |
-| Gamaa Al Doul Al Arabiya Street (شارع جامعه الدول العربيه) | 4.5 | [w378291712](https://www.openstreetmap.org/way/378291712) |
-| Al Geish Street (شارع الجيش) | 4.1 | [w25026232](https://www.openstreetmap.org/way/25026232) |
-| Al Gala' Street (شارع الجلاء) | 4.0 | [w29181336](https://www.openstreetmap.org/way/29181336) |
-| Magra Al Eyoun Street (شارع مجرى العيون) | 3.7 | [w49678878](https://www.openstreetmap.org/way/49678878) |
-| Gamal Abd Al Naser Axis (محور جمال عبد الناصر) | 3.7 | [w690729675](https://www.openstreetmap.org/way/690729675) |
-| Salah Salem Street (شارع صلاح سالم) | 3.7 | [w28864715](https://www.openstreetmap.org/way/28864715) |
-| Talal Mohamed Saad Allah Street (شارع طلال محمد سعد الله) | 3.6 | [w29219947](https://www.openstreetmap.org/way/29219947) |
-| Al Sharikat Street (شارع الشركات) | 3.5 | [w361257796](https://www.openstreetmap.org/way/361257796) |
-| Ahmed Helmy Street (شارع احمد حلمي) | 3.3 | [w28822171](https://www.openstreetmap.org/way/28822171) |
+| Tersa Street (شارع ترسا) | 6.8 | [w361896231](https://www.openstreetmap.org/way/361896231) |
+| Talal Mohamed Saad Allah Street (شارع طلال محمد سعد الله) | 6.8 | [w29219947](https://www.openstreetmap.org/way/29219947) |
+| Gamal Abd Al Naser Axis (محور جمال عبد الناصر) | 6.6 | [w690729675](https://www.openstreetmap.org/way/690729675) |
+| Al Mansoureya Road (طريق المنصورية) | 5.7 | [w680506126](https://www.openstreetmap.org/way/680506126) |
+| Nahya Street (شارع ناهيا) | 5.5 | [w30082312](https://www.openstreetmap.org/way/30082312) |
+| Kafr Taharmas Road (طريق كفر طهرمس) | 5.5 | [w192490609](https://www.openstreetmap.org/way/192490609) |
+| Kaabesh Road (طريق كعبيش) | 5.3 | [w46899031](https://www.openstreetmap.org/way/46899031) |
 
-Across all 19545 street pieces: 539 have a `surface`, 982 a `lit=yes`, 2782 are one way. Cobbled and paved lanes in the old city have almost no `surface` tag.
+Across all 26812 street pieces: 671 have a `surface`, 1122 a `lit=yes`, 3414 are one way. Cobbled and paved lanes in the old city have almost no `surface` tag.
 
 ### Trees, lamps, places and doors by district
 
@@ -147,26 +150,29 @@ Mapped nodes only (`natural=tree`, `highway=street_lamp`, shops and amenities, `
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Gezira | 171 | 0 | 118 | 35 | 1 |
 | Zamalek | 604 | 0 | 124 | 247 | 3 |
-| Manial and Roda Island | 551 | 0 | 0 | 138 | 8 |
+| Manial and Roda Island | 469 | 0 | 0 | 138 | 8 |
 | Downtown (Khedival Cairo) | 1295 | 26 | 0 | 260 | 2 |
 | Garden City | 679 | 15 | 0 | 78 | 0 |
 | Abdeen | 2328 | 56 | 0 | 42 | 10 |
 | Bulaq | 8255 | 55 | 81 | 38 | 5 |
-| Islamic Cairo | 20515 | 678 | 0 | 178 | 138 |
-| Sayyida Zeinab | 8683 | 20 | 0 | 94 | 20 |
-| Dokki and Agouza | 10889 | 344 | 0 | 409 | 36 |
+| Islamic Cairo | 20514 | 678 | 0 | 178 | 138 |
+| Sayyida Zeinab | 8681 | 20 | 0 | 94 | 20 |
+| Dokki and Agouza | 10770 | 344 | 0 | 409 | 36 |
 | Ramses and Azbakeya | 16961 | 132 | 37 | 186 | 14 |
-| Rest of the map | 4464 | 41 | 0 | 37 | 21 |
-| Old Cairo, Fustat and Roda's south | 9128 | 1265 | 51 | 77 | 247 |
-| Muqattam | 4071 | 0 | 0 | 13 | 0 |
+| Nazlet El-Semman | 18158 | 357 | 0 | 449 | 28 |
+| Haram and Faisal | 39638 | 0 | 33 | 349 | 0 |
+| Giza Plateau | 571 | 0 | 0 | 15 | 5 |
+| Rest of the map | 8092 | 36 | 0 | 37 | 21 |
+| Old Cairo, Fustat and Roda's south | 9127 | 1265 | 51 | 78 | 247 |
+| Muqattam | 4072 | 0 | 0 | 13 | 0 |
 | Manshiyat Nasir and the quarries | 2572 | 13 | 0 | 2 | 0 |
 | Northern Cemetery (City of the Dead) | 5196 | 119 | 0 | 17 | 0 |
-| Mohandessin | 4361 | 46 | 10 | 82 | 0 |
-| Giza, Imbaba and Omraneya | 21429 | 76 | 0 | 144 | 22 |
+| Mohandessin | 4312 | 46 | 10 | 81 | 0 |
+| Giza, Imbaba and Omraneya | 25995 | 81 | 0 | 190 | 22 |
 
 ### Places without names
 
-407 of 2077 mapped places (bank, shop, cafe, mosque, health, fast_food, ...) have no name, and 614 more have no Arabic name (`name:ar`). A few metro stations without an English name: [n13484506026](https://www.openstreetmap.org/node/13484506026), [n13484506027](https://www.openstreetmap.org/node/13484506027), [n13484506028](https://www.openstreetmap.org/node/13484506028).
+699 of 2936 mapped places (bank, fuel, shop, cafe, mosque, health, ...) have no name, and 733 more have no Arabic name (`name:ar`). A few metro stations without an English name: [n13481565297](https://www.openstreetmap.org/node/13481565297), [n13481579124](https://www.openstreetmap.org/node/13481579124), [n13484506020](https://www.openstreetmap.org/node/13484506020), [n13484506021](https://www.openstreetmap.org/node/13484506021), [n13484506022](https://www.openstreetmap.org/node/13484506022), [n13484506023](https://www.openstreetmap.org/node/13484506023), [n13484506024](https://www.openstreetmap.org/node/13484506024), [n13484506025](https://www.openstreetmap.org/node/13484506025), [n13484506026](https://www.openstreetmap.org/node/13484506026), [n13484506027](https://www.openstreetmap.org/node/13484506027), [n13484506028](https://www.openstreetmap.org/node/13484506028).
 
 ## Tagging slips
 

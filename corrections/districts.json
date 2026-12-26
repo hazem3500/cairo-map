@@ -609,6 +609,162 @@
       "rows": 2
     },
     {
+      "id": "nazlet",
+      "name": "Nazlet El-Semman",
+      "ar": "نزلة السمان",
+      "style": "plaster",
+      "era": "Late 20th century: a village at the foot of the plateau, now streets of small hotels, shops and houses facing the pyramids",
+      "about": "The Al-Haram (Pyramids) district is one of Giza's nine districts, close-packed at the plateau's foot.",
+      "sources": [
+        {
+          "title": "Giza",
+          "url": "https://en.wikipedia.org/wiki/Giza",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "border": {
+        "source": "osm",
+        "ways": [
+          98388930,
+          1552519043,
+          718425282,
+          725142016
+        ],
+        "note": "Four OSM neighbourhood polygons at the foot of the plateau: Nazlet Al Siman, Nazlet al Sisi, Nazelet Al Batran, Kafr Nassar"
+      },
+      "walls": [
+        "#cdbd9e",
+        "#bfae8e",
+        "#d6c8aa"
+      ],
+      "roof": "#8f8672",
+      "material": "brick",
+      "roofs": {
+        "flat": 1
+      },
+      "height": [
+        9,
+        18
+      ],
+      "fill": 1,
+      "rows": 2,
+      "tight": true
+    },
+    {
+      "id": "haram",
+      "name": "Haram and Faisal",
+      "ar": "الهرم وفيصل",
+      "style": "plaster",
+      "era": "Late 20th century onward: the long built-up strip of Faisal and Haram streets, mostly unplanned blocks of brick and concrete",
+      "about": "Al-Haram is one of Giza's nine districts and among the most crowded, with 659,305 people in the 2017 census.",
+      "sources": [
+        {
+          "title": "Giza",
+          "url": "https://en.wikipedia.org/wiki/Giza",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "border": {
+        "source": "osm",
+        "ways": [
+          315157294,
+          724098296,
+          727277882,
+          725149025,
+          723528490,
+          719287210,
+          725892870,
+          721534701,
+          725365596,
+          724052172,
+          723768271,
+          716707613,
+          718977442
+        ],
+        "note": "Thirteen OSM neighbourhood polygons along Faisal and Haram streets west of Giza Square"
+      },
+      "walls": [
+        "#c6b79c",
+        "#b9a98b",
+        "#d0c2a6",
+        "#a89a80"
+      ],
+      "roof": "#8f8672",
+      "material": "brick",
+      "roofs": {
+        "flat": 1
+      },
+      "height": [
+        14,
+        30
+      ],
+      "fill": 1,
+      "rows": 2,
+      "tight": true
+    },
+    {
+      "id": "plateau",
+      "name": "Giza Plateau",
+      "ar": "هضبة الجيزة",
+      "style": "plaster",
+      "era": "Bare limestone desert about 60 m above the sea, with the pyramids, the Sphinx and the old cemeteries",
+      "about": "A limestone plateau (Middle Eocene) above the Nile valley, with a steep edge to the east; it holds the Great Sphinx, the pyramids, queens' pyramids and cemeteries.",
+      "sources": [
+        {
+          "title": "Giza Plateau",
+          "url": "https://en.wikipedia.org/wiki/Giza_Plateau",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "border": {
+        "source": "hand",
+        "rings": [
+          [
+            [
+              29.9655,
+              31.118
+            ],
+            [
+              29.9655,
+              31.1385
+            ],
+            [
+              29.976,
+              31.1405
+            ],
+            [
+              29.987,
+              31.1385
+            ],
+            [
+              29.993,
+              31.133
+            ],
+            [
+              29.993,
+              31.118
+            ]
+          ]
+        ],
+        "note": "OSM has no polygon for the plateau; ringed by hand from the escarpment edge in the OSM outlines of the pyramids and Sphinx, to where the town starts"
+      },
+      "walls": [
+        "#d8c8a0",
+        "#cdbb90"
+      ],
+      "roof": "#b9a780",
+      "material": "plaster",
+      "roofs": {
+        "flat": 1
+      },
+      "height": [
+        4,
+        8
+      ],
+      "fill": 0.3,
+      "rows": 1
+    },
+    {
       "id": "other",
       "name": "Rest of the map",
       "ar": "باقي الخريطة",
