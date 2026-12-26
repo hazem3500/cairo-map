@@ -79,6 +79,10 @@ export const views = {
     // Street level: eye height 1.7 m on the street itself, looking along it (`walk`: x, z, compass heading in degrees).
     street: { walk: [152, -131, 30] }, // Talaat Harb Street toward Talaat Harb Square
     qasrnil: { walk: [21.5, -253, 70] }, // Kasr El Nil Street toward Talaat Harb Square
+    // Round 10 (the map grown outwards): Al-Azhar Park from the Northern Cemetery side, Zamalek's north end over the Nile, and Coptic Cairo from the river.
+    azhar: { from: [2750, 120, 150], target: [3500, 0, 900], agl: true },
+    zamaleknorth: { from: [-1250, 150, -2250], target: [-1750, 0, -3000], agl: true },
+    coptic: { from: [-1000, 100, 3650], target: [-560, 5, 4270], agl: true },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)

@@ -36,7 +36,7 @@ test("street level (1.4): the tiles carry what the manifest counts", () => {
         sum.lamps += tile.poles.filter(p => p.kind === "lamp" && !p.y0).length
         sum.details += tile.roads.filter(r => r.info).length
         for (const e of tile.entrances) if (e.building !== null) assert.ok(tile.buildings[e.building], "an entrance names a building of its own tile")
-        for (const p of tile.pois) assert.ok(Math.abs(p.x) < 4000 && Math.abs(p.z) < 4000)
+        for (const p of tile.pois) assert.ok(p.x > m.rect.x0 - 1000 && p.x < m.rect.x1 + 1000 && p.z > m.rect.z0 - 1000 && p.z < m.rect.z1 + 1000, "a place lies in or near the area")
     }
     assert.equal(sum.pois, s.pois)
     assert.equal(sum.entrances, s.entrances)
