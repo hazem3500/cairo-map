@@ -1,7 +1,7 @@
 # cairo-map
 
 **An open 3D map of central Cairo for the browser**, built from OpenStreetMap, Google's Open Buildings and Copernicus's elevation model: about 122,000 real building outlines, every street,
-the real ground from the Nile up the Muqattam slope, the Nile and its bridges, parks, minarets and the landmarks people know, from Mohandessin and Dokki across the river to Zamalek, Downtown, the Citadel and Al-Azhar Park, and south to Old Cairo, and the Giza pyramids on the horizon, 12 km away where they really are. Clone it and
+the real ground from the Nile up the Muqattam slope, the Nile and its bridges, parks, minarets and the landmarks people know, from Mohandessin and Dokki across the river to Zamalek, Downtown, the Citadel and Al-Azhar Park, south to Old Cairo, and west across Giza (Dokki, Giza Square, Faisal and Haram streets) up onto the plateau, where the pyramids and the Sphinx stand on the real ground, 12 km from Tahrir where they really are. Clone it and
 fly around in a minute, or load it into your own three.js scene.
 
 ![Downtown Cairo from above Tahrir Square, looking north-east toward the old city](docs/images/cairo.jpg)
@@ -118,7 +118,7 @@ The honest list of what's wrong or made up:
   for about a hundred), sidewalks are mapped on a few dozen, and most trees, lamps and doors are simply not in OSM, so a walk
   down Talaat Harb Street shows bare pavement with a few pins and signs. Nothing is invented to fill that in except the
   spacing of trees along a mapped tree row; [`docs/osm-gaps.md`](docs/osm-gaps.md#street-level) lists what to map.
-- **The area is about 9 by 9 km** around Tahrir (81 km², from Mohandessin in the west to the Muqattam edge in the east and from Zamalek's north end to Fustat in the south). The map grows ring by ring ([`ROADMAP.md`](ROADMAP.md) step 7): the pyramids, Heliopolis and Maadi aren't in it yet, and the edge tiles are cut at the box, so streets and blocks end there. The height raster saw no building for 30% of them now (14% on the first, smaller area: informal blocks and the Muqattam slope), so the share of real heights fell from 80% to 65% as the area grew; those keep their district's guess.
+- **The area is two rectangles, about 119 km².** The centre is about 9 by 9 km around Tahrir (81 km², from Dokki and Mohandessin in the west to the Muqattam edge in the east and from Zamalek's north end to Fustat in the south). A second block of about 38 km² reaches west across Giza to the plateau, so the pyramids stand on real tiles and ground ([`docs/FORMAT.md`](docs/FORMAT.md#parts): the map is a list of rectangular parts). Imbaba, Omraneya in the north and the Maadi side to the south are not in it. The map grows ring by ring ([`ROADMAP.md`](ROADMAP.md) step 7): Heliopolis and Maadi aren't in it yet, and the edge tiles are cut at the parts' edges, so streets and blocks end there. The height raster saw no building for 30% of them in the centre (informal blocks and the Muqattam slope); those keep their district's guess.
 
 [`ROADMAP.md`](ROADMAP.md) ranks what makes it more real next, and [`docs/osm-gaps.md`](docs/osm-gaps.md) lists what
 OpenStreetMap is missing here, so anyone can fix it at the source.
