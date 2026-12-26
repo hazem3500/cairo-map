@@ -64,6 +64,11 @@ export const views = {
     // The Giza pyramids, 12 km away, from the corniche at Qasr el-Nil bridge looking west-south-west, along the line to
     // Khufu's pyramid. The target is close because the controls keep the camera 5 degrees or more above the line to it.
     giza: { from: [-520, 130, 75], target: [-757, 95, 258], fov: 22 },
+    // The map grown west to the plateau: from the escarpment east of the Great Pyramid, on the real ground, looking back at the city
+    // (the Nile valley, Giza and Dokki, with Cairo's towers on the far side).
+    plateau: { from: [-9540, 30, 7330], target: [-8000, 60, 5900], fov: 55, agl: true },
+    // The Great Pyramid and Khafre's from the Nile valley side, close, on their own tiles and the real ground.
+    pyramids: { from: [-8700, 120, 7900], target: [-9900, 80, 7200], fov: 40 },
     // The Cairo Tower from the river, a little above the water: the way most photographs take it (the model in models/cairo-tower).
     tower: { from: [-900, 28, 110], target: [-1097, 92, -180], fov: 38, agl: true },
     // The Egyptian Museum from the garden in front, low, the way most photographs take it (the model in models/egyptian-museum).

@@ -49,7 +49,7 @@ test("what OSM says about a street shows in its details", () => {
     let talaat = null, places = []
     for (const t of m.tiles) {
         const tile = decodeTile(fs.readFileSync(new URL(`../data/${t.file}`, import.meta.url)))
-        talaat ??= tile.roads.find(r => r.name === "Talaat Harb Street")
+        if (t.col >= -5) talaat ??= tile.roads.find(r => r.name === "Talaat Harb Street") // downtown, not a namesake in Giza
         places.push(...tile.pois)
     }
     assert.ok(talaat && talaat.flags & 2, "Talaat Harb Street is one way")

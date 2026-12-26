@@ -75,6 +75,7 @@ export function writeData(dir, map, meta) {
     fs.mkdirSync(path.join(dir, "tiles"), { recursive: true })
     const list = []
     for (const [k, t] of [...tiles].sort(([a], [b]) => (a < b ? -1 : 1))) {
+        if (!touches(meta.parts, size, t.col, t.row)) continue // a run of street that starts in a part and ends outside it
         const bytes = encodeTile(t)
         fs.writeFileSync(path.join(dir, "tiles", `${k}.bin`), bytes)
         list.push({ id: k, col: t.col, row: t.row, file: `tiles/${k}.bin`, bytes: bytes.length, sha256: sha(bytes), buildings: t.buildings.length })
