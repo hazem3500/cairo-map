@@ -165,6 +165,35 @@
           840
         ]
       }
+    },
+    {
+      "id": "azhar",
+      "name": "Al-Azhar Mosque: the sahn with its arcades, the prayer hall, the three gates and four minarets",
+      "ar": "الجامع الأزهر",
+      "file": "models/azhar/parts.json",
+      "at": [
+        30.045734,
+        31.262676
+      ],
+      "heading": 126,
+      "replaces": [
+        "w24749059",
+        "w1312943041",
+        "w1312943042",
+        "w1312943043",
+        "w1312943044"
+      ],
+      "replacesNote": "w24749059 is the mosque's outline; w1312943041 to w1312943044 are its four mapped minaret shapes",
+      "clear": {
+        "x": [
+          -50,
+          46
+        ],
+        "z": [
+          -65,
+          70
+        ]
+      }
     }
   ],
   "far": [
