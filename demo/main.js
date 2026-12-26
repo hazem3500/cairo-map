@@ -67,6 +67,7 @@ export const views = {
     // The map grown west to the plateau: from the escarpment east of the Great Pyramid, on the real ground, looking back at the city
     // (the Nile valley, Giza and Dokki, with Cairo's towers on the far side).
     sphinx: { from: [-9395, 9, 7592], target: [-9466, 12, 7640], fov: 50, agl: true },
+    sphinxtop: { from: [-9455, 60, 7585], target: [-9466, 5, 7640], fov: 40, agl: true },
     plateau2: { from: [-9930, 25, 8250], target: [-8500, 50, 7700], fov: 55, agl: true },
     plateau3: { from: [-10100, 30, 7600], target: [-8000, 60, 6200], fov: 55, agl: true },
     plateau: { from: [-9540, 30, 7330], target: [-8000, 60, 5900], fov: 55, agl: true },

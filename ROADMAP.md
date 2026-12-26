@@ -240,9 +240,9 @@ ignore the parts and draw the Giza tiles on the first part's ground, edge-clampe
 | | Before | After |
 | --- | ---: | ---: |
 | Area | 81 km² | 119 km² |
-| Buildings | 131,226 | 206,276 |
-| Real outlines | 122,152 (93.1%) | 188,460 (91.4%) |
-| Real heights | 85,609 (65.2%) | 162,544 (78.8%) |
+| Buildings | 131,226 | 206,274 |
+| Real outlines | 122,152 (93.1%) | 188,458 (91.4%) |
+| Real heights | 85,609 (65.2%) | 162,542 (78.8%) |
 | Tiles | 100 | 145 |
 | Tile data | 8.74 MB | 13.13 MB |
 | Ground | 0.72 MB | 0.72 MB, and 1.14 MB for the Giza part, loaded only near it |

@@ -66,7 +66,8 @@ export function buildModel(spec, opts = {}) {
             uv.set(p.soup.uv, ou)
             for (let i = 0; i < p.soup.pos.length; i += 3) {
                 // Darker toward the floor, a touch lighter on upward faces: a cheap stand-in for dirt and light.
-                const dirt = 1 - 0.18 * Math.max(0, 1 - p.soup.pos[i + 1] / 6), up = 1 + 0.05 * p.soup.nor[i + 1]
+                const dirt = 1 - 0.18 * Math.min(1, Math.max(0, 1 - p.soup.pos[i + 1] / 6)), up = 1 + 0.05 * p.soup.nor[i + 1]
+                // (a part standing below the floor, on lower ground, is as dirty as the floor at worst: the sum used to go negative, and black)
                 col[o + i] = Math.min(1, base.r * tint * dirt * up)
                 col[o + i + 1] = Math.min(1, base.g * tint * dirt * up)
                 col[o + i + 2] = Math.min(1, base.b * tint * dirt * up)
