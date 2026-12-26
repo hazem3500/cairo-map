@@ -95,6 +95,9 @@ export const views = {
     azharmosque: { from: [2718, 22, -12], target: [2604, 24, -137], fov: 50, agl: true },
     // Bab Zuweila and its twin minarets from above the street to the south, the way the photographs show the gate (the model in models/bab-zuweila).
     zuweila: { from: [2119, 22, 221], target: [2127, 15, 179], fov: 46, agl: true },
+    // Qasr el-Nil Bridge from above its east end, looking west along the deck, and its east lions and pylons close (the model in models/qasr-el-nil).
+    qasrbridge: { from: [-388, 24, 37], target: [-417, 12, 64], fov: 52, agl: true },
+    lions: { from: [-403, 14.5, 54.5], target: [-414, 16, 64], fov: 45, agl: true },
     zamaleknorth: { from: [-1060, 185, -230], target: [-1500, 0, -2400], fov: 60 },
     coptic: { from: [-600, 24, 4335], target: [-545, 8, 4240], agl: true },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most

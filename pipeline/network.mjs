@@ -80,6 +80,8 @@ export function buildRoads(osm, ctx) {
             const road = { cls: spec[0], half, flags: (deck ? 1 : 0) | (way ? 2 : 0), deck, pts: way < 0 ? pts.slice().reverse() : pts, osm: ref(e), ...(info ? { info } : {}), ...names(t) }
             roads.push(road)
             if (!deck) grid.stroke(pts, half + (half < 5 ? 0.5 : 1.5), Bit.road)
+            // A model that replaces a bridge brings its own lamps and piers (models.json, `replaces`); the deck ribbon stays as its road.
+            else if (ctx.corr?.features.get(road.osm)?.hide === "yes") ctx.corr.used.add(road.osm)
             else addBridgeFurniture(road, overWater, poles)
         }
     }

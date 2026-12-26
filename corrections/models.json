@@ -219,6 +219,23 @@
           4
         ]
       }
+    },
+    {
+      "id": "qasr-el-nil",
+      "name": "Qasr el-Nil Bridge: its seven spans, rails and lamps, the four pylons and the four bronze lions",
+      "ar": "كوبري قصر النيل",
+      "file": "models/qasr-el-nil/parts.json",
+      "at": [
+        30.043886,
+        31.231487
+      ],
+      "heading": 263,
+      "replaces": [
+        "w671616073",
+        "w688630289",
+        "w671616075"
+      ],
+      "replacesNote": "the three OpenStreetMap bridge ways: the model brings the lamps and piers the build would otherwise add along them; the road ribbon itself stays, and the model's deck is built to sit under it"
     }
   ],
   "far": [
