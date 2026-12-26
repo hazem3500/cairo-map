@@ -68,7 +68,7 @@ test("the built map's ground is pinned to the manifest and puts the Citadel well
     const m = JSON.parse(fs.readFileSync(new URL("../data/manifest.json", import.meta.url)))
     const bytes = fs.readFileSync(new URL(`../data/${m.ground.file}`, import.meta.url))
     assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), m.ground.sha256)
-    assert.match(m.format, /^cairo-map\/1\.3$/)
+    assert.match(m.format, /^cairo-map\/1\.4$/)
     const g = decodeGround(new Uint8Array(bytes))
     const citadel = m.landmarks.find(l => l.id === "citadel")
     assert.ok(Math.abs(g.sample(0, 0)) < 1, "Tahrir is the zero")

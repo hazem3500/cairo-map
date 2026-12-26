@@ -90,6 +90,58 @@ small way with `man_made=tower` + `tower:type=minaret` (and a `height` if you kn
 - Mosque of Malika Safiya [w34319428](https://www.openstreetmap.org/way/34319428)
 - Khanqah of Shaykhu [w97172148](https://www.openstreetmap.org/way/97172148)
 
+## Street level
+
+A street-level view reads what each street, tree, lamp and shop is from OSM tags. Where they are missing the map draws the
+class default (a width by street class, no sidewalks, no trees, no lamps). Adding them from a survey or your own knowledge
+(never from Google or other maps) is what makes a street look like itself.
+
+### Streets: width, lanes and sidewalks
+
+Of 416 named primary, secondary and tertiary street pieces (156 km), 369 (137 km) have neither `width` nor `lanes`, and 369 (135 km) have no `sidewalk` tag (`both`, `left`, `right`, `no` or `separate`; a mapped `highway=footway` + `footway=sidewalk` also works). Longest without width or lanes:
+
+| Street | Km | An OSM way of it |
+| --- | ---: | --- |
+| Port Said Street (شارع بورسعيد) | 9.5 | [w24943211](https://www.openstreetmap.org/way/24943211) |
+| Kornish Al Nil Street (شارع كورنيش النيل) | 7.0 | [w29183957](https://www.openstreetmap.org/way/29183957) |
+| Ramsis Street (شارع رمسيس) | 6.8 | [w28848135](https://www.openstreetmap.org/way/28848135) |
+| 26th July Street (شارع 26 يوليو) | 5.7 | [w11138519](https://www.openstreetmap.org/way/11138519) |
+| Al Geish Street (شارع الجيش) | 4.1 | [w25026232](https://www.openstreetmap.org/way/25026232) |
+| Al Gala' Street (شارع الجلاء) | 4.0 | [w29181336](https://www.openstreetmap.org/way/29181336) |
+| Al Sabteya Street (شارع السبتيه) | 3.2 | [w28844998](https://www.openstreetmap.org/way/28844998) |
+| El Gabalaya Street (شارع الجبلايه) | 3.0 | [w223013241](https://www.openstreetmap.org/way/223013241) |
+| Al Sharikat Street (شارع الشركات) | 2.8 | [w361257796](https://www.openstreetmap.org/way/361257796) |
+| Al Dokki Street (شارع الدقى) | 2.2 | [w28970741](https://www.openstreetmap.org/way/28970741) |
+| Shann Street (شارع شنن) | 2.2 | [w350936925](https://www.openstreetmap.org/way/350936925) |
+| Al Tahrir Street (شارع التحرير) | 2.1 | [w24749289](https://www.openstreetmap.org/way/24749289) |
+| Al Gemhoureya Street (شارع الجمهوريه) | 2.1 | [w28718825](https://www.openstreetmap.org/way/28718825) |
+| Ahmed Helmy Street (شارع احمد حلمي) | 2.1 | [w28822171](https://www.openstreetmap.org/way/28822171) |
+| Al Qalaah Street (شارع القلعه) | 2.0 | [w25049195](https://www.openstreetmap.org/way/25049195) |
+
+Across all 8082 street pieces: 338 have a `surface`, 464 a `lit=yes`, 1150 are one way. Cobbled and paved lanes in the old city have almost no `surface` tag.
+
+### Trees, lamps, places and doors by district
+
+Mapped nodes only (`natural=tree`, `highway=street_lamp`, shops and amenities, `entrance=*`). A real street has far more.
+
+| District | Buildings | Trees | Street lamps | Places | Entrances |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gezira | 371 | 462 | 109 | 35 | 1 |
+| Zamalek | 1204 | 203 | 85 | 235 | 3 |
+| Manial and Roda Island | 767 | 0 | 0 | 45 | 3 |
+| Downtown (Khedival Cairo) | 1295 | 26 | 0 | 260 | 2 |
+| Garden City | 679 | 15 | 0 | 78 | 0 |
+| Abdeen | 2328 | 56 | 0 | 42 | 10 |
+| Bulaq | 5707 | 10 | 49 | 29 | 5 |
+| Islamic Cairo | 11333 | 492 | 0 | 156 | 65 |
+| Sayyida Zeinab | 7329 | 0 | 0 | 78 | 5 |
+| Dokki and Agouza | 4142 | 169 | 0 | 151 | 1 |
+| Ramses and Azbakeya | 11720 | 97 | 37 | 173 | 12 |
+
+### Places without names
+
+263 of 1282 mapped places (bank, cafe, shop, church, mosque, restaurant, ...) have no name, and 460 more have no Arabic name (`name:ar`). A few metro stations without an English name: none.
+
 ## Tagging slips
 
 `min_height` at or above `height` (the map reads the height as the part's own):

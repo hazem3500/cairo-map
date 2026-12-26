@@ -53,7 +53,7 @@ test("district roofs are only for small untagged buildings and follow the distri
 })
 
 test("the manifest describes every district: its border source, its era, a palette and what it was read from", () => {
-    assert.equal(manifest.format, "cairo-map/1.3")
+    assert.equal(manifest.format, "cairo-map/1.4")
     for (const d of manifest.districts) {
         assert.ok(["osm", "hand", "none"].includes(d.border.source), d.id)
         assert.ok(d.era && d.about && d.walls.length && /^#[0-9a-f]{6}$/.test(d.roof), d.id)
