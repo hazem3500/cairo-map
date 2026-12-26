@@ -184,3 +184,15 @@ export function applyPlateaus(heights, { cols, rows, cell, x0, z0 }, plateaus) {
         return { id: p.id, nodes: near.length, inside: inside.length, level, raised, lowered }
     })
 }
+
+/**
+ * A piece of a ground grid as a ground of its own: the nodes that cover `rect` (map metres), on the same lattice, so where two
+ * pieces overlap their nodes are the same numbers and the seam cannot show.
+ */
+export function sliceGround(g, rect) {
+    const e = 1e-6, i0 = Math.max(0, Math.floor((rect.x0 - g.x0) / g.cell + e)), i1 = Math.min(g.cols - 1, Math.ceil((rect.x1 - g.x0) / g.cell - e))
+    const j0 = Math.max(0, Math.floor((rect.z0 - g.z0) / g.cell + e)), j1 = Math.min(g.rows - 1, Math.ceil((rect.z1 - g.z0) / g.cell - e))
+    const cols = i1 - i0 + 1, rows = j1 - j0 + 1, heights = new Float32Array(cols * rows)
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) heights[j * cols + i] = g.heights[(j0 + j) * g.cols + i0 + i]
+    return { cols, rows, cell: g.cell, x0: g.x0 + i0 * g.cell, z0: g.z0 + j0 * g.cell, waterLevel: g.waterLevel, bankLevel: g.bankLevel, heights }
+}

@@ -9,7 +9,7 @@ import { buildModel } from "./model.js"
 export { hazeAt } from "./haze.js"
 
 /** Swaps the scene fog in a material for this haze (a uniform pair per material; the sky colour is in output colour space). */
-function hazed(mat, haze, { range = 16000, max = 0.7 } = {}) {
+export function hazed(mat, haze, { range = 16000, max = 0.7 } = {}) {
     mat.fog = false
     mat.onBeforeCompile = shader => {
         const c = haze.getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace)

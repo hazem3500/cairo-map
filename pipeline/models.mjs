@@ -42,7 +42,7 @@ export function buildModels(models, { root, dir, project, groundData }) {
         console.log(`Model ${m.id}: ${check.parts} parts, ${check.triangles} triangles (budget ${check.budget}), no gaps, cuts or floating parts; stands ${at.y.toFixed(1)} m above Tahrir`)
         out.push({
             id: m.id, name: m.name, ar: m.ar, file: `models/${m.id}.json`, bytes: bytes.length, sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
-            x: +at.x.toFixed(2), z: +at.z.toFixed(2), heading: m.heading, triangles: check.triangles, replaces: m.replaces ?? [],
+            x: +at.x.toFixed(2), z: +at.z.toFixed(2), heading: m.heading, triangles: check.triangles, replaces: m.replaces ?? [], ...(m.part ? { part: m.part } : {}),
             licence: "ODbL-1.0", sources: path.posix.join(path.posix.dirname(m.file), "SOURCES.md"),
         })
     }
@@ -53,8 +53,8 @@ export function buildModels(models, { root, dir, project, groundData }) {
  * Far landmarks (corrections/models.json `far`): models outside the tiles that stand on a plain patch of ground of their
  * own, `above` Tahrir by a stated number of metres. Checked on flat ground like any model; they replace nothing.
  */
-export function buildFar(far, { root, dir, project }) {
-    const out = []
+export function buildFar(far, { root, dir, project, groundData, floorY = -20 }) {
+    const out = [], ground = groundData && new Ground(groundData)
     for (const m of far) {
         const spec = JSON.parse(fs.readFileSync(path.join(root, m.file), "utf8"))
         const check = checkModel(spec, buildGeometry(spec))
@@ -63,12 +63,15 @@ export function buildFar(far, { root, dir, project }) {
             process.exit(1)
         }
         const bytes = Buffer.from(JSON.stringify(spec)), [x, z] = project(...m.at)
+        // `above: "ground"` reads the height from the ground layer there (the plateau's, from the DEM), and `plateau.drop: "floor"` drops the rock down to the valley floor.
+        const above = m.above === "ground" ? +ground.sample(x, z).toFixed(1) : m.above
+        const plateau = m.plateau && { ...m.plateau, drop: m.plateau.drop === "floor" ? +(above - floorY + 0.05).toFixed(2) : m.plateau.drop }
         fs.mkdirSync(path.join(dir, "models"), { recursive: true })
-        fs.writeFileSync(path.join(dir, "models", `${m.id}.json`), bytes)
-        console.log(`Far landmark ${m.id}: ${check.parts} parts, ${check.triangles} triangles (budget ${check.budget}); ${(Math.hypot(x, z) / 1000).toFixed(2)} km from Tahrir, ${m.above} m above it`)
+        fs.writeFileSync(path.join(dir, "models", `far-${m.id}.json`), bytes)
+        console.log(`Far landmark ${m.id}: ${check.parts} parts, ${check.triangles} triangles (budget ${check.budget}); ${(Math.hypot(x, z) / 1000).toFixed(2)} km from Tahrir, ${above} m above it`)
         out.push({
-            id: m.id, name: m.name, ar: m.ar, file: `models/${m.id}.json`, bytes: bytes.length, sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
-            x: +x.toFixed(2), y: m.above, z: +z.toFixed(2), heading: m.heading, triangles: check.triangles, plateau: m.plateau, haze: m.haze,
+            id: m.id, name: m.name, ar: m.ar, file: `models/far-${m.id}.json`, bytes: bytes.length, sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
+            x: +x.toFixed(2), y: above, z: +z.toFixed(2), heading: m.heading, triangles: check.triangles, plateau, haze: m.haze, ...(m.replacedBy ? { replacedBy: m.replacedBy } : {}),
             licence: "ODbL-1.0", sources: path.posix.join(path.posix.dirname(m.file), "SOURCES.md"),
         })
     }

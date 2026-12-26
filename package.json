@@ -16,7 +16,7 @@
     "fetch": "node pipeline/fetch.mjs && node pipeline/fetch-open-buildings.mjs && node pipeline/fetch-heights.mjs && node pipeline/fetch-ground.mjs",
     "build": "node pipeline/build.mjs",
     "map": "npm run fetch && node pipeline/build.mjs",
-    "check-model": "node tools/check-model.mjs models/citadel/parts.json && node tools/check-model.mjs models/giza/parts.json && node tools/check-model.mjs models/cairo-tower/parts.json && node tools/check-model.mjs models/egyptian-museum/parts.json && node tools/check-model.mjs models/sultan-hassan/parts.json",
+    "check-model": "node tools/check-model.mjs models/citadel/parts.json && node tools/check-model.mjs models/giza/parts.json && node tools/check-model.mjs models/giza/far.json && node tools/check-model.mjs models/cairo-tower/parts.json && node tools/check-model.mjs models/egyptian-museum/parts.json && node tools/check-model.mjs models/sultan-hassan/parts.json",
     "geojson": "node pipeline/geojson.mjs",
     "test": "node --test test/*.test.js",
     "demo": "node demo/serve.mjs"

@@ -301,3 +301,14 @@ export function buildBase(base, manifest, opts = {}) {
     add(m.geometry(), "base")
     return group
 }
+
+/** The ground of a part that loads on its own (docs/FORMAT.md, "Parts"): the same ground mesh as the base's, for that file's grid. */
+export function buildGroundPart(G, opts = {}) {
+    const mesh = new THREE.Mesh(groundMesh(G, opts.palette ?? defaultPalette), surfaceMaterial())
+    mesh.name = "ground"
+    mesh.receiveShadow = true
+    const group = new THREE.Group()
+    group.name = "ground part"
+    group.add(mesh)
+    return group
+}

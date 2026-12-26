@@ -29,7 +29,7 @@ const BUCKET = "https://copernicus-dem-30m.s3.amazonaws.com"
 // 1 degree squares, north one first: 30 to 31 N and 29 to 30 N, both 31 to 32 E. Together they cover the area and its margin.
 const SQUARES = ["Copernicus_DSM_COG_10_N30_00_E031_00_DEM", "Copernicus_DSM_COG_10_N29_00_E031_00_DEM"]
 const urlOf = sq => `${BUCKET}/${sq}/${sq}.tif`
-const MARGIN = 0.012 // degrees (about 1.3 km) around the bbox, so the smoothing has data beyond the edge
+const MARGIN = 0.05 // degrees (about 5.5 km) around the bbox: the smoothing needs data beyond the edge, and the Giza part carries 5 km of desert beyond its west and south edges
 const sha = buf => crypto.createHash("sha256").update(buf).digest("hex")
 const file = path.join(cache, "dsm.bin")
 

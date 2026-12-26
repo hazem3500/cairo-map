@@ -35,17 +35,40 @@ export function decodeGround(bytes) {
 export class Ground {
     constructor({ cols, rows, cell, x0, z0, waterLevel, bankLevel, heights }) {
         Object.assign(this, { cols, rows, cell, x0, z0, waterLevel, bankLevel, heights })
+        this.parts = [] // more grids of the same lattice, for parts of the map that load later (see attach)
     }
-    /** The ground's height at (x, z); outside the grid, its nearest edge. */
+    /** Adds the ground of another part of the map (its own file); points it covers are read from it, the rest as before. */
+    attach(part) {
+        this.parts.push(part)
+    }
+    /** The ground's height at (x, z); outside this grid, the attached part that is nearest, and outside all of them the nearest edge. */
     sample(x, z) {
-        const { cols, rows, cell, heights } = this
-        const fx = Math.min(cols - 1, Math.max(0, (x - this.x0) / cell)), fz = Math.min(rows - 1, Math.max(0, (z - this.z0) / cell))
-        const i = Math.min(cols - 2, Math.floor(fx)), j = Math.min(rows - 2, Math.floor(fz))
-        const tx = fx - i, tz = fz - j, k = j * cols + i
-        return (heights[k] * (1 - tx) + heights[k + 1] * tx) * (1 - tz) + (heights[k + cols] * (1 - tx) + heights[k + cols + 1] * tx) * tz
+        if (this.parts.length && gap(this, x, z) > 0) {
+            let best = this, d = Infinity
+            for (const g of this.parts) {
+                const dg = gap(g, x, z)
+                if (dg < d) [best, d] = [g, dg]
+            }
+            if (best !== this) return own(best, x, z)
+        }
+        return own(this, x, z)
     }
     /** What a bridge deck rests on at (x, z): the ground, but never lower than the river's banks. */
     deck(x, z) {
         return Math.max(this.sample(x, z), this.bankLevel)
     }
+}
+
+/** How far (x, z) is from the grid's rectangle (0 inside it). */
+function gap(g, x, z) {
+    return Math.hypot(Math.max(g.x0 - x, 0, x - (g.x0 + (g.cols - 1) * g.cell)), Math.max(g.z0 - z, 0, z - (g.z0 + (g.rows - 1) * g.cell)))
+}
+
+/** Bilinear height of one grid; outside it, its nearest edge. */
+function own(g, x, z) {
+    const { cols, rows, cell, heights } = g
+    const fx = Math.min(cols - 1, Math.max(0, (x - g.x0) / cell)), fz = Math.min(rows - 1, Math.max(0, (z - g.z0) / cell))
+    const i = Math.min(cols - 2, Math.floor(fx)), j = Math.min(rows - 2, Math.floor(fz))
+    const tx = fx - i, tz = fz - j, k = j * cols + i
+    return (heights[k] * (1 - tx) + heights[k + 1] * tx) * (1 - tz) + (heights[k + cols] * (1 - tx) + heights[k + cols + 1] * tx) * tz
 }

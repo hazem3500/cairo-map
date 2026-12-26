@@ -11,13 +11,13 @@
 
 import * as THREE from "three"
 import { decodeTile } from "./format.js"
-import { buildBase, buildTile, defaultPalette } from "./tile.js"
+import { buildBase, buildGroundPart, buildTile, defaultPalette } from "./tile.js"
 import { decodeGround } from "./ground.js"
 import { buildModel } from "./model.js"
-import { buildFarLandmarks } from "./far.js"
+import { buildFarLandmarks, hazed } from "./far.js"
 
 export { decodeTile, encodeTile, FORMAT, PoiKind, Surface } from "./format.js"
-export { buildTile, buildBase, defaultPalette } from "./tile.js"
+export { buildTile, buildBase, buildGroundPart, defaultPalette } from "./tile.js"
 export { buildModel } from "./model.js"
 export { buildFarLandmarks } from "./far.js"
 export { hazeAt } from "./haze.js"
@@ -50,7 +50,7 @@ export class CairoMap extends THREE.Group {
             map.opts.ground = map.ground
         }
         map.add(buildBase(base, manifest, map.opts))
-        if (opts.models !== false) await map.#loadModels(f)
+        if (opts.models !== false) await map.#loadModels(f, m => !m.part)
         if (opts.far !== false) await map.#loadFar(f)
         return map
     }
@@ -64,6 +64,8 @@ export class CairoMap extends THREE.Group {
         this.tiles = new Map() // key -> { state, group, data }
         this.landmarks = manifest.landmarks
         this.models = new Map() // id -> THREE.Group
+        // Parts after the first (docs/FORMAT.md, "Parts") bring their own ground file and their models; they load when the camera comes near.
+        this.parts = new Map((manifest.parts ?? []).slice(1).map(p => [p.id, { ...p, ground: manifest.ground?.parts?.find(g => g.id === p.id), promise: null }]))
     }
 
     /** Loads tiles near the camera and drops far ones. Cheap to call every frame. */
@@ -73,6 +75,16 @@ export class CairoMap extends THREE.Group {
         const p = this.worldToLocal(world.clone())
         // Look a little ahead of the camera, and further when it flies high.
         const reach = this.opts.radius + Math.max(0, p.y) * 1.5
+        for (const part of this.parts.values()) {
+            const { x0, z0, x1, z1 } = part.rect
+            if (!part.promise && Math.hypot(Math.max(x0 - p.x, 0, p.x - x1), Math.max(z0 - p.z, 0, p.z - z1)) < reach) this.#loadPart(part)
+            // A far landmark and the model that replaces it: the far one (on its made-up plateau) shows until tiles near it could be loaded.
+            for (const s of part.swaps ?? []) {
+                const near = Math.hypot(s.x - p.x, s.z - p.z) - s.slack < reach
+                s.model.visible = near
+                if (s.far) s.far.visible = !near
+            }
+        }
         // Which way it looks (on the ground): tiles behind the camera are kept to 60% of the reach, the ones in front to all of it.
         const ahead = this.worldToLocal(world.clone().add(camera.getWorldDirection(new THREE.Vector3())))
         let fx = ahead.x - p.x, fz = ahead.z - p.z
@@ -97,13 +109,46 @@ export class CairoMap extends THREE.Group {
     /** Resolves when every tile within reach of the camera has loaded. */
     async ready(camera) {
         this.update(camera)
-        await Promise.all([...this.tiles.values()].map(t => t.promise))
+        await Promise.all([...this.tiles.values()].map(t => t.promise).concat([...this.parts.values()].map(p => p.promise)))
+    }
+
+    /** The part of the map (other than the first) that holds a tile, or null. */
+    #partOf(t) {
+        const cx = (t.col + 0.5) * this.manifest.tileSize, cz = (t.row + 0.5) * this.manifest.tileSize
+        for (const p of this.parts.values()) if (cx >= p.rect.x0 && cx <= p.rect.x1 && cz >= p.rect.z0 && cz <= p.rect.z1) return p
+        return null
+    }
+
+    /** Loads a part's ground and models once; shows its ground, and hides the far landmarks its models stand in for. */
+    #loadPart(part) {
+        const f = this.opts.fetch ?? fetch
+        part.promise ??= (async () => {
+            try {
+                if (this.ground && part.ground) {
+                    const g = decodeGround(new Uint8Array(await (await f(new URL(part.ground.file, this.url))).arrayBuffer()))
+                    this.ground.attach(g)
+                    this.add(buildGroundPart(g, this.opts))
+                }
+                if (this.opts.models !== false) await this.#loadModels(f, m => m.part === part.id)
+                part.swaps = (this.manifest.models ?? []).filter(m => m.part === part.id && this.models.has(m.id)).map(m => {
+                    const l = (this.manifest.far ?? []).find(l => l.replacedBy === m.id)
+                    const model = this.models.get(m.id), sky = new THREE.Color(this.opts.haze ?? 0xe9d9bd)
+                    // The model fades into the sky like the far landmark it stands in for, so the swap does not show.
+                    if (l?.haze) model.traverse(o => o.isMesh && hazed(o.material, sky, l.haze))
+                    return { model, x: m.x, z: m.z, far: this.far?.group.getObjectByName(`far ${l?.id}`), slack: (l?.plateau?.radius ?? 0) + 300 }
+                })
+            } catch (err) {
+                console.warn(`cairo-map: part ${part.id} failed`, err)
+                part.promise = null
+            }
+        })()
+        return part.promise
     }
 
     /** The hand-built models in manifest.models, each standing on the ground at its own place. */
-    async #loadModels(f) {
+    async #loadModels(f, which = () => true) {
         const G = this.ground
-        await Promise.all((this.manifest.models ?? []).map(async m => {
+        await Promise.all((this.manifest.models ?? []).filter(which).map(async m => {
             const spec = await (await f(new URL(m.file, this.url))).json()
             const yaw = ((180 - m.heading) * Math.PI) / 180, y = G ? G.sample(m.x, m.z) : 0
             const terrain = (lx, lz) => (G ? G.sample(m.x + lx * Math.cos(yaw) + lz * Math.sin(yaw), m.z - lx * Math.sin(yaw) + lz * Math.cos(yaw)) - y : 0)
@@ -129,7 +174,9 @@ export class CairoMap extends THREE.Group {
         this.tiles.set(key, entry)
         entry.promise = (async () => {
             try {
-                const res = await (this.opts.fetch ?? fetch)(new URL(t.file, this.url))
+                // A tile in a part that loads on its own waits for the part's ground, so it never stands on ground that is not there yet.
+                const part = this.#partOf(t)
+                const [res] = await Promise.all([(this.opts.fetch ?? fetch)(new URL(t.file, this.url)), part && this.#loadPart(part)])
                 entry.data = decodeTile(new Uint8Array(await res.arrayBuffer()))
                 if (this.tiles.get(key) !== entry) return
                 entry.group = buildTile(entry.data, this.manifest, this.opts)

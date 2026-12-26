@@ -27,7 +27,9 @@
         "west": 31.118,
         "north": 30.014,
         "east": 31.19
-      }
+      },
+      "apron": { "west": 5000, "south": 5000, "north": 300 },
+      "apronNote": "metres of bare ground the part's ground file carries beyond its outer edges (the desert west and south of the plateau), so the map does not end in a cliff; no tiles are built there"
     }
   ],
   "origin": {

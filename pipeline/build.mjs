@@ -23,7 +23,7 @@ import { gaps } from "./buildings.mjs"
 import { applyHeights, readGrid } from "./heights.mjs"
 import { utm } from "./utm.mjs"
 import { checkHeights, writeHeightCheck } from "./height-check.mjs"
-import { buildGround, readDsm } from "./ground.mjs"
+import { buildGround, readDsm, CELL } from "./ground.mjs"
 import { buildEntrances, buildLamps, buildMarks, buildPois, buildTrees } from "./street.mjs"
 import { buildFar, buildModels, clearRing } from "./models.mjs"
 
@@ -53,6 +53,12 @@ const { project, unproject, kx, kz } = projection(area.origin)
 const [x0, z1] = project(area.bbox.south, area.bbox.west)
 const [x1, z0] = project(area.bbox.north, area.bbox.east)
 const rect = { x0: +x0.toFixed(1), z0: +z0.toFixed(1), x1: +x1.toFixed(1), z1: +z1.toFixed(1) }
+// The parts (rectangles in map metres) are the real shape of the map; `rect` is the box that holds them all.
+const rectOf = b => {
+    const [x0, z1] = project(b.south, b.west), [x1, z0] = project(b.north, b.east)
+    return { x0: +x0.toFixed(1), z0: +z0.toFixed(1), x1: +x1.toFixed(1), z1: +z1.toFixed(1) }
+}
+const parts = (area.parts ?? [{ id: "all", name: area.name, bbox: area.bbox }]).map(p => ({ id: p.id, name: p.name, ...rectOf(p.bbox), apron: { west: 0, east: 0, north: 0, south: 0, ...p.apron } }))
 const corr = loadCorrections(path.join(root, "corrections"))
 
 // Districts: real borders (pipeline/districts.mjs).
@@ -98,7 +104,10 @@ for (const d of districts) {
     const mine = buildings.filter(b => b.district === d.index)
     console.log(`District ${d.id}: ${d.border.source === "none" ? "no border (the rest)" : `border from ${d.border.source === "osm" ? `${d.parts.length} OSM polygons` : "a hand-drawn ring"}`}, ${mine.length} buildings (${mine.filter(b => b.outline === "filler").length} invented)`)
 }
-const ground = buildGround(readDsm(root, JSON.parse(fs.readFileSync(path.join(here, "ground.lock.json"), "utf8"))), { rect, unproject, river: water.filter(w => !w.osm).map(w => w.pts), origin: project(area.origin.lat, area.origin.lon), plateaus: corr.plateaus.map(p => ({ ...p, ring: p.ring.map(q => project(...q)) })) })
+// One ground over every part and its apron, on the lattice of the first part, so each part's file is a piece of the same grid.
+const reach = { x0: Math.min(...parts.map(p => p.x0 - p.apron.west)), z0: Math.min(...parts.map(p => p.z0 - p.apron.north)), x1: Math.max(...parts.map(p => p.x1 + p.apron.east)), z1: Math.max(...parts.map(p => p.z1 + p.apron.south)) }
+const groundRect = { ...reach, x0: parts[0].x0 - CELL * Math.ceil((parts[0].x0 - reach.x0) / CELL), z0: parts[0].z0 - CELL * Math.ceil((parts[0].z0 - reach.z0) / CELL) }
+const ground = buildGround(readDsm(root, JSON.parse(fs.readFileSync(path.join(here, "ground.lock.json"), "utf8"))), { rect: groundRect, unproject, river: water.filter(w => !w.osm).map(w => w.pts), origin: project(area.origin.lat, area.origin.lon), plateaus: corr.plateaus.map(p => ({ ...p, ring: p.ring.map(q => project(...q)) })) })
 ground.waterLevel = Math.round(ground.waterLevel * 100) / 100
 ground.bankLevel = Math.round(ground.bankLevel * 100) / 100
 const gs = ground.stats
@@ -108,10 +117,10 @@ console.log(`Ground: ${gs.min.toFixed(1)} to ${gs.max.toFixed(1)} m around Tahri
 if (gaps.slips.length) console.warn(`  ${gaps.slips.length} OSM buildings have min_height at or above height; read as the part's own height (listed in docs/osm-gaps.md)`)
 for (const id of corr.features.keys()) if (!corr.used.has(id)) console.warn(`  correction for ${id} matched nothing in this area`)
 const models = buildModels(corr.models, { root, dir: path.join(root, "data"), project: (lat, lon) => project(lat, lon), groundData: ground })
-const far = buildFar(corr.far, { root, dir: path.join(root, "data"), project: (lat, lon) => project(lat, lon) })
+const far = buildFar(corr.far, { root, dir: path.join(root, "data"), project: (lat, lon) => project(lat, lon), groundData: ground, floorY: corr.farGround.y })
 const map = { buildings, roads: net.roads, areas, water, banks, poles, pois, marks, entrances, landmarks: places.landmarks }
 writeHeightCheck(path.join(root, "docs", "height-check.md"), check, area.osmDate, real)
-const { manifest, stats } = writeData(path.join(root, "data"), map, { street, area, rect, kx, kz, districts, heightCheck: check.stats, ground, models, far, farGround: corr.farGround, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
+const { manifest, stats } = writeData(path.join(root, "data"), map, { street, area, rect, parts, kx, kz, districts, heightCheck: check.stats, ground, models, far, farGround: corr.farGround, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
 updateReadme(path.join(root, "README.md"), stats, area.osmDate)
 writeGaps(path.join(root, "docs", "osm-gaps.md"), map, { ...ctx.gaps, ...gaps, districts, districtAt, date: area.osmDate })
 

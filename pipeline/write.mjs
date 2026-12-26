@@ -7,6 +7,7 @@ import path from "node:path"
 import { centroid } from "./geo.mjs"
 import { encodeTile, FORMAT, OutlineSource, HeightSource } from "../loader/format.js"
 import { encodeGround } from "../loader/ground.js"
+import { sliceGround } from "./ground.mjs"
 import { CREDIT, GROUND_NOTICE } from "../loader/ground.js"
 
 const sha = bytes => crypto.createHash("sha256").update(bytes).digest("hex")
@@ -26,8 +27,23 @@ function splitByTile(pts, keyOf) {
     return out
 }
 
+/** The tile square (col, row) touches one of the parts, which are rectangles in map metres. */
+const touches = (parts, size, col, row) => parts.some(r => col * size < r.x1 && (col + 1) * size > r.x0 && row * size < r.z1 && (row + 1) * size > r.z0)
+
 export function writeData(dir, map, meta) {
     const size = meta.area.tileSize
+    // The map is the parts, not the box that holds them: anything in a tile that touches no part (a street running on into
+    // the gap, say) is left out, and so is every count of it.
+    const live = (x, z) => touches(meta.parts, size, Math.floor(x / size), Math.floor(z / size))
+    map = {
+        ...map,
+        buildings: map.buildings.filter(b => live(...centroid(b.pts))),
+        areas: map.areas.filter(a => a.line || live(...centroid(a.pts))),
+        poles: map.poles.filter(p => live(p.x, p.z)),
+        pois: (map.pois ?? []).filter(p => live(p.x, p.z)),
+        marks: (map.marks ?? []).filter(m => live(m.x, m.z)),
+        entrances: (map.entrances ?? []).filter(e => live(e.x, e.z)),
+    }
     const keyOf = (x, z) => `${Math.floor(x / size)}_${Math.floor(z / size)}`
     const tiles = new Map()
     const tile = k => {
@@ -39,10 +55,10 @@ export function writeData(dir, map, meta) {
     }
     for (const b of map.buildings) tile(keyOf(...centroid(b.pts))).buildings.push(b)
     for (const a of map.areas) {
-        if (a.line) for (const run of splitByTile(a.pts, keyOf)) tile(run.k).areas.push({ ...a, pts: run.pts })
+        if (a.line) for (const run of splitByTile(a.pts, keyOf)) { if (live(...run.pts[0])) tile(run.k).areas.push({ ...a, pts: run.pts }) }
         else tile(keyOf(...centroid(a.pts))).areas.push(a)
     }
-    for (const r of map.roads) for (const run of splitByTile(r.pts, keyOf)) tile(run.k).roads.push({ ...r, pts: run.pts })
+    for (const r of map.roads) for (const run of splitByTile(r.pts, keyOf)) if (live(...run.pts[0])) tile(run.k).roads.push({ ...r, pts: run.pts })
     for (const p of map.poles) tile(keyOf(p.x, p.z)).poles.push(p)
     for (const p of map.pois ?? []) tile(keyOf(p.x, p.z)).pois.push(p)
     for (const m of map.marks ?? []) tile(keyOf(m.x, m.z)).marks.push(m)
@@ -65,8 +81,18 @@ export function writeData(dir, map, meta) {
     }
     const base = encodeTile({ col: null, row: null, buildings: [], roads: [], areas: [...map.water, ...map.banks], poles: [] })
     fs.writeFileSync(path.join(dir, "base.bin"), base)
-    const ground = encodeGround(meta.ground)
+    // The ground: the first part's own grid in ground.bin (as before the map had a second part); every other part in a file of its
+    // own, cut from the same grid with some desert beyond its outer edge, and loaded only when the camera comes near.
+    const main = sliceGround(meta.ground, meta.parts[0])
+    const ground = encodeGround({ ...main, heights: main.heights })
     fs.writeFileSync(path.join(dir, "ground.bin"), ground)
+    for (const f of fs.readdirSync(dir)) if (/^ground-.*\.bin$/.test(f)) fs.rmSync(path.join(dir, f))
+    const groundParts = meta.parts.slice(1).map(p => {
+        const g = sliceGround(meta.ground, { x0: p.x0 - p.apron.west, z0: p.z0 - p.apron.north, x1: p.x1 + meta.ground.cell + p.apron.east, z1: p.z1 + p.apron.south })
+        const bytes = encodeGround({ ...g, heights: g.heights })
+        fs.writeFileSync(path.join(dir, `ground-${p.id}.bin`), bytes)
+        return { id: p.id, file: `ground-${p.id}.bin`, bytes: bytes.length, sha256: sha(bytes), rect: { x0: g.x0, z0: g.z0, x1: g.x0 + (g.cols - 1) * g.cell, z1: g.z0 + (g.rows - 1) * g.cell } }
+    })
 
     const gs = meta.ground.stats
     const stats = { ...countSources(map.buildings), street: meta.street, heightCheck: meta.heightCheck, ground: { min: +gs.min.toFixed(1), max: +gs.max.toFixed(1), waterLevel: meta.ground.waterLevel, bankLevel: meta.ground.bankLevel, cell: meta.ground.cell } }
@@ -87,7 +113,10 @@ export function writeData(dir, map, meta) {
         ground: {
             file: "ground.bin", bytes: ground.length, sha256: sha(ground), cell: meta.ground.cell, source: "Copernicus DEM GLO-30, smoothed to bare ground",
             licence: "Copernicus WorldDEM-30 licence (not the ODbL): see LICENSE.md", notice: GROUND_NOTICE,
+            rect: { x0: main.x0, z0: main.z0, x1: main.x0 + (main.cols - 1) * main.cell, z1: main.z0 + (main.rows - 1) * main.cell },
+            parts: groundParts,
         },
+        parts: meta.parts.map(({ id, name, x0, z0, x1, z1 }) => ({ id, name, rect: { x0, z0, x1, z1 } })),
         models: meta.models,
         far: meta.far,
         farGround: meta.farGround,
