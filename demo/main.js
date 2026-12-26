@@ -28,7 +28,7 @@ controls.maxPolarAngle = Math.PI * 0.47
 controls.minDistance = 30
 controls.maxDistance = 6000
 
-const city = await CairoMap.load(new URL("../data/", location.href), { colourBySource: new URLSearchParams(location.search).get("source") === "1" })
+const city = await CairoMap.load(new URL("../data/", location.href), { colourBySource: new URLSearchParams(location.search).get("source") === "1", showPois: new URLSearchParams(location.search).get("places") === "1" })
 scene.add(city)
 const groundAt = (x, z) => city.ground?.sample(x, z) ?? 0
 
@@ -57,6 +57,9 @@ export const views = {
     gardencity: { from: [-1150, 110, 1450], target: [-560, 70, 900], fov: 42 },
     // Talaat Harb Street at street level, looking toward its square, to set beside a photograph of the street.
     talaatharb: { from: [84, 13, -22], target: [242, 12, -295], fov: 60, agl: true },
+    // Street level: eye height 1.7 m on the street itself, looking along it (`walk`: x, z, compass heading in degrees).
+    street: { walk: [100, -47, 30] }, // Talaat Harb Street from the Tahrir end, toward Talaat Harb Square
+    qasrnil: { walk: [20, -257, 70] }, // Kasr El Nil Street from the Tahrir end, toward Talaat Harb Square
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)
@@ -65,8 +68,10 @@ if (query.get("ui") === "0") document.getElementById("panel").hidden = true
 if (query.get("source") === "1") document.getElementById("by-source").checked = true
 const lift = (p, agl) => [p[0], p[1] + (agl ? groundAt(p[0], p[2]) : 0), p[2]]
 camera.fov = view.fov ?? 50
-camera.position.set(...lift(view.from, view.agl))
-controls.target.set(...lift(view.target, view.agl))
+if (!view.walk) {
+    camera.position.set(...lift(view.from, view.agl))
+    controls.target.set(...lift(view.target, view.agl))
+}
 
 // --- panel
 const s = city.manifest.stats
@@ -91,6 +96,47 @@ function flyTo(l) {
     const dir = camera.position.clone().sub(controls.target).setY(0).normalize().multiplyScalar(420)
     flight = { t: 0, fromT: controls.target.clone(), toT: to, fromP: camera.position.clone(), toP: to.clone().add(dir).setY(to.y + 300) }
 }
+
+// --- street level: eye height 1.7 m, drag to look, WASD to walk
+const EYE = 1.7
+let walk = null // { heading (radians clockwise from north), pitch }
+function enterWalk(x, z, degrees) {
+    walk = { heading: (degrees * Math.PI) / 180, pitch: 0 }
+    flight = null
+    controls.enabled = false
+    camera.near = 0.3
+    camera.fov = 70
+    camera.updateProjectionMatrix()
+    camera.rotation.order = "YXZ"
+    camera.position.set(x, groundAt(x, z) + EYE, z)
+}
+function leaveWalk() {
+    if (!walk) return
+    const fwd = new THREE.Vector3(Math.sin(walk.heading), 0, -Math.cos(walk.heading))
+    walk = null
+    camera.near = 2
+    camera.fov = 50
+    camera.updateProjectionMatrix()
+    camera.position.y += 120
+    controls.target.copy(camera.position).addScaledVector(fwd, 180).setY(groundAt(camera.position.x, camera.position.z))
+    controls.enabled = true
+}
+const walks = document.getElementById("walks")
+for (const [name, id] of [["Walk Talaat Harb Street", "street"], ["Walk Kasr El Nil Street", "qasrnil"]]) {
+    const b = document.createElement("button")
+    b.textContent = name
+    b.onclick = () => enterWalk(...views[id].walk)
+    walks.append(b)
+}
+addEventListener("keydown", e => e.key === "Escape" && leaveWalk())
+canvas.addEventListener("pointermove", e => {
+    if (!walk || !(e.buttons & 1)) return
+    walk.heading += e.movementX * 0.004
+    walk.pitch = Math.max(-1.2, Math.min(1.2, walk.pitch - e.movementY * 0.004))
+})
+const showPois = document.getElementById("show-pois")
+showPois.checked = query.get("places") === "1"
+showPois.onchange = () => city.restyle({ showPois: showPois.checked })
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
 const bySource = document.getElementById("by-source")
@@ -151,6 +197,7 @@ const tags = [...city.landmarks, ...farPlaces.map(l => ({ ...l, far: 30000 }))].
     return { l, el, v: new THREE.Vector3() }
 })
 
+const placeTags = []
 function resize() {
     renderer.setSize(innerWidth, innerHeight, false)
     camera.aspect = innerWidth / innerHeight
@@ -169,7 +216,18 @@ renderer.setAnimationLoop(() => {
         camera.position.lerpVectors(flight.fromP, flight.toP, k)
         if (flight.t === 1) flight = null
     }
-    if (keys.size) {
+    if (walk) {
+        const f = new THREE.Vector3(Math.sin(walk.heading), 0, -Math.cos(walk.heading)), r = new THREE.Vector3(-f.z, 0, f.x)
+        const step = (keys.has("shift") ? 9 : 4) * dt
+        if (keys.has("w") || keys.has("arrowup")) camera.position.addScaledVector(f, step)
+        if (keys.has("s") || keys.has("arrowdown")) camera.position.addScaledVector(f, -step)
+        if (keys.has("d")) camera.position.addScaledVector(r, step)
+        if (keys.has("a")) camera.position.addScaledVector(r, -step)
+        if (keys.has("arrowleft")) walk.heading -= dt
+        if (keys.has("arrowright")) walk.heading += dt
+        camera.position.y = groundAt(camera.position.x, camera.position.z) + EYE
+        camera.rotation.set(walk.pitch, -walk.heading, 0)
+    } else if (keys.size) {
         const fwd = controls.target.clone().sub(camera.position).setY(0).normalize()
         const right = new THREE.Vector3(-fwd.z, 0, fwd.x)
         const speed = Math.max(80, camera.position.y * 1.2) * dt
@@ -184,12 +242,35 @@ renderer.setAnimationLoop(() => {
         camera.position.add(move)
         controls.target.add(move.setY(0))
     }
-    controls.update()
-    camera.position.y = Math.max(camera.position.y, groundAt(camera.position.x, camera.position.z) + 3) // never below the ground
+    if (!walk) {
+        controls.update()
+        camera.position.y = Math.max(camera.position.y, groundAt(camera.position.x, camera.position.z) + 3) // never below the ground
+    }
     city.update(camera)
     sun.position.copy(controls.target).add(new THREE.Vector3(-900, 1400, 700))
     sun.target.position.copy(controls.target)
     renderer.render(scene, camera)
+    // Names of the places within 70 m while they are shown and the view is at street level.
+    const near = walk && showPois.checked ? city.pois(camera.position, 70).filter(p => p.name || p.nameAr).slice(0, 14) : []
+    while (placeTags.length < near.length) {
+        const el = document.createElement("span")
+        el.className = "place"
+        labels.append(el)
+        placeTags.push({ el, v: new THREE.Vector3() })
+    }
+    placeTags.forEach((t, i) => {
+        const p = near[i]
+        if (!p) return (t.el.style.display = "none")
+        t.v.set(p.x, p.y + 3.9, p.z).project(camera)
+        const show = t.v.z < 1 && Math.abs(t.v.x) < 1.05 && Math.abs(t.v.y) < 1.05
+        t.el.style.display = show ? "" : "none"
+        if (!show) return
+        if (t.el.dataset.osm !== p.osm) {
+            t.el.dataset.osm = p.osm
+            t.el.innerHTML = `${esc(p.name ?? p.nameAr)}${p.name && p.nameAr ? `<small lang="ar" dir="rtl">${esc(p.nameAr)}</small>` : ""}`
+        }
+        t.el.style.transform = `translate(${((t.v.x + 1) / 2) * innerWidth}px, ${((1 - t.v.y) / 2) * innerHeight}px) translate(-50%, -100%)`
+    })
     for (const t of tags) {
         const gy = t.l.y ?? groundAt(t.l.x, t.l.z)
         t.v.set(t.l.x, gy + (t.l.far ? 400 : 40), t.l.z).project(camera)
@@ -200,6 +281,7 @@ renderer.setAnimationLoop(() => {
     }
 })
 window.cairo = { city, camera, controls, scene }
+if (view.walk) enterWalk(...view.walk)
 // Lets tools wait until the first view has fully loaded.
-controls.update()
+if (!walk) controls.update()
 window.cairoReady = city.ready(camera).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))

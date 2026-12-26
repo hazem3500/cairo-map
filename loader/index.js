@@ -16,7 +16,7 @@ import { decodeGround } from "./ground.js"
 import { buildModel } from "./model.js"
 import { buildFarLandmarks } from "./far.js"
 
-export { decodeTile, encodeTile, FORMAT } from "./format.js"
+export { decodeTile, encodeTile, FORMAT, PoiKind, Surface } from "./format.js"
 export { buildTile, buildBase, defaultPalette } from "./tile.js"
 export { buildModel } from "./model.js"
 export { buildFarLandmarks } from "./far.js"
@@ -25,11 +25,14 @@ export { buildGeometry } from "./model-geometry.js"
 export { checkModel } from "./model-check.js"
 export { CREDIT, GROUND_NOTICE, Ground, decodeGround, encodeGround } from "./ground.js"
 
+// Shared geometries (trees, pins) outlive a tile; everything else is the tile's own.
+const dispose = o => o.geometry && !o.geometry.userData.shared && o.geometry.dispose()
+
 export class CairoMap extends THREE.Group {
     /**
      * @param {string} url the data folder (with manifest.json), ending in a slash
      * @param {object} [opts] radius: metres around the camera to keep loaded (default 2200); showFiller: draw the
-     *   invented filler blocks (default true); colourBySource: colour buildings by where their height came from; colourByDistrict: one flat colour per district (see `districtColours`);
+     *   invented filler blocks (default true); showPois: a pin over each shop, café, mosque and other place (default false; `pois()` works either way); colourBySource: colour buildings by where their height came from; colourByDistrict: one flat colour per district (see `districtColours`);
      *   palette: colours (see defaultPalette); ground: false to ignore the ground layer and lie everything flat;
      *   models: false to skip the hand-built models (the Citadel; what they replace stays out of the tiles either way);
      *   far: false to skip the far landmarks (the Giza pyramids); haze: the sky colour they fade into (default 0xe9d9bd);
@@ -135,7 +138,7 @@ export class CairoMap extends THREE.Group {
         this.tiles.delete(key)
         if (!e?.group) return
         this.remove(e.group)
-        e.group.traverse(o => o.geometry?.dispose())
+        e.group.traverse(dispose)
     }
 
     /** Rebuilds the loaded tiles with new options (e.g. { colourBySource: true }). */
@@ -144,7 +147,7 @@ export class CairoMap extends THREE.Group {
         for (const e of this.tiles.values()) {
             if (!e.group) continue
             this.remove(e.group)
-            e.group.traverse(o => o.geometry?.dispose())
+            e.group.traverse(dispose)
             e.group = buildTile(e.data, this.manifest, this.opts)
             this.add(e.group)
         }
@@ -165,6 +168,43 @@ export class CairoMap extends THREE.Group {
         }
         const b = ranges[lo].building
         return { building: b, district: this.manifest.districts[b.district], point: hit.point }
+    }
+
+    /**
+     * The places (shops, cafés, mosques, metro stations and entrances, ...) within `radius` metres of a point, nearest first,
+     * from the tiles that are loaded now (`await city.ready(camera)` first). `near` is anything with x and z (a Vector3, a camera
+     * position, `{ x, z }`). Each is { kind, sub, name, nameAr, x, y, z, osm, distance }; `opts.kinds` keeps only some kinds
+     * (see PoiKind in format.js). Nothing is drawn for them unless `showPois` is set: this is for games and labels.
+     */
+    pois(near, radius = 100, opts = {}) {
+        const out = []
+        const { x, z } = near.position ?? near
+        const kinds = opts.kinds ? new Set(opts.kinds) : null
+        for (const e of this.tiles.values())
+            for (const p of e.data?.pois ?? []) {
+                const d = Math.hypot(p.x - x, p.z - z)
+                if (d <= radius && (!kinds || kinds.has(p.kind))) out.push({ ...p, y: this.ground?.sample(p.x, p.z) ?? 0, distance: d })
+            }
+        return out.sort((a, b) => a.distance - b.distance)
+    }
+
+    /** The street nearest a point in the loaded tiles: { name, nameAr, cls, half, width, lanes, surface, access, sidewalk, oneway, distance } or null. */
+    streetAt(near, max = 30) {
+        const { x, z } = near.position ?? near
+        let best = null
+        for (const e of this.tiles.values())
+            for (const r of e.data?.roads ?? []) {
+                if (r.deck || r.cls === "rail") continue
+                for (let i = 0; i + 3 < r.pts.length; i += 2) {
+                    const dx = r.pts[i + 2] - r.pts[i], dz = r.pts[i + 3] - r.pts[i + 1], l2 = dx * dx + dz * dz || 1e-9
+                    const t = Math.max(0, Math.min(1, ((x - r.pts[i]) * dx + (z - r.pts[i + 1]) * dz) / l2))
+                    const d = Math.hypot(x - (r.pts[i] + dx * t), z - (r.pts[i + 1] + dz * t))
+                    if (d <= max && (!best || d < best.distance)) best = { road: r, distance: d }
+                }
+            }
+        if (!best) return null
+        const r = best.road, i = r.info ?? {}
+        return { name: r.name, nameAr: r.nameAr, cls: r.cls, half: r.half, width: i.width ?? r.half * 2, lanes: i.lanes ?? null, surface: i.surface ?? null, access: i.access ?? null, sidewalk: i.sidewalk ?? null, oneway: !!(r.flags & 2), distance: best.distance }
     }
 
     /** The colour each district takes under colourByDistrict: [{ id, name, colour }], for a legend. */

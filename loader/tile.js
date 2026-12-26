@@ -3,6 +3,7 @@
 
 import * as THREE from "three"
 import { Mesher, footprintArea } from "./mesh.js"
+import { doors, metroSigns, pins, roadColour, sidewalks, streetMarks, trees } from "./street.js"
 
 const rgb = hex => [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255]
 
@@ -22,6 +23,11 @@ export const defaultPalette = {
     deck: 0x8f8679,
     area: { grass: 0x9aa86a, park: 0x7f9a55, pitch: 0x8fa45f, cemetery: 0xb4a585, rail: 0x8d7e6c, wood: 0x6f8a4b, square: 0xcab79a, water: 0x3f7f8f, hill: 0xc6a77a, bank: 0x8d7f63 },
     pole: { minaret: 0xefe3cc, lamp: 0x4a4744, pier: 0x9b8f80, tower: 0xd9cdb5, mast: 0x777777, tree: 0x5e7a3c },
+    /** Street level (1.4): what OSM says a street is made of, its sidewalks, zebra stripes, speed bumps, doors, metro signs and the pins for places. */
+    surface: { cobble: 0x8e8579, paving: 0xa89d8a, unpaved: 0xb5a07c, concrete: 0x8b8883, wood: 0x8d7455 },
+    sidewalk: 0xb8ad9b, stripe: 0xe9e4d8, bump: 0xd9aa28, metro: 0xcc2f2a,
+    door: { main: 0x4a3a2c, other: 0x5a4a3a },
+    poi: { shop: 0xd9822b, cafe: 0x8a5a3a, restaurant: 0xc9483a, fast_food: 0xe0a33a, koshary: 0xb83a52, bakery: 0xd8b25a, pharmacy: 0x3aa86a, bank: 0x3a6fb0, market: 0x7aa83a, health: 0x2a9fb0, mosque: 0x2e8a6a, church: 0x7a5ab0, kiosk: 0xc07a3a, fuel: 0x777777, education: 0x5a7ad0, civic: 0x6a6a8a, culture: 0xb05a9a, other: 0x888888 },
     ground: 0xd2bf9c,
     slope: 0xb9a37c, // the ground where it is steep (Muqattam), blended in by slope
     /** Colours when showing where heights came from. */
@@ -57,11 +63,11 @@ function characterOf(manifest) {
 /**
  * @param tile decoded tile (see format.js)
  * @param manifest the map's manifest (for district styles)
- * @param opts { palette, showFiller, colourBySource, colourByDistrict, ground } where `ground` is a Ground (see ground.js); without
+ * @param opts { palette, showFiller, colourBySource, colourByDistrict, showPois, ground } where `ground` is a Ground (see ground.js); without
  *   one everything stands on the flat plane, as in format 1.0
  */
 export function buildTile(tile, manifest, opts = {}) {
-    const pal = opts.palette ?? defaultPalette
+    const pal = opts.palette ? { ...defaultPalette, ...opts.palette } : defaultPalette
     const G = opts.ground ?? null
     const onGround = G ? (x, z) => G.sample(x, z) : null
     const onDeck = G ? (x, z) => G.deck(x, z) : null
@@ -81,8 +87,12 @@ export function buildTile(tile, manifest, opts = {}) {
         if (r.deck) {
             ground.ribbon(r.pts, r.half + 1, r.deck, rgb(pal.deck), onDeck)
             ground.ribbon(r.pts, r.half, r.deck + 0.05, col, onDeck)
-        } else ground.ribbon(r.pts, r.half, r.cls === "footway" ? 0.16 : 0.2 + r.half * 0.01, col, onGround)
+        } else {
+            ground.ribbon(r.pts, r.half, r.cls === "footway" ? 0.16 : 0.2 + r.half * 0.01, rgb(roadColour(r, pal)), onGround)
+            sidewalks(ground, r, pal, onGround)
+        }
     }
+    streetMarks(ground, tile, pal, onGround)
 
     const character = characterOf(manifest)
     const sourceCol = b => rgb(b.outline === "filler" ? pal.source.filler : b.heightFrom === "guessed" ? pal.source.guessed : pal.source.real)
@@ -125,9 +135,11 @@ export function buildTile(tile, manifest, opts = {}) {
         if (steps) walls.shrinkRoof(b.pts, top, roofSteps(b.roof, rise), vary(b.roof === "dome" || b.roof === "onion" ? rgb(pal.dome) : roofBase, t))
         else walls.cap(b.pts, top, vary(opts.colourBySource ? base : roofBase, t, 0.06))
         ranges.push({ end: walls.triangles, building: b, start })
+        if (b.entrances) doors(poles, b, onGround, pal)
     }
 
     for (const pole of tile.poles) {
+        if (pole.kind === "tree" || pole.kind === "palm") continue // drawn instanced, below
         // Poles stand on the ground; the lamps and piers of a bridge deck stand on the deck.
         const onDeckPole = G && (pole.kind === "pier" || (pole.kind === "lamp" && pole.y0 > 0))
         const [lift, bottom] = G ? [onDeckPole ? G.deck(pole.x, pole.z) : G.sample(pole.x, pole.z), pole.kind === "pier" ? G.sample(pole.x, pole.z) - 1 : null] : [0, null]
@@ -147,8 +159,13 @@ export function buildTile(tile, manifest, opts = {}) {
             poles.cylinder(p.x, p.z, p.r * 0.72, p.r * 1.6, p.y0 + h * 0.78, p.y0 + h * 0.86, col, 16, 0.95)
             poles.cylinder(p.x, p.z, p.r * 1.6, p.r * 1.3, p.y0 + h * 0.86, p.y0 + h * 0.91, col, 16, 0.95)
             poles.cylinder(p.x, p.z, 0.8, 0.3, p.y0 + h * 0.91, p.y1 + 12, rgb(pal.pole.mast), 6, 1)
-        } else poles.cylinder(p.x, p.z, p.r, p.r, p.y0, p.y1, col, p.kind === "lamp" ? 4 : 8)
+        } else if (p.kind === "lamp") {
+            // A lamp post with a head: a thin shaft and a wider lantern at the top.
+            poles.cylinder(p.x, p.z, p.r, p.r, p.y0, p.y1 - 0.25, col, 4)
+            poles.cylinder(p.x, p.z, p.r * 3.2, p.r * 2, p.y1 - 0.3, p.y1, rgb(0xe7d9a8), 6, 0.9)
+        } else poles.cylinder(p.x, p.z, p.r, p.r, p.y0, p.y1, col, 8)
     }
+    metroSigns(poles, tile.pois, onGround, pal)
 
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true })
     const add = (m, name, cast) => {
@@ -164,6 +181,8 @@ export function buildTile(tile, manifest, opts = {}) {
     const bm = add(walls, "buildings", true)
     if (bm) bm.userData.ranges = ranges
     add(poles, "poles", true)
+    trees(group, tile.poles, onGround)
+    if (opts.showPois) pins(group, tile.pois, onGround, pal)
     return group
 }
 

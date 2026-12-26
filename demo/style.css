@@ -25,14 +25,14 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #e9d9bd; }
 h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.01em; }
 h1 span { font-weight: 500; opacity: 0.6; margin-inline-start: 6px; }
 .hint { margin: 0 0 10px; opacity: 0.65; font-size: 12px; }
-#places { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-#places button {
+#places, #walks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+#places button, #walks button {
     font: inherit; font-size: 12px; color: inherit; cursor: pointer;
     background: rgb(255 255 255 / 0.7); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
     transition: background 0.15s ease, transform 0.1s ease;
 }
-#places button:hover { background: #fff; }
-#places button:active { transform: scale(0.97); }
+#places button, #walks button:hover { background: #fff; }
+#places button, #walks button:active { transform: scale(0.97); }
 .toggle { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; user-select: none; }
 .legend { display: grid; gap: 2px; margin: 2px 0 6px 26px; font-size: 12px; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-inline-end: 6px; vertical-align: -1px; }
@@ -63,3 +63,6 @@ h1 span { font-weight: 500; opacity: 0.6; margin-inline-start: 6px; }
     .hint { display: none; }
     .card { top: auto; bottom: 40px; right: 12px; left: 12px; width: auto; }
 }
+
+#labels span.place { font-weight: 600; font-size: 12px; background: #fffaf0e8; padding: 2px 7px; border-radius: 6px; text-align: center; line-height: 1.25; }
+#labels span.place small { display: block; font-weight: 500; font-size: 11px; opacity: 0.75; }
