@@ -6,7 +6,60 @@
     "north": 30.076,
     "east": 31.284
   },
-  "layers": {},
+  "layers": {
+    "buildings": {
+      "sha256": "65e9299c6866da625c66e721028d7e7e58bbc6b822cd342e354553624a268aae",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(way[\"building\"](29.995,31.19,30.076,31.284);relation[\"building\"][\"type\"=\"multipolygon\"](29.995,31.19,30.076,31.284);way[\"building\"](29.965,31.118,30.014,31.19);relation[\"building\"][\"type\"=\"multipolygon\"](29.965,31.118,30.014,31.19););out geom(29.965,31.118,30.076,31.284);"
+    },
+    "parts": {
+      "sha256": "3a851815d524599c18704ddfe8a1bca0397f79f76dd48ad575663c66c51d99d6",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(way[\"building:part\"](29.995,31.19,30.076,31.284);relation[\"building:part\"](29.995,31.19,30.076,31.284);node[\"tower:type\"=\"minaret\"](29.995,31.19,30.076,31.284);way[\"tower:type\"=\"minaret\"](29.995,31.19,30.076,31.284);way[\"building:part\"](29.965,31.118,30.014,31.19);relation[\"building:part\"](29.965,31.118,30.014,31.19);node[\"tower:type\"=\"minaret\"](29.965,31.118,30.014,31.19);way[\"tower:type\"=\"minaret\"](29.965,31.118,30.014,31.19););out geom(29.965,31.118,30.076,31.284);"
+    },
+    "roads": {
+      "sha256": "2404632bd5098e4cdd2213c9a1b98ed5b957a7a6ea99936907ad54fc27c17f70",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(way[\"highway\"](29.995,31.19,30.076,31.284);way[\"highway\"](29.965,31.118,30.014,31.19););out geom(29.965,31.118,30.076,31.284);"
+    },
+    "areas": {
+      "sha256": "6c71824ae82286366b50c808c28defe038a38f1562c0ae15c2313eaf4b401ddc",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(nwr[\"leisure\"~\"^(park|garden|pitch|stadium|sports_centre|golf_course|playground)$\"](29.995,31.19,30.076,31.284);nwr[\"landuse\"~\"^(grass|recreation_ground|cemetery|railway|forest|meadow)$\"](29.995,31.19,30.076,31.284);nwr[\"natural\"~\"^(water|wood|scrub|grassland)$\"](29.995,31.19,30.076,31.284);way[\"railway\"~\"^(rail|light_rail|subway|tram|narrow_gauge)$\"](29.995,31.19,30.076,31.284);nwr[\"place\"=\"square\"](29.995,31.19,30.076,31.284);nwr[\"area:highway\"](29.995,31.19,30.076,31.284);way[\"highway\"=\"pedestrian\"][\"area\"=\"yes\"](29.995,31.19,30.076,31.284);nwr[\"leisure\"~\"^(park|garden|pitch|stadium|sports_centre|golf_course|playground)$\"](29.965,31.118,30.014,31.19);nwr[\"landuse\"~\"^(grass|recreation_ground|cemetery|railway|forest|meadow)$\"](29.965,31.118,30.014,31.19);nwr[\"natural\"~\"^(water|wood|scrub|grassland)$\"](29.965,31.118,30.014,31.19);way[\"railway\"~\"^(rail|light_rail|subway|tram|narrow_gauge)$\"](29.965,31.118,30.014,31.19);nwr[\"place\"=\"square\"](29.965,31.118,30.014,31.19);nwr[\"area:highway\"](29.965,31.118,30.014,31.19);way[\"highway\"=\"pedestrian\"][\"area\"=\"yes\"](29.965,31.118,30.014,31.19););out geom(29.965,31.118,30.076,31.284);"
+    },
+    "nile": {
+      "sha256": "69d0ca3d423b42a8946e037d49ad457c7407356f3aa949191647e4cddc036222",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(relation[\"natural\"=\"water\"][\"water\"=\"river\"](29.995,31.19,30.076,31.284);relation[\"waterway\"=\"riverbank\"](29.995,31.19,30.076,31.284);relation[\"natural\"=\"water\"][\"water\"=\"river\"](29.965,31.118,30.014,31.19);relation[\"waterway\"=\"riverbank\"](29.965,31.118,30.014,31.19);)->.r;way(r.r);out geom(29.965,31.118,30.076,31.284);"
+    },
+    "trees": {
+      "sha256": "54ae4e2460513a72272e53abd76e85d118bdc22823b1baffd9b09b1e650d0c80",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(node[\"natural\"=\"tree\"](29.995,31.19,30.076,31.284);way[\"natural\"=\"tree_row\"](29.995,31.19,30.076,31.284);node[\"natural\"=\"tree\"](29.965,31.118,30.014,31.19);way[\"natural\"=\"tree_row\"](29.965,31.118,30.014,31.19););out geom(29.965,31.118,30.076,31.284);"
+    },
+    "lamps": {
+      "sha256": "93d3c6792dd2529fc4fe799c38db4a57023c914a1ff57b339d61186137d28af2",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(node[\"highway\"=\"street_lamp\"](29.995,31.19,30.076,31.284);node[\"man_made\"=\"street_lamp\"](29.995,31.19,30.076,31.284);node[\"highway\"=\"street_lamp\"](29.965,31.118,30.014,31.19);node[\"man_made\"=\"street_lamp\"](29.965,31.118,30.014,31.19););out geom(29.965,31.118,30.076,31.284);"
+    },
+    "calming": {
+      "sha256": "4cfd92397e4e594af8c960c9ba6e01e2d03ea53a8f2a64c398991d08c81b734f",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(nwr[\"traffic_calming\"](29.995,31.19,30.076,31.284);node[\"highway\"=\"crossing\"](29.995,31.19,30.076,31.284);node[\"kerb\"](29.995,31.19,30.076,31.284);nwr[\"traffic_calming\"](29.965,31.118,30.014,31.19);node[\"highway\"=\"crossing\"](29.965,31.118,30.014,31.19);node[\"kerb\"](29.965,31.118,30.014,31.19););out center tags;"
+    },
+    "entrances": {
+      "sha256": "20ee116d9a0af3c6b189f93053e8a299511c808adc0cf844fff68424b54e970c",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(node[\"entrance\"](29.995,31.19,30.076,31.284);node[\"entrance\"](29.965,31.118,30.014,31.19););out geom(29.965,31.118,30.076,31.284);"
+    },
+    "metro": {
+      "sha256": "1ce97357909c6cdaf3458cd69246f8e0289b21a66583c6e594f447d82234ab70",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(nwr[\"railway\"=\"subway_entrance\"](29.995,31.19,30.076,31.284);nwr[\"railway\"=\"station\"][\"station\"=\"subway\"](29.995,31.19,30.076,31.284);nwr[\"public_transport\"=\"station\"][\"subway\"=\"yes\"](29.995,31.19,30.076,31.284);nwr[\"station\"=\"subway\"](29.995,31.19,30.076,31.284);nwr[\"railway\"=\"subway_entrance\"](29.965,31.118,30.014,31.19);nwr[\"railway\"=\"station\"][\"station\"=\"subway\"](29.965,31.118,30.014,31.19);nwr[\"public_transport\"=\"station\"][\"subway\"=\"yes\"](29.965,31.118,30.014,31.19);nwr[\"station\"=\"subway\"](29.965,31.118,30.014,31.19););out center tags;"
+    },
+    "pois": {
+      "sha256": "f3887dd053cab91d50cba04ef6449b4e804d186dce1117de8a4ee8c80d7a65e3",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(nwr[\"shop\"](29.995,31.19,30.076,31.284);nwr[\"amenity\"~\"^(cafe|restaurant|fast_food|food_court|ice_cream|pharmacy|bank|atm|marketplace|clinic|hospital|doctors|dentist|post_office|cinema|theatre|fuel|kiosk|bar|pub|library|school|university|police|place_of_worship)$\"](29.995,31.19,30.076,31.284);nwr[\"shop\"](29.965,31.118,30.014,31.19);nwr[\"amenity\"~\"^(cafe|restaurant|fast_food|food_court|ice_cream|pharmacy|bank|atm|marketplace|clinic|hospital|doctors|dentist|post_office|cinema|theatre|fuel|kiosk|bar|pub|library|school|university|police|place_of_worship)$\"](29.965,31.118,30.014,31.19););out center tags;"
+    },
+    "districts": {
+      "sha256": "b07ac6e6e68ac59f8f7db76b1f6fe27264b148b17a73e33bc446b8751ef1fc21",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(way[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"](29.995,31.19,30.076,31.284);relation[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"](29.995,31.19,30.076,31.284);way[\"landuse\"=\"residential\"][\"name\"](29.995,31.19,30.076,31.284);way[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"](29.965,31.118,30.014,31.19);relation[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"](29.965,31.118,30.014,31.19);way[\"landuse\"=\"residential\"][\"name\"](29.965,31.118,30.014,31.19););out geom(29.965,31.118,30.076,31.284);"
+    },
+    "places": {
+      "sha256": "3b93aafacb4a23f7e42ec5bd2edf29bcf86bb5d39837d6df24989951cf3459f3",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"];(nwr[\"name\"][\"tourism\"~\"^(attraction|museum|hotel|viewpoint)$\"](29.995,31.19,30.076,31.284);nwr[\"name\"][\"historic\"](29.995,31.19,30.076,31.284);nwr[\"name\"][\"amenity\"=\"place_of_worship\"](29.995,31.19,30.076,31.284);nwr[\"place\"~\"^(suburb|neighbourhood|quarter|square|island)$\"](29.995,31.19,30.076,31.284);nwr[\"name\"][\"man_made\"=\"tower\"](29.995,31.19,30.076,31.284);nwr[\"name\"][\"railway\"=\"station\"](29.995,31.19,30.076,31.284);nwr[\"name\"][\"tourism\"~\"^(attraction|museum|hotel|viewpoint)$\"](29.965,31.118,30.014,31.19);nwr[\"name\"][\"historic\"](29.965,31.118,30.014,31.19);nwr[\"name\"][\"amenity\"=\"place_of_worship\"](29.965,31.118,30.014,31.19);nwr[\"place\"~\"^(suburb|neighbourhood|quarter|square|island)$\"](29.965,31.118,30.014,31.19);nwr[\"name\"][\"man_made\"=\"tower\"](29.965,31.118,30.014,31.19);nwr[\"name\"][\"railway\"=\"station\"](29.965,31.118,30.014,31.19););out center tags;"
+    }
+  },
   "parts": [
     {
       "id": "central",

@@ -4,8 +4,8 @@
   "fetched": "2026-12-26",
   "imageryYear": 2023,
   "bbox": {
-    "south": 29.995,
-    "west": 31.19,
+    "south": 29.965,
+    "west": 31.118,
     "north": 30.076,
     "east": 31.284
   },
@@ -24,16 +24,44 @@
       "generation": "1730367872538659",
       "modified": "2024-10-31",
       "hash": "crc32c=A98C2A==, md5=H+ASZSJ+dF1AFkycSsFc3Q=="
+    },
+    {
+      "url": "geotiffs/14584_2023_06_30/tile_03ZZZsijq48.tif",
+      "bytes": 598077451,
+      "generation": "1730367871513224",
+      "modified": "2024-10-31",
+      "hash": "crc32c=d8jm4g==, md5=6iZhqSp52D73UihLhp21Mg=="
+    },
+    {
+      "url": "geotiffs/14584_2023_06_30/tile_6FL8Lbra8o8.tif",
+      "bytes": 620031327,
+      "generation": "1730367872726797",
+      "modified": "2024-10-31",
+      "hash": "crc32c=QnnXKw==, md5=j9qjrQE43URMOTbl9iI7nQ=="
+    },
+    {
+      "url": "geotiffs/14584_2023_06_30/tile_7QuhONIiSY4.tif",
+      "bytes": 677128538,
+      "generation": "1730367873149577",
+      "modified": "2024-10-31",
+      "hash": "crc32c=e3bPVA==, md5=JRRAuxpFzvIt5Zni/jAYuw=="
+    },
+    {
+      "url": "geotiffs/14584_2023_06_30/tile_ZEIX66sm0PA.tif",
+      "bytes": 1169337800,
+      "generation": "1730367873928210",
+      "modified": "2024-10-31",
+      "hash": "crc32c=CEaqDQ==, md5=wMcZxT3SVcDAoTYrvZx8nw=="
     }
   ],
   "grid": {
     "file": "heights.bin",
     "cell": 2,
-    "width": 4632,
-    "height": 4590,
-    "west": 325376,
-    "north": 3328620,
+    "width": 8133,
+    "height": 6309,
+    "west": 318374,
+    "north": 3328732,
     "bands": "height in half metres, then presence in hundredths",
-    "sha256": "31bbe443b0b19e3883f937983eadbe6065e183bf125dfad4481b13e3c62a1dbb"
+    "sha256": "5a4052b5d05d25fcff9ae5560bf9961e364e23d12bd708855ec2a95aa85a0d9b"
   }
 }
