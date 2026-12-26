@@ -46,7 +46,7 @@
    "on": "ground",
    "at": [
     0,
-    0,
+    null,
     0
    ],
    "group": "khufu",
@@ -111,7 +111,7 @@
    "on": "ground",
    "at": [
     -573.5,
-    0,
+    null,
     736.2
    ],
    "group": "menkaure",
@@ -154,7 +154,7 @@
    "on": "ground",
    "at": [
     313.5,
-    0,
+    null,
     429.9
    ],
    "group": "sphinx",
@@ -173,7 +173,7 @@
    "on": "ground",
    "at": [
     348.5,
-    0,
+    null,
     424.7
    ],
    "group": "sphinx",
@@ -195,7 +195,7 @@
    "on": "ground",
    "at": [
     348.5,
-    0,
+    null,
     435.09999999999997
    ],
    "group": "sphinx",
@@ -216,7 +216,7 @@
    "on": "ground",
    "at": [
     343.0,
-    0,
+    null,
     429.9
    ],
    "group": "sphinx",
@@ -279,7 +279,7 @@
    "on": "ground",
    "at": [
     -569.4,
-    0,
+    null,
     834.4
    ],
    "group": "queen.menkaure.a",
@@ -302,7 +302,7 @@
    "on": "ground",
    "at": [
     -617.0,
-    0,
+    null,
     833.4
    ],
    "group": "queen.menkaure.b",
@@ -325,7 +325,7 @@
    "on": "ground",
    "at": [
     -662.2,
-    0,
+    null,
     835.0
    ],
    "group": "queen.menkaure.c",
@@ -348,7 +348,7 @@
    "on": "ground",
    "at": [
     192.7,
-    0,
+    null,
     33.4
    ],
    "group": "queen.khufu.g1a",
