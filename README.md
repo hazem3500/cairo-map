@@ -64,13 +64,13 @@ bumps are always drawn, as cheap shapes. Prefer your own meshes?
 Every building in the tiles says where its outline and its height came from. Today:
 
 <!-- stats:start (written by npm run build, don't edit by hand) -->
-| Of 206,276 buildings | Count | Share |
+| Of 206,274 buildings | Count | Share |
 | --- | ---: | ---: |
-| Real outlines (OpenStreetMap, Open Buildings or added by hand) | 188,460 | 91.4% |
-| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 162,544 | 78.8% |
+| Real outlines (OpenStreetMap, Open Buildings or added by hand) | 188,458 | 91.4% |
+| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 162,542 | 78.8% |
 | Invented (filler blocks along real streets) | 17,816 | 8.6% |
 
-Of the real heights, 910 are mapped or set by hand and 161,634 are read from the raster. **Checked against 876 Cairo buildings with a mapped height or floor count, the raster's heights are off by 8.4 m on average (median 6.0 m, bias −4.6 m); the district guess they replace was off by 14.7 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
+Of the real heights, 908 are mapped or set by hand and 161,634 are read from the raster. **Checked against 876 Cairo buildings with a mapped height or floor count, the raster's heights are off by 8.4 m on average (median 6.0 m, bias −4.6 m); the district guess they replace was off by 14.7 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
 
 OpenStreetMap as of 2026-12-01, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.
 

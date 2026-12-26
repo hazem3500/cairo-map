@@ -21,7 +21,7 @@ Add `building:levels` (floors above ground) or `height` (metres) to buildings yo
 | Sayyida Zeinab | 2602 | 20 (1%) |
 | Dokki and Agouza | 5850 | 108 (2%) |
 | Ramses and Azbakeya | 964 | 41 (4%) |
-| Nazlet El-Semman | 511 | 38 (7%) |
+| Nazlet El-Semman | 509 | 36 (7%) |
 | Haram and Faisal | 71 | 1 (1%) |
 | Giza Plateau | 98 | 0 (0%) |
 | Rest of the map | 168 | 46 (27%) |
@@ -159,7 +159,7 @@ Mapped nodes only (`natural=tree`, `highway=street_lamp`, shops and amenities, `
 | Sayyida Zeinab | 8681 | 20 | 0 | 94 | 20 |
 | Dokki and Agouza | 10770 | 344 | 0 | 409 | 36 |
 | Ramses and Azbakeya | 16961 | 132 | 37 | 186 | 14 |
-| Nazlet El-Semman | 18158 | 357 | 0 | 449 | 28 |
+| Nazlet El-Semman | 18156 | 357 | 0 | 449 | 28 |
 | Haram and Faisal | 39638 | 0 | 33 | 349 | 0 |
 | Giza Plateau | 571 | 0 | 0 | 15 | 5 |
 | Rest of the map | 8092 | 36 | 0 | 37 | 21 |

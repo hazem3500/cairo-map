@@ -1,16 +1,16 @@
 {
-  "total": 206276,
-  "realOutlines": 188460,
-  "realHeights": 162544,
+  "total": 206274,
+  "realOutlines": 188458,
+  "realHeights": 162542,
   "invented": 17816,
   "outline": {
-    "osm": 31458,
+    "osm": 31456,
     "open-buildings": 157002,
     "by-hand": 0,
     "filler": 17816
   },
   "height": {
-    "osm-height": 548,
+    "osm-height": 546,
     "osm-levels": 362,
     "open-buildings": 161634,
     "by-hand": 0,
@@ -63,9 +63,9 @@
     "streets": 32662
   },
   "heightCheck": {
-    "known": 910,
+    "known": 908,
     "compared": 876,
-    "noSignal": 24,
+    "noSignal": 22,
     "atCap": 10,
     "raster": {
       "n": 876,

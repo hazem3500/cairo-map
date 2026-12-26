@@ -34,7 +34,7 @@
         "w1104471469",
         "w1104471470"
       ],
-      "replacesNote": "r446128 is the mosque, w1104471451 to w1104471470 are its mapped parts (domes, minarets, the stepped masses)",
+      "replacesNote": "w4420397, w4420396 and w4420398 are the outlines of the three great pyramids; w540058405 is the Sphinx and w24585237, w540058406 and w540058407 its three mapped building parts (the orange blocks); w25416060, w25416067 and w25416093 are the three small pyramids beside Menkaure's and w198032492, w219797724 (Meritites I) and w219797726 (Henutsen) the three beside Khufu's",
       "clear": {
         "x": [
           -42,
@@ -147,7 +147,12 @@
         "w25416060",
         "w25416067",
         "w25416093",
-        "w198032492"
+        "w198032492",
+        "w219797724",
+        "w219797726",
+        "w24585237",
+        "w540058406",
+        "w540058407"
       ],
       "replacesNote": "w4420397, w4420396 and w4420398 are the outlines of the three great pyramids, w540058405 the Sphinx, w25416060, w25416067 and w25416093 the three small pyramids beside Menkaure's w198032492 and w219797726 two of the three beside Khufu's",
       "clear": {

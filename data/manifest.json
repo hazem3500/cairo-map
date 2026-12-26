@@ -191,12 +191,12 @@
    "name": "The Giza pyramids and the Great Sphinx",
    "ar": "أهرامات الجيزة وأبو الهول",
    "file": "models/giza.json",
-   "bytes": 4648,
-   "sha256": "d2ff6cc2b862c141a005ac507a1acb99e08fdb0771a6b2353acc1c1ec8323631",
+   "bytes": 5025,
+   "sha256": "6549f844edbd582787d00dbd1e496877f8ae4b5c8807041f4aa0994b315d0ca6",
    "x": -9779.65,
    "z": 7210.52,
    "heading": 180,
-   "triangles": 336,
+   "triangles": 352,
    "replaces": [
     "w4420397",
     "w4420396",
@@ -205,7 +205,12 @@
     "w25416060",
     "w25416067",
     "w25416093",
-    "w198032492"
+    "w198032492",
+    "w219797724",
+    "w219797726",
+    "w24585237",
+    "w540058406",
+    "w540058407"
    ],
    "part": "giza",
    "licence": "ODbL-1.0",
@@ -293,9 +298,9 @@
    "col": -10,
    "row": 7,
    "file": "tiles/-10_7.bin",
-   "bytes": 55640,
-   "sha256": "b14c597b3a47d27b8e19c40d6d28796f6cf08d08f154532ad5acd7acee3a9bbd",
-   "buildings": 758
+   "bytes": 55073,
+   "sha256": "43bf1c7614a33c968a0fd5086912107fe8436a6923a1ab09089f40f66ce97b8d",
+   "buildings": 753
   },
   {
    "id": "-10_8",
@@ -2290,18 +2295,18 @@
   }
  ],
  "stats": {
-  "total": 206276,
-  "realOutlines": 188460,
-  "realHeights": 162544,
+  "total": 206274,
+  "realOutlines": 188458,
+  "realHeights": 162542,
   "invented": 17816,
   "outline": {
-   "osm": 31458,
+   "osm": 31456,
    "open-buildings": 157002,
    "by-hand": 0,
    "filler": 17816
   },
   "height": {
-   "osm-height": 548,
+   "osm-height": 546,
    "osm-levels": 362,
    "open-buildings": 161634,
    "by-hand": 0,
@@ -2354,9 +2359,9 @@
    "streets": 32662
   },
   "heightCheck": {
-   "known": 910,
+   "known": 908,
    "compared": 876,
-   "noSignal": 24,
+   "noSignal": 22,
    "atCap": 10,
    "raster": {
     "n": 876,

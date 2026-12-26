@@ -251,10 +251,10 @@ ignore the parts and draw the Giza tiles on the first part's ground, edge-clampe
 | Height error (mapped buildings that the raster saw) | 6.1 m on average, 505 buildings | 8.4 m on average, 876 buildings |
 
 The Giza model now stands on the real ground (Khafre's pyramid comes out about 11 m higher than Khufu's, as published; the
-Sphinx's terrace is about 36 m lower), and the three small pyramids beside Menkaure's and two of the three beside Khufu's are
-in. The far landmark stays on the horizon until the camera is close to the plateau, then the model takes over without a
+Sphinx's terrace is about 36 m lower), and the three small pyramids beside Menkaure's and the three beside Khufu's are in
+(the Sphinx's own OSM boxes are replaced by the model). The far landmark stays on the horizon until the camera is close to the plateau, then the model takes over without a
 visible change. Districts: Haram and Faisal, Nazlet El-Semman, and the plateau (the one hand-drawn ring, since OSM has no
-polygon for it). Still to do: the middle queen's pyramid beside Khufu's (not in OSM), the causeways, the filler blocks in the new area
+polygon for it). Still to do: the causeways, the filler blocks in the new area
 (about 12% of its buildings are invented), and more trees and detail in Haram and Faisal, where OSM has little.
 
 **Next rings:** Heliopolis, Maadi, and the Imbaba/Omraneya arm north of Giza if wanted.
