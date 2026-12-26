@@ -31,7 +31,7 @@ const dispose = o => o.geometry && !o.geometry.userData.shared && o.geometry.dis
 export class CairoMap extends THREE.Group {
     /**
      * @param {string} url the data folder (with manifest.json), ending in a slash
-     * @param {object} [opts] radius: metres around the camera to keep loaded (default 2200); showFiller: draw the
+     * @param {object} [opts] radius: metres around the camera to keep loaded (default 1900: the map is 9 km across, so what is kept is a window on it, nearest tiles first); showFiller: draw the
      *   invented filler blocks (default true); showPois: a pin over each shop, café, mosque and other place (default false; `pois()` works either way); colourBySource: colour buildings by where their height came from; colourByDistrict: one flat colour per district (see `districtColours`);
      *   palette: colours (see defaultPalette); ground: false to ignore the ground layer and lie everything flat;
      *   models: false to skip the hand-built models (the Citadel; what they replace stays out of the tiles either way);
@@ -60,7 +60,7 @@ export class CairoMap extends THREE.Group {
         this.name = "cairo-map"
         this.url = url
         this.manifest = manifest
-        this.opts = { radius: 2200, showFiller: true, colourBySource: false, colourByDistrict: false, palette: defaultPalette, ...opts, ground: typeof opts.ground === "object" ? opts.ground : null }
+        this.opts = { radius: 1900, showFiller: true, colourBySource: false, colourByDistrict: false, palette: defaultPalette, ...opts, ground: typeof opts.ground === "object" ? opts.ground : null }
         this.tiles = new Map() // key -> { state, group, data }
         this.landmarks = manifest.landmarks
         this.models = new Map() // id -> THREE.Group
@@ -74,14 +74,17 @@ export class CairoMap extends THREE.Group {
         this.worldToLocal(p)
         // Look a little ahead of the camera, and further when it flies high.
         const reach = this.opts.radius + Math.max(0, p.y) * 1.5
+        const wanted = []
         for (const t of this.manifest.tiles) {
             const key = `${t.col}_${t.row}`
             const cx = (t.col + 0.5) * size, cz = (t.row + 0.5) * size
             const d = Math.max(0, Math.hypot(cx - p.x, cz - p.z) - size * 0.71)
             const have = this.tiles.get(key)
-            if (d < reach && !have) this.#load(key, t)
+            if (d < reach && !have) wanted.push([d, key, t])
             else if (d > reach * 1.4 && have?.group) this.#drop(key)
         }
+        // The nearest tiles are asked for first, so the first view fills in from under the camera outwards.
+        for (const [, key, t] of wanted.sort((a, b) => a[0] - b[0])) this.#load(key, t)
     }
 
     /** Resolves when every tile within reach of the camera has loaded. */
