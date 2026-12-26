@@ -114,7 +114,7 @@ document.getElementById("stats").textContent =
 
 const places = document.getElementById("places")
 const featured = ["tahrir", "tower", "museum", "qasr-al-nil", "zamalek", "khan", "azhar", "sultan-hassan", "citadel", "giza"]
-const farPlaces = (city.manifest.far ?? []).map(m => ({ id: m.id, name: m.name.replace(/^The /, "").replace(/ and the .*/, ""), x: m.x, y: m.y, z: m.z }))
+const farPlaces = (city.manifest.far ?? []).map(m => ({ id: m.id, name: m.name.replace(/^The /, "").replace(/ and the .*/, ""), x: m.x, y: m.y, z: m.z, replacedBy: m.replacedBy }))
 let flight = null
 for (const id of featured) {
     const l = city.landmarks.find(l => l.id === id) ?? farPlaces.find(l => l.id === id)
@@ -306,7 +306,11 @@ renderer.setAnimationLoop(() => {
     })
     for (const t of tags) {
         const gy = t.l.y ?? groundAt(t.l.x, t.l.z)
-        t.v.set(t.l.x, gy + (t.l.far ? 400 : 40), t.l.z).project(camera)
+        // A far landmark's label floats 400 m over its far plateau; once the real model has taken over (it is shown, the far one hidden) it sits just over the model's top.
+        const real = t.l.replacedBy && city.models.get(t.l.replacedBy)
+        if (real?.visible) t.top ??= new THREE.Box3().setFromObject(real).max.y
+        const onModel = real?.visible && t.top !== undefined
+        t.v.set(t.l.x, onModel ? t.top + 8 : gy + (t.l.far ? 400 : 40), t.l.z).project(camera)
         const far = camera.position.distanceTo(new THREE.Vector3(t.l.x, gy, t.l.z))
         const show = t.v.z < 1 && Math.abs(t.v.x) < 1.1 && Math.abs(t.v.y) < 1.1 && far < (t.l.far ?? (walk ? 260 : 2600))
         t.el.style.display = show ? "" : "none"

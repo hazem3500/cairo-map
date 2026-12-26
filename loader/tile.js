@@ -38,6 +38,15 @@ export const defaultPalette = {
 }
 
 const vary = (col, t, amount = 0.08) => col.map(v => Math.min(1, v * (1 - amount + 2 * amount * t)))
+/**
+ * A colour OSM tags on a wall or roof, taken through the same palette and weathering as everything else: sun and dust fade
+ * it toward grey, it is nudged toward the district's sand, and it is a little darker than the paint on the tin. Without it
+ * a tag such as roof:colour=#f69b3c draws a glowing orange block among sandstone.
+ */
+const weathered = (col, sand) => {
+    const lum = 0.3 * col[0] + 0.59 * col[1] + 0.11 * col[2]
+    return col.map((v, i) => Math.min(1, (lum + (v - lum) * 0.55) * 0.75 * 0.9 + sand[i] * 0.25 * 0.9))
+}
 const hash = n => {
     let x = (n | 0) ^ 0x9e3779b9
     x = Math.imul(x ^ (x >>> 16), 0x85ebca6b)
@@ -150,10 +159,11 @@ export function buildTile(tile, manifest, opts = {}) {
         const dc = character[b.district]
         const swatch = dc?.walls.length ? dc.walls[Math.floor(hash(Math.round(b.pts[0] * 10) ^ 0x55aa) * dc.walls.length)] : null
         const tagged = b.paint && b.paint.wall >= 0 ? b.paint.wall : b.paint?.material ? pal.material[b.paint.material] : null
-        const base = opts.colourBySource ? sourceCol(b) : opts.colourByDistrict ? rgb(pal.district[b.district % pal.district.length]) : rgb(tagged ?? pal.use[b.use] ?? swatch ?? pal.style[style] ?? pal.style.plaster)
+        const sand = rgb(swatch ?? pal.style[style] ?? pal.style.plaster)
+        const base = opts.colourBySource ? sourceCol(b) : opts.colourByDistrict ? rgb(pal.district[b.district % pal.district.length]) : b.paint?.wall >= 0 ? weathered(rgb(tagged), sand) : rgb(tagged ?? pal.use[b.use] ?? swatch ?? pal.style[style] ?? pal.style.plaster)
         const col = vary(base, t)
         // A pitched roof takes the district's roof colour; a flat one (most of Cairo) is the wall's colour a little darker, like weathered concrete.
-        const tagRoof = b.paint && b.paint.roof >= 0 ? rgb(b.paint.roof) : null
+        const tagRoof = b.paint && b.paint.roof >= 0 ? weathered(rgb(b.paint.roof), sand) : null
         const pitched = steps && b.roof !== "dome" && b.roof !== "onion"
         const roofBase = opts.colourByDistrict ? base : tagRoof ?? (pitched ? rgb(dc?.roof ?? pal.roof) : dc?.walls.length && !opts.colourBySource ? base.map(v => v * 0.86) : rgb(pal.roof))
         let top = b.height
