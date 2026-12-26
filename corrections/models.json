@@ -139,7 +139,27 @@
       ],
       "heading": 180,
       "part": "giza",
-      "replaces": []
+      "replaces": [
+        "w4420397",
+        "w4420396",
+        "w4420398",
+        "w540058405",
+        "w25416060",
+        "w25416067",
+        "w25416093",
+        "w198032492"
+      ],
+      "replacesNote": "w4420397, w4420396 and w4420398 are the outlines of the three great pyramids, w540058405 the Sphinx, w25416060, w25416067 and w25416093 the three small pyramids beside Menkaure's and w198032492 the one beside Khufu's",
+      "clear": {
+        "x": [
+          -640,
+          380
+        ],
+        "z": [
+          -130,
+          840
+        ]
+      }
     }
   ],
   "far": [

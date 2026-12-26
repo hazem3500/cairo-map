@@ -271,6 +271,98 @@
     "sphinx"
    ],
    "note": "head and royal headcloth, 20 m above the ground"
+  },
+  {
+   "id": "queen.menkaure.a",
+   "kind": "frustum",
+   "material": "limestone",
+   "on": "ground",
+   "at": [
+    -569.4,
+    0,
+    834.4
+   ],
+   "group": "queen.menkaure.a",
+   "size": [
+    35,
+    35
+   ],
+   "top": [
+    1.08,
+    1.08
+   ],
+   "h": 21.2,
+   "sink": 1.5,
+   "note": "a small pyramid beside the king's, on its OSM outline (35 by 35 m) with the slope of the Great Pyramid; the height follows from the base and that slope"
+  },
+  {
+   "id": "queen.menkaure.b",
+   "kind": "frustum",
+   "material": "limestone",
+   "on": "ground",
+   "at": [
+    -617.0,
+    0,
+    833.4
+   ],
+   "group": "queen.menkaure.b",
+   "size": [
+    32,
+    31
+   ],
+   "top": [
+    1.92,
+    0.92
+   ],
+   "h": 18.8,
+   "sink": 1.5,
+   "note": "a small pyramid beside the king's, on its OSM outline (32 by 31 m) with the slope of the Great Pyramid; the height follows from the base and that slope"
+  },
+  {
+   "id": "queen.menkaure.c",
+   "kind": "frustum",
+   "material": "limestone",
+   "on": "ground",
+   "at": [
+    -662.2,
+    0,
+    835.0
+   ],
+   "group": "queen.menkaure.c",
+   "size": [
+    30,
+    28
+   ],
+   "top": [
+    2.8,
+    0.8
+   ],
+   "h": 17.0,
+   "sink": 1.5,
+   "note": "a small pyramid beside the king's, on its OSM outline (30 by 28 m) with the slope of the Great Pyramid; the height follows from the base and that slope"
+  },
+  {
+   "id": "queen.khufu.g1a",
+   "kind": "frustum",
+   "material": "limestone",
+   "on": "ground",
+   "at": [
+    192.7,
+    0,
+    33.4
+   ],
+   "group": "queen.khufu.g1a",
+   "size": [
+    44,
+    44
+   ],
+   "top": [
+    1.28,
+    1.28
+   ],
+   "h": 26.7,
+   "sink": 1.5,
+   "note": "a small pyramid beside the king's, on its OSM outline (44 by 44 m) with the slope of the Great Pyramid; the height follows from the base and that slope"
   }
  ]
 }
