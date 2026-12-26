@@ -363,6 +363,29 @@
    "h": 26.7,
    "sink": 1.5,
    "note": "a small pyramid beside the king's, on its OSM outline (44 by 44 m) with the slope of the Great Pyramid; the height follows from the base and that slope"
+  },
+  {
+   "id": "queen.khufu.g1c",
+   "kind": "frustum",
+   "material": "limestone",
+   "on": "ground",
+   "at": [
+    192.0,
+    null,
+    142.9
+   ],
+   "group": "queen.khufu.g1c",
+   "size": [
+    46,
+    46
+   ],
+   "top": [
+    1.28,
+    1.28
+   ],
+   "h": 27.9,
+   "sink": 1.5,
+   "note": "Henutsen's pyramid, the southern of the three beside the king's, on its OSM outline (46 by 47 m) with the slope of the Great Pyramid; the height follows from the base and that slope"
   }
  ]
 }

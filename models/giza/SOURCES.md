@@ -20,7 +20,7 @@ from the city until the Giza tiles have loaded; it reads its plateau height from
 | The Great Sphinx: 73 m long, 19 m wide at the haunches, 20 m high, facing east | Wikipedia, "Great Sphinx of Giza" (read 2026-12-25) | CC BY-SA 4.0 |
 | Layout: Khafre's and Menkaure's pyramids a few hundred metres south-west of the Great Pyramid, in a line; the Sphinx on the east side | Wikipedia, "Giza pyramid complex" (read 2026-12-25) | CC BY-SA 4.0 |
 | Plateau height above Tahrir: **read from the ground** (`ground-giza.bin`, Copernicus DEM GLO-30, smoothed to bare ground, then levelled under each pyramid by the plateaus in `corrections/ground.json`): 34.7 m at the Great Pyramid, 46.0 m at Khafre's (about 11 m higher, as published), 42.7 m at Menkaure's, and the Sphinx's terrace 1.8 m below Tahrir. This replaces the hand-set 38 m; the far landmark `far.json` reads the same height | Copernicus DEM GLO-30 Public | Copernicus licence (in the ground file) |
-| The queens' pyramids: the three beside Menkaure's (sides 35, 32 and 30 m) and the eastern one of Khufu's (G1-a, 44 m): sides from the OSM outlines of the same ways, height from the pyramids' 51.34 degree slope; the other two of Khufu's are not mapped in OSM and not modelled | OpenStreetMap (positions and outlines) | ODbL 1.0 |
+| The queens' pyramids: the three beside Menkaure's (sides 35, 32 and 30 m) and two of the three beside Khufu's (G1-a, 44 m, and Henutsen's G1-c, 46 m): sides from the OSM outlines of the same ways, height from the pyramids' 51.34 degree slope; the middle one (G1-b) is not mapped in OSM and not modelled | OpenStreetMap (positions and outlines) | ODbL 1.0 |
 
 The OSM outlines of the three pyramids are a little off the published sizes (210, 231 and 99 m); the published sizes
 win, the OSM centres give the position. The model's own sides run exactly north to south and east to west (the real
@@ -32,7 +32,7 @@ ones are within about a tenth of a degree of that).
   Khafre has its lighter casing on the top third, Menkaure its darker granite band at the base.
 - The Sphinx is five blocks (body, two forepaws, chest and head) at the right overall length, width and height. Its
   face, headcloth and the temple in front are not modelled.
-- Not modelled: two of the queens' pyramids beside Khufu's (not mapped in OSM), the causeways, the mastaba fields.
+- Not modelled: the middle queen's pyramid beside Khufu's (not mapped in OSM), the causeways, the mastaba fields.
 - The queens' pyramids are plain frustums with a flat 0.4 m top, sides and slope as in the table.
 - Near the pyramids the ground is the real one (about 30 m of DEM cells smoothed to bare ground), with a level patch under
   each pyramid and the Sphinx so they rest flat; the escarpment is as rough as a 30 m grid allows.

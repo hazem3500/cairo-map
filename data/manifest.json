@@ -191,12 +191,12 @@
    "name": "The Giza pyramids and the Great Sphinx",
    "ar": "أهرامات الجيزة وأبو الهول",
    "file": "models/giza.json",
-   "bytes": 4277,
-   "sha256": "e7f2a8a1923e38068572ea235535ec93985bd007cb4dd9a8edf73a3ace528481",
+   "bytes": 4648,
+   "sha256": "d2ff6cc2b862c141a005ac507a1acb99e08fdb0771a6b2353acc1c1ec8323631",
    "x": -9779.65,
    "z": 7210.52,
    "heading": 180,
-   "triangles": 320,
+   "triangles": 336,
    "replaces": [
     "w4420397",
     "w4420396",
@@ -294,7 +294,7 @@
    "row": 7,
    "file": "tiles/-10_7.bin",
    "bytes": 55640,
-   "sha256": "dff705a047e8f036be88eb00e5b2a9b4d26028803cbaca29b67bab1b0c86b6ec",
+   "sha256": "b14c597b3a47d27b8e19c40d6d28796f6cf08d08f154532ad5acd7acee3a9bbd",
    "buildings": 758
   },
   {

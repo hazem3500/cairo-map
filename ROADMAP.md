@@ -128,8 +128,9 @@ underpasses still lie on the surface.
 - The Nile bridges and the corniche: decks, railings, lamp rhythm, the river walls.
 - **Done: the pyramids at their real distance** (`models/giza/`): Khufu, Khafre, Menkaure and the Sphinx, 12.15 km from
   Tahrir (12.17 km on the globe), on the horizon of the default view and the `giza` view, as a *far landmark* (no tiles
-  needed there; `docs/FORMAT.md`, Far landmarks). Next: the Giza tiles (step 7), the queens' pyramids and the causeways,
-  a real ground model under the plateau, and a pulled-in version as an option for games.
+  needed there; `docs/FORMAT.md`, Far landmarks). Since ring 2 of step 7 the pyramids stand on real tiles and ground, with
+  the queens' pyramids; the far landmark remains as the fallback until those tiles load. Next: the causeways and a pulled-in
+  version as an option for games.
 - **Mosque, round 6:** smooth pale ribbed domes, plain sandstone minarets, a window band on the drums. Still to do: carved
   wall panels, window surrounds, the mihrab apse and the interior.
 
@@ -192,7 +193,7 @@ maps few), parked cars and people, lane lines that follow lanes and arrows, sign
 in the tiles), arched ground floors, rustication by the real building, window rows that follow the real building's bays,
 and roofs: a rooftop clutter of water tanks and aerials.
 
-## 7. Grow outwards, tile by tile (first ring done)
+## 7. Grow outwards, tile by tile (two rings done)
 
 The tiles and the loader already stream, so growing is a bigger box in `pipeline/area.json` plus the checks above. Tile
 ids and their meaning never change (the origin stays at Tahrir); a bigger area only adds tiles and fills the edge ones.
@@ -228,7 +229,35 @@ slope), so those keep a district guess; guessed heights were drawn again for the
 a footprint in the file, which moved); Abbasiya, Dar al-Salam and the north-east of the box have no district of their own
 yet and read as "the rest of the map"; Zamalek's and Mohandessin's streets have few trees in OSM.
 
-**Next rings:** Giza out to the pyramids (the pyramids stay a far landmark until their tiles exist), Heliopolis, Maadi.
+**Ring 2 (done): Giza out to the plateau.** The map is now two rectangles ("parts", `docs/FORMAT.md`, Parts): the centre as
+before and a Giza block of 7.0 by 5.4 km (38 km², south 29.965, west 31.118, north 30.014, east 31.19) that shares a 2 km
+edge with it where Haram Street crosses. It holds Giza Square's west side, Faisal and Haram streets, Nazlet El-Semman and
+the plateau. *Why not one rectangle:* a box from Tahrir to the pyramids would be 16 by 12.4 km (197 km²), and most of
+the extra would be Imbaba and Omraneya to the north and the Maadi side to the south, which nobody asked for yet. A
+corridor costs a format change (1.5: `manifest.parts`, one ground file per part) but old readers keep working: they
+ignore the parts and draw the Giza tiles on the first part's ground, edge-clamped.
+
+| | Before | After |
+| --- | ---: | ---: |
+| Area | 81 km² | 119 km² |
+| Buildings | 131,226 | 206,276 |
+| Real outlines | 122,152 (93.1%) | 188,460 (91.4%) |
+| Real heights | 85,609 (65.2%) | 162,544 (78.8%) |
+| Tiles | 100 | 145 |
+| Tile data | 8.74 MB | 13.13 MB |
+| Ground | 0.72 MB | 0.72 MB, and 1.14 MB for the Giza part, loaded only near it |
+| Tahrir view: tiles and tile data fetched | 32, 3.5 MB | 32, 3.5 MB |
+| Plateau height at the Great Pyramid, above Tahrir | 38 m, set by hand | 34.7 m, read from the ground |
+| Height error (mapped buildings that the raster saw) | 6.1 m on average, 505 buildings | 8.4 m on average, 876 buildings |
+
+The Giza model now stands on the real ground (Khafre's pyramid comes out about 11 m higher than Khufu's, as published; the
+Sphinx's terrace is about 36 m lower), and the three small pyramids beside Menkaure's and two of the three beside Khufu's are
+in. The far landmark stays on the horizon until the camera is close to the plateau, then the model takes over without a
+visible change. Districts: Haram and Faisal, Nazlet El-Semman, and the plateau (the one hand-drawn ring, since OSM has no
+polygon for it). Still to do: the middle queen's pyramid beside Khufu's (not in OSM), the causeways, the filler blocks in the new area
+(about 12% of its buildings are invented), and more trees and detail in Haram and Faisal, where OSM has little.
+
+**Next rings:** Heliopolis, Maadi, and the Imbaba/Omraneya arm north of Giza if wanted.
 
 ## What street-level games need
 
