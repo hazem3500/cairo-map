@@ -15,6 +15,20 @@ for (const v of views) {
     await page.waitForFunction(() => window.cairoReady, null, { timeout: 60000 })
     await page.evaluate(() => window.cairoReady)
     await page.waitForTimeout(500)
+    // Cost of the view: draw calls and triangles of one frame, and the mean time of 20 frames (software rendering here, so compare runs, not absolute numbers).
+    const cost = await page.evaluate(async () => {
+        const { renderer, scene, camera } = window.cairo
+        renderer.info.autoReset = true
+        renderer.render(scene, camera)
+        const { calls, triangles } = renderer.info.render
+        const t0 = performance.now()
+        for (let i = 0; i < 20; i++) {
+            renderer.render(scene, camera)
+            renderer.getContext().finish()
+        }
+        return { calls, triangles, ms: Math.round((performance.now() - t0) / 20) }
+    })
+    console.log(`${v}: ${cost.calls} draw calls, ${cost.triangles} triangles, ${cost.ms} ms/frame`)
     const jpg = process.env.SHOT_EXT === "jpg"
     const file = `${outDir}/${process.env.SHOT_PREFIX ?? ""}${v}.${jpg ? "jpg" : "png"}`
     await page.screenshot({ path: file, timeout: 120000, ...(jpg ? { type: "jpeg", quality: 86 } : {}) })

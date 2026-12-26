@@ -17,8 +17,27 @@ scene.add(new THREE.HemisphereLight(0xfff4e0, 0x8a6f50, 1.6))
 const sun = new THREE.DirectionalLight(0xffe2b8, 2.2)
 sun.castShadow = true
 sun.shadow.mapSize.set(2048, 2048)
-Object.assign(sun.shadow.camera, { left: -700, right: 700, top: 700, bottom: -700, near: 10, far: 3000 })
-sun.shadow.bias = -0.0004
+Object.assign(sun.shadow.camera, { left: -700, right: 700, top: 700, bottom: -700, near: 10, far: 4000 })
+sun.shadow.bias = -0.0002
+sun.shadow.normalBias = 0.2
+const SUN_DIR = new THREE.Vector3(-900, 1400, 700).normalize()
+// The shadow map covers a box fitted to what the camera sees: about a street's length when walking (a texel is 10 cm),
+// up to the whole view from above. Its centre moves in whole texels, so edges don't crawl.
+const shadowRight = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), SUN_DIR).normalize()
+const shadowUp = new THREE.Vector3().crossVectors(SUN_DIR, shadowRight)
+function fitShadow(centre, half) {
+    const cam = sun.shadow.camera
+    if (cam.right !== half) {
+        Object.assign(cam, { left: -half, right: half, top: half, bottom: -half })
+        cam.updateProjectionMatrix()
+    }
+    const texel = (2 * half) / sun.shadow.mapSize.x
+    const a = Math.round(centre.dot(shadowRight) / texel) * texel, b = Math.round(centre.dot(shadowUp) / texel) * texel
+    const c = centre.dot(SUN_DIR)
+    sun.target.position.copy(shadowRight).multiplyScalar(a).addScaledVector(shadowUp, b).addScaledVector(SUN_DIR, c)
+    sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 1800)
+    sun.target.updateMatrixWorld()
+}
 scene.add(sun, sun.target)
 
 const camera = new THREE.PerspectiveCamera(50, 1, 2, 120000) // far enough for the valley floor to reach the horizon
@@ -247,8 +266,8 @@ renderer.setAnimationLoop(() => {
         camera.position.y = Math.max(camera.position.y, groundAt(camera.position.x, camera.position.z) + 3) // never below the ground
     }
     city.update(camera)
-    sun.position.copy(controls.target).add(new THREE.Vector3(-900, 1400, 700))
-    sun.target.position.copy(controls.target)
+    if (walk) fitShadow(camera.position.clone().addScaledVector(new THREE.Vector3(Math.sin(walk.heading), 0, -Math.cos(walk.heading)), 55), 110)
+    else fitShadow(controls.target, Math.min(700, Math.max(110, camera.position.distanceTo(controls.target) * 1.1)))
     renderer.render(scene, camera)
     // Names of the places within 70 m while they are shown and the view is at street level.
     const near = walk && showPois.checked ? city.pois(camera.position, 110).filter(p => p.name || p.nameAr).slice(0, 14) : []
@@ -280,7 +299,7 @@ renderer.setAnimationLoop(() => {
         if (show) t.el.style.transform = `translate(${((t.v.x + 1) / 2) * innerWidth}px, ${((1 - t.v.y) / 2) * innerHeight}px) translate(-50%, -100%)`
     }
 })
-window.cairo = { city, camera, controls, scene }
+window.cairo = { city, camera, controls, scene, renderer }
 if (view.walk) enterWalk(...view.walk)
 // Lets tools wait until the first view has fully loaded.
 if (!walk) controls.update()
