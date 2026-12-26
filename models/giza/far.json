@@ -83,7 +83,7 @@
    "id": "khafre.core",
    "kind": "frustum",
    "material": "limestone",
-   "on": "ground",
+   "on": "khafre.rock",
    "at": [
     -334.9,
     null,
