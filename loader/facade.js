@@ -33,14 +33,13 @@ export function floorsOf(style, height, levels = 0) {
 
 const vertex = {
     head: `attribute vec4 aFace; attribute vec4 aWall;
-varying vec4 vFace; varying vec4 vWall; varying vec3 vWorld; varying vec3 vNrm;`,
-    normal: `vNrm = normalize(mat3(modelMatrix) * objectNormal);`,
+varying vec4 vFace; varying vec4 vWall; varying vec3 vWorld;`,
     project: `vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
 vFace = vec4(aFace.x, aFace.y * 0.01, aFace.z * 0.01 - 200.0, aFace.w * 0.01 - 200.0);
 vWall = vec4(aWall.x * 0.01, aWall.y * 0.01, aWall.z, aWall.w * 0.001);`,
 }
 
-const fragmentHead = `varying vec4 vFace; varying vec4 vWall; varying vec3 vWorld; varying vec3 vNrm;
+const fragmentHead = `varying vec4 vFace; varying vec4 vWall; varying vec3 vWorld;
 float hash13(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float vnoise(vec2 p) {
     vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -144,7 +143,7 @@ vec3 facade(vec3 wall, float s, float h, float top, float u, float len, float se
 }`
 
 const fragmentUse = `
-if (vFace.x > 0.5 && abs(vNrm.y) < 0.5) {
+if (vFace.x > 0.5) { // only walls carry a style: roofs and everything else have 0
     float dist = distance(vWorld, cameraPosition);
     float h = vWorld.y - vFace.z, u = vWall.x, seed = vWall.w;
     vec3 wall = diffuseColor.rgb;
@@ -172,7 +171,6 @@ export function facadeMaterial() {
     mat.onBeforeCompile = shader => {
         shader.vertexShader = shader.vertexShader
             .replace("void main() {", `${vertex.head}\nvoid main() {`)
-            .replace("#include <beginnormal_vertex>", `#include <beginnormal_vertex>\n${vertex.normal}`)
             .replace("#include <project_vertex>", `#include <project_vertex>\n${vertex.project}`)
         shader.fragmentShader = shader.fragmentShader
             .replace("void main() {", `${fragmentHead}\nvoid main() {`)
