@@ -386,13 +386,15 @@
         "note": "Neighbourhood polygons of the old walled city, Darb al-Ahmar, the Citadel foot and the Khalifa quarter, 43 in all"
       },
       "walls": [
+        "#b4654a",
+        "#a8603f",
+        "#b9704f",
+        "#9f5f48",
         "#c4a67c",
-        "#b8996d",
-        "#cdb089",
-        "#a98c62"
+        "#b8996d"
       ],
       "roof": "#aa9068",
-      "material": "stone",
+      "material": "brick",
       "roofs": {
         "flat": 1
       },

@@ -773,13 +773,15 @@
    "era": "From 969: Fatimid, Ayyubid, Mamluk and Ottoman Cairo, with the great Mamluk monuments and the dense lanes between them",
    "about": "The medieval city from the Muslim conquest to Khedive Ismail's expansion: the walled old city, the area around the Citadel, with Mamluk religious and funerary complexes and the souqs along the old main avenue. It is one of the most overcrowded parts of the city.",
    "walls": [
+    "#b4654a",
+    "#a8603f",
+    "#b9704f",
+    "#9f5f48",
     "#c4a67c",
-    "#b8996d",
-    "#cdb089",
-    "#a98c62"
+    "#b8996d"
    ],
    "roof": "#aa9068",
-   "material": "stone",
+   "material": "brick",
    "border": {
     "source": "osm",
     "note": "Neighbourhood polygons of the old walled city, Darb al-Ahmar, the Citadel foot and the Khalifa quarter, 43 in all"
