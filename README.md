@@ -1,5 +1,8 @@
 # cairo-map
 
+> [!IMPORTANT]
+> **This project has moved to [hazem3500/cairo-rebuilt](https://github.com/hazem3500/cairo-rebuilt).** The map builder now lives there, in [`builder/`](https://github.com/hazem3500/cairo-rebuilt/tree/HEAD/builder), inside our copy of Hamza Shoukry's Cairo, rebuilt. This repository is archived: the code, data and demo stay available, with no more updates.
+
 **An open 3D map of central Cairo for the browser**, built from OpenStreetMap, Google's Open Buildings and Copernicus's elevation model: about 122,000 real building outlines, every street,
 the real ground from the Nile up the Muqattam slope, the Nile and its bridges, parks, minarets and the landmarks people know, from Mohandessin and Dokki across the river to Zamalek, Downtown, the Citadel and Al-Azhar Park, south to Old Cairo, and west across Giza (Dokki, Giza Square, Faisal and Haram streets) up onto the plateau, where the pyramids and the Sphinx stand on the real ground, 12 km from Tahrir where they really are. Clone it and
 fly around in a minute, or load it into your own three.js scene.
