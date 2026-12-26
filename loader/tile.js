@@ -2,7 +2,9 @@
 // logarithmicDepthBuffer when the camera sees kilometres. Builds the three.js objects for one decoded tile or the base layer, with a default warm-afternoon palette.
 
 import * as THREE from "three"
+import { PoiKind as PoiKinds } from "./format.js"
 import { Mesher, footprintArea } from "./mesh.js"
+import { FacadeStyle, facadeMaterial, facadeStyle, floorsOf } from "./facade.js"
 import { doors, metroSigns, pins, roadColour, sidewalks, streetMarks, trees } from "./street.js"
 
 const rgb = hex => [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255]
@@ -52,6 +54,31 @@ function roofSteps(shape, rise) {
     }
 }
 
+/** `shops(a, b, length)`: 0, or 1 + the kind of the nearest place (shop, café, bank, ...) within 6 m of the wall from a to b (points with x and y = z). */
+function shopIndex(pois) {
+    const shop = new Set(["shop", "cafe", "restaurant", "fast_food", "koshary", "bakery", "pharmacy", "bank", "market", "kiosk"])
+    const list = (pois ?? []).filter(p => shop.has(p.kind))
+    if (!list.length) return () => 0
+    const cell = 24, grid = new Map()
+    for (const p of list) {
+        const k = `${Math.floor(p.x / cell)},${Math.floor(p.z / cell)}`
+        if (!grid.has(k)) grid.set(k, [])
+        grid.get(k).push(p)
+    }
+    return (a, b) => {
+        const dx = b.x - a.x, dz = b.y - a.y, l2 = dx * dx + dz * dz || 1e-9
+        let best = 0, bestD = 6
+        for (let gx = Math.floor((Math.min(a.x, b.x) - 6) / cell); gx <= Math.floor((Math.max(a.x, b.x) + 6) / cell); gx++)
+            for (let gz = Math.floor((Math.min(a.y, b.y) - 6) / cell); gz <= Math.floor((Math.max(a.y, b.y) + 6) / cell); gz++)
+                for (const p of grid.get(`${gx},${gz}`) ?? []) {
+                    const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.y) * dz) / l2))
+                    const d = Math.hypot(p.x - (a.x + dx * t), p.z - (a.y + dz * t))
+                    if (d < bestD) [best, bestD] = [1 + PoiKinds.indexOf(p.kind), d]
+                }
+        return best
+    }
+}
+
 const hexOf = s => parseInt(String(s).slice(1), 16)
 /** A district's character from the manifest (1.3): its wall palette and roof colour, as numbers. */
 const characters = new WeakMap()
@@ -95,6 +122,7 @@ export function buildTile(tile, manifest, opts = {}) {
     streetMarks(ground, tile, pal, onGround)
 
     const character = characterOf(manifest)
+    const shops = shopIndex(tile.pois)
     const sourceCol = b => rgb(b.outline === "filler" ? pal.source.filler : b.heightFrom === "guessed" ? pal.source.guessed : pal.source.real)
     for (const b of tile.buildings) {
         if (b.outline === "filler" && opts.showFiller === false) continue
@@ -131,7 +159,13 @@ export function buildTile(tile, manifest, opts = {}) {
             }
         }
         top += high
-        walls.walls(b.pts, b.base > 0 ? b.base + high : low - 0.6, top, col, b.base > 0 ? 0.9 : 0.72)
+        const y0 = b.base > 0 ? b.base + high : low - 0.6
+        // Facade (see facade.js): floors from the wall's height, a style from the district, a shopfront where a place is within 6 m of a wall.
+        const fstyle = opts.facades === false || b.flags & 2 ? 0 : facadeStyle(style, b.paint?.material, b.use)
+        const ground = b.base > 0 ? y0 : y0 + 0.6
+        const fl = fstyle && top - ground > 3.5 ? floorsOf(fstyle, top - ground, b.levels) : null
+        const seed = hash(Math.round(b.pts[1] * 10) ^ 0x1234)
+        walls.walls(b.pts, y0, top, col, b.base > 0 ? 0.9 : 0.72, fl && ((a, c, len) => ({ face: [fstyle, fl.height, ground, top], shop: len > 3.5 ? shops(a, c, len) : 0, seed })))
         if (steps) walls.shrinkRoof(b.pts, top, roofSteps(b.roof, rise), vary(b.roof === "dome" || b.roof === "onion" ? rgb(pal.dome) : roofBase, t))
         else walls.cap(b.pts, top, vary(opts.colourBySource ? base : roofBase, t, 0.06))
         ranges.push({ end: walls.triangles, building: b, start })
@@ -170,7 +204,7 @@ export function buildTile(tile, manifest, opts = {}) {
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true })
     const add = (m, name, cast) => {
         if (!m.triangles) return null
-        const mesh = new THREE.Mesh(m.geometry(), mat)
+        const mesh = new THREE.Mesh(m.geometry(), name === "buildings" ? facadeMaterial() : mat)
         mesh.name = name
         mesh.castShadow = cast
         mesh.receiveShadow = true

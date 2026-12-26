@@ -7,6 +7,7 @@ export class Mesher {
     constructor() {
         this.p = []
         this.c = []
+        this.fv = [] // facade records (see walls): [first vertex, face, wall, length] for each wall quad
     }
     get triangles() { return this.p.length / 9 }
     tri(a, b, c, col) {
@@ -42,12 +43,18 @@ export class Mesher {
             for (const t of [[a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]]) this.#onGround(...t, y, col, g)
         } else this.tri([a[0], y + g(a[0], a[1]), a[1]], [b[0], y + g(b[0], b[1]), b[1]], [c[0], y + g(c[0], c[1]), c[1]], col)
     }
-    /** Walls around a ring from y0 to y1, facing out whichever way the ring winds. */
-    walls(ring, y0, y1, col, shade = 0.72) {
+    /**
+     * Walls around a ring from y0 to y1, facing out whichever way the ring winds. `face(a, b, length)` may return
+     * { face: [style, floor height, base y, top y], shop, seed } for a wall, which the facade shader reads (see facade.js).
+     */
+    walls(ring, y0, y1, col, shade = 0.72, face = null) {
         const pts = outward(toVec2(ring))
         for (let i = 0; i < pts.length; i++) {
             const a = pts[i], b = pts[(i + 1) % pts.length]
+            const at = this.p.length / 3
             this.quad([a.x, y0, a.y], [b.x, y0, b.y], [b.x, y1, b.y], [a.x, y1, a.y], col, shade)
+            const len = Math.hypot(b.x - a.x, b.y - a.y), f = face?.(a, b, len)
+            if (f) this.fv.push(at, f, len)
         }
     }
     /**
@@ -112,6 +119,20 @@ export class Mesher {
         g.setAttribute("color", new THREE.Float32BufferAttribute(this.c, 3))
         g.computeVertexNormals()
         g.computeBoundingSphere()
+        if (this.fv.length) {
+            // Per vertex, in 16 bits: [style, floor height cm, base y, top y (cm, +200 m)] and [along the wall cm, wall length cm, shop, seed per mille].
+            const n = this.p.length / 3, face = new Uint16Array(n * 4), wall = new Uint16Array(n * 4)
+            const along = [0, 1, 1, 0, 1, 0]
+            for (let r = 0; r < this.fv.length; r += 3) {
+                const at = this.fv[r], f = this.fv[r + 1], len = this.fv[r + 2]
+                for (let k = 0; k < 6; k++) {
+                    face.set([f.face[0], Math.round(f.face[1] * 100), Math.round((f.face[2] + 200) * 100), Math.round((f.face[3] + 200) * 100)], (at + k) * 4)
+                    wall.set([Math.round(along[k] * len * 100), Math.round(len * 100), f.shop, Math.round(f.seed * 999)], (at + k) * 4)
+                }
+            }
+            g.setAttribute("aFace", new THREE.BufferAttribute(face, 4))
+            g.setAttribute("aWall", new THREE.BufferAttribute(wall, 4))
+        }
         return g
     }
 }
