@@ -194,6 +194,31 @@
           70
         ]
       }
+    },
+    {
+      "id": "bab-zuweila",
+      "name": "Bab Zuweila: the medieval gate with its two round towers and the twin minarets of the Mosque of al-Mu'ayyad Shaykh",
+      "ar": "باب زويلة",
+      "file": "models/bab-zuweila/parts.json",
+      "at": [
+        30.042744,
+        31.257762
+      ],
+      "heading": 199,
+      "replaces": [
+        "w775853319"
+      ],
+      "replacesNote": "w775853319 is the gate's outline; the Mosque of al-Mu'ayyad Shaykh beside it (w29973662) stays as OpenStreetMap has it",
+      "clear": {
+        "x": [
+          -16,
+          16
+        ],
+        "z": [
+          -14,
+          4
+        ]
+      }
     }
   ],
   "far": [
