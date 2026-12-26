@@ -1,7 +1,7 @@
 # cairo-map
 
-**An open 3D map of central Cairo for the browser**, built from OpenStreetMap, Google's Open Buildings and Copernicus's elevation model: about 47,000 real building outlines, every street,
-the real ground from the Nile up to the Citadel's slope, the Nile and its bridges, parks, minarets and the landmarks people know, from Tahrir to the Citadel, and the Giza pyramids on the horizon, 12 km away where they really are. Clone it and
+**An open 3D map of central Cairo for the browser**, built from OpenStreetMap, Google's Open Buildings and Copernicus's elevation model: about 122,000 real building outlines, every street,
+the real ground from the Nile up the Muqattam slope, the Nile and its bridges, parks, minarets and the landmarks people know, from Mohandessin and Dokki across the river to Zamalek, Downtown, the Citadel and Al-Azhar Park, and south to Old Cairo, and the Giza pyramids on the horizon, 12 km away where they really are. Clone it and
 fly around in a minute, or load it into your own three.js scene.
 
 ![Downtown Cairo from above Tahrir Square, looking north-east toward the old city](docs/images/cairo.jpg)
@@ -48,7 +48,7 @@ renderer.setAnimationLoop(() => {
 
 The map lies on the ground plane in metres: x east, z south, y up, with Tahrir Square at the origin
 (`city.project(lat, lon)` converts). Use a renderer with `logarithmicDepthBuffer: true` when the camera sees
-kilometres. Options: `radius` (metres kept loaded around the camera), `showFiller` (draw the invented blocks),
+kilometres. Options: `radius` (metres kept loaded around the camera, 1900 by default, and more the higher it flies), `showFiller` (draw the invented blocks),
 `colourBySource`, `palette`, `ground: false` (lie everything on a flat plane). `city.ground.sample(x, z)` gives the
 height of the ground anywhere (metres above Tahrir Square's street), for putting a camera or a character on it.
 `city.pick(raycaster)` returns the building under the pointer.
@@ -102,7 +102,7 @@ The honest list of what's wrong or made up:
   above the real streets, cliffs are rounded off over about a hundred metres, and the Nile lies at one level
   (about 7 m below Tahrir, with the banks about 5 m above the water) rather than following the real walls and slopes
   of the corniche. Streets, areas and bridge decks follow it; no tunnels, underpasses or terraces.
-- **Districts have a character, read from descriptions, not measured.** Eleven districts take their borders from OSM's
+- **Districts have a character, read from descriptions, not measured.** Seventeen districts take their borders from OSM's
   neighbourhood polygons (one is cut by hand at a stated latitude; none needed a hand-drawn ring), and each has an era,
   a wall palette, a roof colour and a mix of roof shapes taken from its Wikipedia description
   ([`corrections/districts.json`](corrections/districts.json)). The colours and the roof mix are our reading of those
@@ -118,7 +118,7 @@ The honest list of what's wrong or made up:
   for about a hundred), sidewalks are mapped on a few dozen, and most trees, lamps and doors are simply not in OSM, so a walk
   down Talaat Harb Street shows bare pavement with a few pins and signs. Nothing is invented to fill that in except the
   spacing of trees along a mapped tree row; [`docs/osm-gaps.md`](docs/osm-gaps.md#street-level) lists what to map.
-- **The area is small**: about 5.6 by 5.1 km around Tahrir. The pyramids, Heliopolis and Maadi aren't in it.
+- **The area is about 9 by 9 km** around Tahrir (81 km², from Mohandessin in the west to the Muqattam edge in the east and from Zamalek's north end to Fustat in the south). The map grows ring by ring ([`ROADMAP.md`](ROADMAP.md) step 7): the pyramids, Heliopolis and Maadi aren't in it yet, and the edge tiles are cut at the box, so streets and blocks end there. The height raster saw no building for 30% of them now (14% on the first, smaller area: informal blocks and the Muqattam slope), so the share of real heights fell from 80% to 65% as the area grew; those keep their district's guess.
 
 [`ROADMAP.md`](ROADMAP.md) ranks what makes it more real next, and [`docs/osm-gaps.md`](docs/osm-gaps.md) lists what
 OpenStreetMap is missing here, so anyone can fix it at the source.
@@ -134,11 +134,11 @@ npm run map
 It fetches the area from OpenStreetMap as it was on a pinned date (`pipeline/area.json`), checks every layer against
 the checksums in `pipeline/osm.lock.json`, applies the hand corrections in [`corrections/`](corrections/README.md),
 and writes `data/`, the numbers above and the OSM gaps list. Open Buildings' polygons come as one 1.3 GB file per S2
-cell; `npm run fetch` streams the one cell over Cairo, keeps the footprints inside the area (about 12 MB of text), and
+cell; `npm run fetch` streams the one cell over Cairo, keeps the footprints inside the area (about 37 MB of text), and
 checks them against `pipeline/open-buildings.lock.json`. Set `CAIRO_MAP_OB_CACHE` to keep them outside the checkout.
 The heights come from two 1.5 GB GeoTIFFs of which it reads only the blocks over the area, with range requests and a
-small reader of its own, into a 15 MB grid pinned by `pipeline/heights.lock.json` (`CAIRO_MAP_HEIGHTS_CACHE`). The
-ground comes the same way from one block of the Copernicus DEM (about 300 KB, `pipeline/ground.lock.json`,
+small reader of its own, into a 43 MB grid pinned by `pipeline/heights.lock.json` (`CAIRO_MAP_HEIGHTS_CACHE`). The
+ground comes the same way from one block of the Copernicus DEM (about 650 KB from the two 1 degree squares the area straddles, `pipeline/ground.lock.json`,
 `CAIRO_MAP_DEM_CACHE`). The same date and corrections always give the same tiles. To move to newer OSM data, change `osmDate` and run `node pipeline/fetch.mjs --update`. It takes about a
 minute and has no dependencies beyond Node.
 

@@ -81,9 +81,9 @@ export const views = {
     qasrnil: { walk: [21.5, -253, 70] }, // Kasr El Nil Street toward Talaat Harb Square
     // The map grown outwards: Al-Azhar Park's formal garden looking west to the Citadel (as in photographs from the park), Zamalek and
     // Gezira from the Cairo Tower's height looking north to the island's end, and the Roman Babylon fortress in Coptic Cairo.
-    azhar: { from: [3150, 14, 640], target: [2330, 30, 1700], agl: true },
+    azhar: { from: [2960, 12, 330], target: [2330, 30, 1700], agl: true },
     zamaleknorth: { from: [-1060, 185, -230], target: [-1500, 0, -2400], fov: 60 },
-    coptic: { from: [-640, 36, 4420], target: [-560, 6, 4268], agl: true },
+    coptic: { from: [-600, 24, 4335], target: [-545, 8, 4240], agl: true },
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)
