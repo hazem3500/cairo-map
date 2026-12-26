@@ -112,7 +112,7 @@ The honest list of what's wrong or made up:
   in OSM here, so Bulaq, the old city and the rest are unions of shiakha polygons that we chose by hand.
 - **Roofs are mostly flat** (right for most of Cairo); domes and pyramids only where OSM maps a roof shape. Villa
   districts (Garden City, Zamalek, Manial) get some hipped and pyramidal roofs on small untagged buildings.
-- **Most landmarks are still simple shapes.** The Citadel, the Cairo Tower, the Egyptian Museum, the Sultan Hassan and Al-Rifai mosques and the pyramids are hand-built models; the rest are OSM boxes.
+- **Most landmarks are still simple shapes.** The Citadel, the Cairo Tower, the Egyptian Museum, the Sultan Hassan and Al-Rifai mosques, Al-Azhar, Bab Zuweila, Qasr el-Nil bridge and the pyramids are hand-built models; the rest are OSM boxes.
 - **Street level shows what OSM tags, and OSM tags little of it here.** Streets, trees, lamps and shops are mapped
   only here and there: a street's width is from its tags for 6 streets in 10,000 (the rest take a width by class, or from `lanes`
   for about a hundred), sidewalks are mapped on a few dozen, and most trees, lamps and doors are simply not in OSM, so a walk
@@ -160,7 +160,7 @@ traced from Google Maps or any other source whose licence doesn't allow it.
 
 ## Licences
 
-Three licences, kept apart (the hand-built models, like the Citadel, the Cairo Tower, the Egyptian Museum, the two mosques and the Giza pyramids, are part of the ODbL database; their sources, with each reference photo's author and licence, are in `models/*/SOURCES.md`):
+Three licences, kept apart (the hand-built models, like the Citadel, the Cairo Tower, the Egyptian Museum, the two mosques, Al-Azhar, Bab Zuweila, Qasr el-Nil bridge and the Giza pyramids, are part of the ODbL database; their sources, with each reference photo's author and licence, are in `models/*/SOURCES.md`):
 
 - **Map data** (`data/`, `corrections/`): © OpenStreetMap contributors and [Open Buildings](https://sites.research.google/gr/open-buildings/)
   by Google (offered under CC BY 4.0 or ODbL; we take ODbL), all under the

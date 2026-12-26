@@ -123,7 +123,16 @@ underpasses still lie on the surface.
   case is gone), the Egyptian Museum (`models/egyptian-museum/`, on one plinth because the ground slopes 2.6 m under it)
   and the Sultan Hassan and Al-Rifai mosques (`models/sultan-hassan/`, one model for the pair, on their OSM outlines).
   Next: the rest of the Citadel (Al-Nasir Muhammad's mosque, the Gawhara palace, the Police museum, Bab al-Azab) and
-  the mosque's interior, the museum's forecourt and the mosques' carved fronts and muqarnas, then Al-Azhar, Bab Zuweila.
+  the mosque's interior, the museum's forecourt and the mosques' carved fronts and muqarnas.
+- **Done in round 12: Al-Azhar, Bab Zuweila and Qasr el-Nil bridge** (`models/azhar/`, `models/bab-zuweila/`,
+  `models/qasr-el-nil/`, each with its `SOURCES.md`). Al-Azhar has its four minarets, two domes, the arcaded sahn and
+  window rows; Bab Zuweila its two round towers, the pointed passage and the twin minarets with open pavilions; the bridge
+  seven spans on round-nosed piers, rails, lamps, four pylons and four bronze lions. The bridge model sits under and beside
+  the road ribbon the build already draws, and replaces the generated lamps and piers (`replaces` may now name a bridge
+  way). Still to do: carved balconies and muqarnas on the minarets, arched windows, the gate's doors, finer lions, the
+  mosques' interiors, the Mu'ayyad mosque beside Bab Zuweila (still an OSM box with a guessed minaret). The label for the
+  Giza pyramids now stands on the real model's top once it takes over, and tagged building colours (`roof:colour`,
+  `building:colour`) go through the same weathering as every other colour, so no roof glows.
 - Minarets with their real shapes and heights, mapped in OSM where missing.
 - The Nile bridges and the corniche: decks, railings, lamp rhythm, the river walls.
 - **Done: the pyramids at their real distance** (`models/giza/`): Khufu, Khafre, Menkaure and the Sphinx, 12.15 km from
