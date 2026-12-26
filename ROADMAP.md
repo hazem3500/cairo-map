@@ -3,6 +3,19 @@
 The question every round answers: **what would make this map more detailed and more like the actual Cairo?** The
 items are ranked; each round takes the top one that isn't done, ships it, and moves the numbers in the README.
 
+### Next up, ranked
+
+1. **Minarets with their real shapes.** The plain white guessed minarets stand out next to every hand-built
+   landmark (Bab Zuweila shows it best). Use OSM minaret outlines and heights where mapped, a few period profiles
+   (Fatimid, Mamluk, Ottoman pencil) by district otherwise, and stone colours. List the unmapped ones in the gaps file.
+2. **Walls that look lived in at street level.** Walls are paler and yellower than the photos' weathered grey-brown;
+   add soot, staining and air-conditioner boxes in the facade shader, and window bays that follow each building.
+3. **Heights where the raster is blind.** The error rose to 8.4 m with Giza's informal blocks and 8.6% of buildings
+   are invented; use levels from OSM, footprint size and neighbours to guess better, and publish the new error.
+4. **Landmark detail.** Muqarnas, carved portals and window surrounds on Al-Azhar, Sultan Hassan and the Citadel;
+   Al-Azhar's minarets taller and slimmer; Bab Zuweila's minarets taller; the bridge lions sculpted, not blocky.
+5. **Grow the third ring:** Heliopolis, Maadi, Imbaba and Shubra, with the Giza causeways and the Mu'ayyad mosque.
+
 ## How every round is proved
 
 - **Measure.** The README's three numbers (real outlines, real heights, invented blocks) are rewritten by every
