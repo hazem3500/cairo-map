@@ -19,7 +19,7 @@ const area = JSON.parse(fs.readFileSync(path.join(here, "area.json"), "utf8"))
 const cache = process.env.CAIRO_MAP_CACHE || path.join(root, ".cache", "osm")
 const lockFile = path.join(here, "osm.lock.json")
 const update = process.argv.includes("--update")
-const lock = !update && fs.existsSync(lockFile) ? JSON.parse(fs.readFileSync(lockFile, "utf8")) : { osmDate: area.osmDate, bbox: area.bbox, layers: {} }
+const lock = !update && fs.existsSync(lockFile) ? JSON.parse(fs.readFileSync(lockFile, "utf8")) : { osmDate: area.osmDate, bbox: area.bbox, parts: area.parts, layers: {} }
 
 if (lock.osmDate !== area.osmDate) {
     console.error(`area.json asks for ${area.osmDate} but the lock is for ${lock.osmDate}: run with --update`)

@@ -1,8 +1,40 @@
 {
-  "name": "Central Cairo",
-  "about": "About 9.1 by 9.0 km around Tahrir Square: Downtown, Garden City, Zamalek and Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo, the Citadel and Al-Azhar Park, Dokki and Mohandessin, and Old Cairo with Roda and Fustat.",
-  "bbox": { "south": 29.995, "west": 31.19, "north": 30.076, "east": 31.284 },
-  "origin": { "lat": 30.0444, "lon": 31.2357, "name": "Tahrir Square" },
+  "name": "Cairo and Giza",
+  "about": "About 9.1 by 9.0 km around Tahrir Square (Downtown, Garden City, Zamalek and Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo, the Citadel and Al-Azhar Park, Dokki and Mohandessin, Old Cairo with Roda and Fustat), and a 7.0 by 5.4 km block of Giza to its west: Giza Square, Faisal, Haram Street and the plateau with the pyramids and the Sphinx.",
+  "bbox": {
+    "south": 29.965,
+    "west": 31.118,
+    "north": 30.076,
+    "east": 31.284
+  },
+  "bboxNote": "bbox is the box that holds every part; the parts are the real shape of the map (tiles outside them are not built)",
+  "parts": [
+    {
+      "id": "central",
+      "name": "Central Cairo",
+      "bbox": {
+        "south": 29.995,
+        "west": 31.19,
+        "north": 30.076,
+        "east": 31.284
+      }
+    },
+    {
+      "id": "giza",
+      "name": "Giza to the plateau",
+      "bbox": {
+        "south": 29.965,
+        "west": 31.118,
+        "north": 30.014,
+        "east": 31.19
+      }
+    }
+  ],
+  "origin": {
+    "lat": 30.0444,
+    "lon": 31.2357,
+    "name": "Tahrir Square"
+  },
   "tileSize": 1000,
   "osmDate": "2026-12-01T00:00:00Z",
   "overpass": "https://overpass-api.de/api/interpreter"

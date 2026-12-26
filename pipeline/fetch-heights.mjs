@@ -30,9 +30,17 @@ const update = process.argv.includes("--update")
 
 const BUCKET = "https://storage.googleapis.com/open-buildings-temporal-data/v1"
 const YEAR = "2023_06_30"
-// The two tiles of the 2023 raster (S2 cell 15, EPSG:32636, listed in manifests/15_EPSG_32636_2023_06_30.json) that
-// cover the bbox: 319912..332412 and 332412..344912 east, 3321468..3333968 north.
-const TILES = ["geotiffs/14584_2023_06_30/tile_j4OvIkwqrm8.tif", "geotiffs/14584_2023_06_30/tile_MBuNW8Pr9PQ.tif"]
+// The six tiles of the 2023 raster (S2 cell 15, EPSG:32636, listed in manifests/15_EPSG_32636_2023_06_30.json) that
+// cover the bbox (`node pipeline/find-height-tiles.mjs` lists them): three columns, 307412..319912, 319912..332412 and
+// 332412..344912 east, by two rows, 3308968..3321468 and 3321468..3333968 north. Only the blocks inside the area are read.
+const TILES = [
+    "geotiffs/14584_2023_06_30/tile_j4OvIkwqrm8.tif",
+    "geotiffs/14584_2023_06_30/tile_MBuNW8Pr9PQ.tif",
+    "geotiffs/14584_2023_06_30/tile_03ZZZsijq48.tif",
+    "geotiffs/14584_2023_06_30/tile_6FL8Lbra8o8.tif",
+    "geotiffs/14584_2023_06_30/tile_7QuhONIiSY4.tif",
+    "geotiffs/14584_2023_06_30/tile_ZEIX66sm0PA.tif",
+]
 const STEP = 4 // pixels per grid cell: 4 x 0.5 m = 2 m
 const MARGIN = 30 // metres around the bbox
 const CONCURRENCY = 8

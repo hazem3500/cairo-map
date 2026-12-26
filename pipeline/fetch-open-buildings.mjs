@@ -5,7 +5,7 @@
 //   node pipeline/fetch-open-buildings.mjs --update   fetch again and rewrite the lock
 //
 // The set is published as one gzipped CSV per S2 level-4 cell. The cell covering this area is streamed through gunzip
-// and only the footprints inside area.bbox with confidence >= MIN_CONFIDENCE are kept (a few MB); the raw download is
+// and only the footprints inside a part of the area (area.parts) with confidence >= MIN_CONFIDENCE are kept (a few MB); the raw download is
 // never stored. The lock records the source file's size and checksum and the checksum of what was kept.
 //
 // Open Buildings © Google, offered under CC BY 4.0 or ODbL 1.0; this map takes ODbL 1.0.
@@ -25,7 +25,7 @@ const lockFile = path.join(here, "open-buildings.lock.json")
 const update = process.argv.includes("--update")
 
 const BASE = "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip"
-// The one S2 level-4 cell that holds the whole bbox (checked: all four corners fall in it).
+// The one S2 level-4 cell that holds the whole area (checked: all four corners of the box that holds every part fall in it).
 const CELL = "145"
 export const MIN_CONFIDENCE = 0.7
 const url = `${BASE}/${CELL}_buildings.csv.gz`
@@ -63,7 +63,8 @@ function fields(line) {
 }
 
 async function download() {
-    const { south, west, north, east } = area.bbox
+    const parts = (area.parts ?? [{ bbox: area.bbox }]).map(p => p.bbox)
+    const inside = (lat, lon) => parts.some(b => lat >= b.south && lat <= b.north && lon >= b.west && lon <= b.east)
     const res = await fetch(url, { headers: { "user-agent": "cairo-map-pipeline/0.1 (+https://github.com/hazem3500/cairo-map)" } })
     if (!res.ok) throw new Error(`${url} answered ${res.status}`)
     const size = Number(res.headers.get("content-length"))
@@ -91,7 +92,7 @@ async function download() {
             nextNote += 1e7
         }
         const lat = Number(f[head.latitude]), lon = Number(f[head.longitude]), conf = Number(f[head.confidence])
-        if (lat < south || lat > north || lon < west || lon > east || !(conf >= MIN_CONFIDENCE)) return
+        if (!(conf >= MIN_CONFIDENCE) || !inside(lat, lon)) return
         const ring = ringOfWkt(f[head.geometry])
         // keep the finished line, not the parsed ring: the area is big enough now for the arrays to fill the heap
         if (ring) rows.push({ plus: f[head.full_plus_code] ?? "", a: ring[0][0], b: ring[0][1], line: JSON.stringify([conf, Number(f[head.area_in_meters]), f[head.full_plus_code] ?? "", ring]) })
@@ -132,6 +133,7 @@ if (update || !fs.existsSync(kept)) {
         fetched: new Date().toISOString().slice(0, 10),
         cell: CELL,
         bbox: area.bbox,
+        parts: area.parts,
         minConfidence: MIN_CONFIDENCE,
         source: r.source,
         kept: { file: path.basename(kept), rows: r.kept, sha256: sha(fs.readFileSync(kept)) },
