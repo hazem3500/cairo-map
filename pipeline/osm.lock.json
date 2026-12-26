@@ -34,6 +34,30 @@
     "districts": {
       "sha256": "fc8d704b7e58eace5ccf86911e5e271df159b29d73a586acab3abf60babce978",
       "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(way[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"];relation[\"place\"~\"^(suburb|neighbourhood|quarter|island)$\"];way[\"landuse\"=\"residential\"][\"name\"];);out geom(30.024,31.21,30.07,31.268);"
+    },
+    "trees": {
+      "sha256": "e21c22215407ffa248aa134e098e130dfac596007130687c1d907d23a8f6363b",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(node[\"natural\"=\"tree\"];way[\"natural\"=\"tree_row\"];);out geom(30.024,31.21,30.07,31.268);"
+    },
+    "lamps": {
+      "sha256": "2332fd7af748e49b149a08e2f4a5b1e1a60a24fc7e22d6a4b182ae4bb5022ab3",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(node[\"highway\"=\"street_lamp\"];node[\"man_made\"=\"street_lamp\"];);out geom(30.024,31.21,30.07,31.268);"
+    },
+    "calming": {
+      "sha256": "758c8009838dbf3246d72b25fda7d98664975844d75e23454d82f1512661ee8b",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(nwr[\"traffic_calming\"];node[\"highway\"=\"crossing\"];node[\"kerb\"];);out center tags;"
+    },
+    "entrances": {
+      "sha256": "249c67a48bc44cddbdd4d103bc2bb7279a3311fd3d37362f6362e6587c6b3d85",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];node[\"entrance\"];out geom(30.024,31.21,30.07,31.268);"
+    },
+    "metro": {
+      "sha256": "fd013efc954f4efeba48b0a64b148ab8932cb77269646969c84657c10e8b1d13",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(nwr[\"railway\"=\"subway_entrance\"];nwr[\"railway\"=\"station\"][\"station\"=\"subway\"];nwr[\"public_transport\"=\"station\"][\"subway\"=\"yes\"];nwr[\"station\"=\"subway\"];);out center tags;"
+    },
+    "pois": {
+      "sha256": "d0db41a797e7c02afb36e347a245ed45a1975a7d1017a61ece65ab291581734f",
+      "query": "[out:json][timeout:300][date:\"2026-12-01T00:00:00Z\"][bbox:30.024,31.21,30.07,31.268];(nwr[\"shop\"];nwr[\"amenity\"~\"^(cafe|restaurant|fast_food|food_court|ice_cream|pharmacy|bank|atm|marketplace|clinic|hospital|doctors|dentist|post_office|cinema|theatre|fuel|kiosk|bar|pub|library|school|university|police|place_of_worship)$\"];);out center tags;"
     }
   }
 }

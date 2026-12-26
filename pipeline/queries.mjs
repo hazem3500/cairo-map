@@ -21,6 +21,17 @@ export function queries(area) {
         nile: `${head}(relation["natural"="water"]["water"="river"];relation["waterway"="riverbank"];);way(r);${clip}`,
         // Borders: the neighbourhood (shiakha) and island polygons OSM has here (a few are mapped as named residential land). There are no qism boundaries in OSM for
         // this area, so districts are built from these (corrections/districts.json says which belong together).
+        // Street level (format 1.4). Nodes come with their own position, ways and relations with a centre, so the pipeline reads one shape.
+        trees: `${head}(node["natural"="tree"];way["natural"="tree_row"];);${clip}`,
+        lamps: `${head}(node["highway"="street_lamp"];node["man_made"="street_lamp"];);${clip}`,
+        calming: `${head}(nwr["traffic_calming"];node["highway"="crossing"];node["kerb"];);out center tags;`,
+        entrances: `${head}node["entrance"];${clip}`,
+        metro: `${head}(nwr["railway"="subway_entrance"];nwr["railway"="station"]["station"="subway"];nwr["public_transport"="station"]["subway"="yes"];nwr["station"="subway"];);out center tags;`,
+        pois:
+            `${head}(` +
+            `nwr["shop"];` +
+            `nwr["amenity"~"^(cafe|restaurant|fast_food|food_court|ice_cream|pharmacy|bank|atm|marketplace|clinic|hospital|doctors|dentist|post_office|cinema|theatre|fuel|kiosk|bar|pub|library|school|university|police|place_of_worship)$"];` +
+            `);out center tags;`,
         districts: `${head}(way["place"~"^(suburb|neighbourhood|quarter|island)$"];relation["place"~"^(suburb|neighbourhood|quarter|island)$"];way["landuse"="residential"]["name"];);${clip}`,
         places:
             `${head}(` +
