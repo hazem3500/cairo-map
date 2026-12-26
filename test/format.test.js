@@ -38,3 +38,34 @@ test("rings are written open even when the source closes them", () => {
     assert.equal(back.buildings[0].pts.length, 6)
     assert.equal(back.areas[0].pts.length, 6)
 })
+
+test("street level (1.4): details, places, entrances and marks survive a write and a read", () => {
+    const tile = {
+        col: 0, row: 0,
+        buildings: [{ pts: [[0, 0], [10, 0], [10, -8]], height: 12, base: 0, roof: "flat", use: "building", outline: "osm", heightFrom: "osm-levels", district: 0, osm: "w1" }],
+        roads: [
+            { pts: [[0, 10], [50, 10]], cls: "tertiary", half: 5, flags: 2, osm: "w2", info: { width: 11.5, lanes: 3, surface: "cobble", access: "pedestrian", sidewalk: "both", lit: true, sidewalkWay: false, crossing: false } },
+            { pts: [[0, 20], [50, 20]], cls: "residential", half: 4, flags: 0, osm: "w3" },
+        ],
+        areas: [],
+        poles: [{ kind: "palm", x: 3, z: 4, y0: 0, y1: 9, r: 0.2 }],
+        pois: [{ kind: "koshary", x: 12.5, z: 7.25, sub: "fast_food", name: "Abou Tarek", nameAr: "أبو طارق", osm: "n9" }],
+        entrances: [{ x: 5, z: 0, building: 0, kind: "main" }, { x: 30, z: 30, building: null, kind: "yes" }],
+        marks: [{ x: 20, z: 10, kind: "bump", angle: Math.PI / 2 }],
+    }
+    const back = decodeTile(encodeTile(tile))
+    assert.deepEqual(back.roads[0].info, { width: 11.5, lanes: 3, surface: "cobble", access: "pedestrian", sidewalk: "both", lit: true, sidewalkWay: false, crossing: false })
+    assert.equal(back.roads[1].info, undefined)
+    assert.equal(back.poles[0].kind, "palm")
+    assert.deepEqual(back.pois[0], tile.pois[0])
+    assert.equal(back.entrances.length, 2)
+    assert.equal(back.entrances[1].building, null)
+    assert.deepEqual(back.buildings[0].entrances, [back.entrances[0]])
+    assert.equal(back.marks[0].kind, "bump")
+    assert.ok(Math.abs(back.marks[0].angle - Math.PI / 2) < 0.01)
+})
+
+test("a tile written before 1.4 still reads, with empty street-level lists", () => {
+    const back = decodeTile(encodeTile({ col: 0, row: 0, buildings: [], roads: [], areas: [], poles: [] }))
+    assert.deepEqual([back.pois, back.entrances, back.marks], [[], [], []])
+})
