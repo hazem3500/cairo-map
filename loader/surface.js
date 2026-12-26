@@ -22,8 +22,10 @@ const use = `
     float k = floor(vKind + 0.5);
     float tone = 0.95 + 0.1 * vnoise2(q * 0.04) + 0.04 * (vnoise2(q * 0.4) - 0.5);
     if (k > 0.5 && k < 1.5) { // asphalt: grain, patches, a worn centre
+        float l = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(l * 0.82), 0.45); // a greyer, darker road than the warm palette
         tone *= 0.97 + 0.06 * vnoise2(q * 0.9);
-        tone *= 1.0 + (vnoise2(q * 22.0) - 0.5) * 0.2 * (1.0 - smoothstep(0.03, 0.12, mpp));
+        tone *= 1.0 + (vnoise2(q * 22.0) - 0.5) * 0.12 * (1.0 - smoothstep(0.03, 0.12, mpp));
     } else if (k < 2.5 && k > 1.5) { // paving: 0.5 m slabs, each a little different, with joints
         vec2 c = q / 0.5;
         float f = 1.0 - smoothstep(0.1, 0.3, mpp);

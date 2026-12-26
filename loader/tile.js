@@ -6,7 +6,7 @@ import { PoiKind as PoiKinds } from "./format.js"
 import { Mesher, footprintArea } from "./mesh.js"
 import { Surface, surfaceMaterial } from "./surface.js"
 import { FacadeStyle, facadeMaterial, facadeStyle, floorsOf } from "./facade.js"
-import { doors, metroSigns, pins, roadColour, sidewalks, streetMarks, trees } from "./street.js"
+import { doors, laneMarks, metroSigns, pins, roadColour, sidewalks, streetMarks, trees } from "./street.js"
 
 const rgb = hex => [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255]
 
@@ -130,6 +130,8 @@ export function buildTile(tile, manifest, opts = {}) {
         } else {
             ground.ribbon(r.pts, r.half, r.cls === "footway" ? 0.16 : 0.2 + r.half * 0.01, rgb(roadColour(r, pal)), onGround)
             sidewalks(ground, r, pal, onGround)
+            ground.kind = Surface.plain
+            laneMarks(ground, r, pal, onGround)
         }
     }
     ground.kind = Surface.plain

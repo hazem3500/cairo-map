@@ -120,16 +120,15 @@ export class Mesher {
             }
         }
     }
-    /** The vertical face of a kerb along a line (a flat [x, z, ...] array) from y0 up to y1, plus a light strip on top; `side` is -1 or 1 for which way the pavement lies. */
+    /** The vertical face of a kerb along a line (a flat [x, z, ...] array) from y0 up to y1, facing away from the pavement; `side` is -1 or 1 for which way the pavement lies (see offsetLine in street.js). */
     kerb(pts, y0, y1, side, col, g = null) {
         for (let i = 0; i + 3 < pts.length; i += 2) {
             const [ax, az, bx, bz] = [pts[i], pts[i + 1], pts[i + 2], pts[i + 3]]
             const [ya, yb] = g ? [g(ax, az), g(bx, bz)] : [0, 0]
             const a0 = [ax, y0 + ya, az], b0 = [bx, y0 + yb, bz], b1 = [bx, y1 + yb, bz], a1 = [ax, y1 + ya, az]
-            this.quad(a0, b0, b1, a1, col, 0.8)
-            this.quad(a1, b1, b0, a0, col, 0.8)
+            if (side < 0) this.quad(a0, b0, b1, a1, col, 0.8)
+            else this.quad(a1, b1, b0, a0, col, 0.8)
         }
-        this.ribbon(pts, 0.1, y1 + 0.02, col.map(v => Math.min(1, v * 1.1)), g)
     }
     geometry() {
         const g = new THREE.BufferGeometry()

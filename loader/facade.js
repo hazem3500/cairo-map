@@ -71,7 +71,7 @@ vec3 facade(vec3 wall, float s, float h, float top, float u, float len, float se
         vec3 inside = mix(vec3(0.12, 0.13, 0.15), vec3(0.66, 0.50, 0.30), smoothstep(0.3, gf - 1.3, ly) * (0.45 + 0.55 * hash13(vec3(bi, seed * 11.0, 2.0))));
         inside *= 1.0 - 0.45 * (1.0 - smoothstep(0.0, 0.07, abs(ly - 0.9)));
         col = mix(col, inside, display);
-        vec3 sign = 0.5 + 0.42 * cos(6.2831 * (shop * 0.137 + vec3(0.0, 0.33, 0.67) + seed * 0.3));
+        vec3 sign = 0.47 + 0.22 * cos(6.2831 * (shop * 0.137 + vec3(0.0, 0.33, 0.67) + seed * 0.3 + floor(u / 5.0) * 0.21));
         float band = box(p, vec2(0.0, gf - 0.85), vec2(bw * 0.5 + 0.1, 0.33), aa);
         float text = step(0.45, hash13(vec3(floor(u * 5.0), shop, seed * 9.0))) * box(p, vec2(0.0, gf - 0.85), vec2(bw * 0.4, 0.1), aa);
         col = mix(col, mix(sign, vec3(0.96, 0.93, 0.85), text), band);
@@ -150,6 +150,10 @@ if (vFace.x > 0.5 && abs(vNrm.y) < 0.5) {
     vec3 wall = diffuseColor.rgb;
     wall *= 0.94 + 0.1 * vnoise(vec2(u * 0.5 + seed * 40.0, h * 0.25));
     wall *= mix(0.8, 1.0, smoothstep(0.0, 1.0, h));
+    // City grime: soot streaks running down the wall, heavier low down and on the older styles.
+    float streak = vnoise(vec2(u * 1.7 + seed * 30.0, h * 0.07));
+    float soot = smoothstep(0.42, 0.85, streak) * (0.14 + 0.1 * (1.0 - smoothstep(0.0, 25.0, h)));
+    wall = mix(wall, wall * vec3(0.72, 0.70, 0.68), soot);
     float detail = 1.0 - smoothstep(220.0, 480.0, dist);
     float aa = (fwidth(u) + fwidth(h)) * 0.7 + 1e-4;
     if (detail > 0.0 && vWall.y > 2.5 && h > 0.0 && vFace.w - vWorld.y > 0.0) {

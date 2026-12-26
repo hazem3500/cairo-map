@@ -130,6 +130,22 @@ export function sidewalks(mesher, r, pal, g) {
     mesher.kind = kind
 }
 
+/** A dashed white line down the middle of a two-way town street at least 7 m wide. */
+export function laneMarks(mesher, r, pal, g) {
+    if (r.deck || !PAVED.has(r.cls) || r.half < 3.5 || r.flags & 2 || r.info?.surface === "cobble" || r.info?.surface === "paving" || r.info?.access === "pedestrian") return
+    const y = 0.2 + r.half * 0.01 + 0.03, col = rgb(pal.stripe).map(v => v * 0.92), p = r.pts
+    let along = 0 // metres into the 9 m pattern: 3 on, 6 off
+    for (let i = 0; i + 3 < p.length; i += 2) {
+        const dx = p[i + 2] - p[i], dz = p[i + 3] - p[i + 1], l = Math.hypot(dx, dz)
+        for (let t = 0; t < l; ) {
+            const phase = along % 9, on = phase < 3, run = Math.min(l - t, (on ? 3 : 9) - phase)
+            if (on && run > 0.3) mesher.ribbon([p[i] + (dx * t) / l, p[i + 1] + (dz * t) / l, p[i] + (dx * (t + run)) / l, p[i + 1] + (dz * (t + run)) / l], 0.08, y, col, g)
+            t += run
+            along += run
+        }
+    }
+}
+
 /** Zebra crossings and speed bumps, lying across the street they are mapped on. */
 export function streetMarks(mesher, tile, pal, g) {
     for (const k of tile.marks) {
