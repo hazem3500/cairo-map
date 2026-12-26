@@ -26,52 +26,66 @@ const lockFile = path.join(here, "ground.lock.json")
 const update = process.argv.includes("--update")
 
 const BUCKET = "https://copernicus-dem-30m.s3.amazonaws.com"
-const SQUARE = "Copernicus_DSM_COG_10_N30_00_E031_00_DEM" // 30 to 31 N, 31 to 32 E: covers the whole area
-const URL_ = `${BUCKET}/${SQUARE}/${SQUARE}.tif`
+// 1 degree squares, north one first: 30 to 31 N and 29 to 30 N, both 31 to 32 E. Together they cover the area and its margin.
+const SQUARES = ["Copernicus_DSM_COG_10_N30_00_E031_00_DEM", "Copernicus_DSM_COG_10_N29_00_E031_00_DEM"]
+const urlOf = sq => `${BUCKET}/${sq}/${sq}.tif`
 const MARGIN = 0.012 // degrees (about 1.3 km) around the bbox, so the smoothing has data beyond the edge
 const sha = buf => crypto.createHash("sha256").update(buf).digest("hex")
 const file = path.join(cache, "dsm.bin")
 
-async function head() {
-    const res = await fetch(URL_, { method: "HEAD" })
-    if (!res.ok) throw new Error(`${URL_} answered ${res.status}`)
+async function head(url) {
+    const res = await fetch(url, { method: "HEAD" })
+    if (!res.ok) throw new Error(`${url} answered ${res.status}`)
     const h = n => res.headers.get(n)
-    return { url: URL_.slice(BUCKET.length + 1), bytes: Number(h("content-length")), etag: h("etag"), modified: new Date(h("last-modified")).toISOString().slice(0, 10) }
+    return { url: url.slice(BUCKET.length + 1), bytes: Number(h("content-length")), etag: h("etag"), modified: new Date(h("last-modified")).toISOString().slice(0, 10) }
 }
 
 async function build() {
-    const tiff = await openTiff(URL_, COPERNICUS_DEM)
-    const step = tiff.pixel
-    // The file's pixels are points: pixel (i, j) sits at lon = originX + i * step, lat = originY - j * step.
-    const i0 = Math.floor((area.bbox.west - MARGIN - tiff.originX) / step), i1 = Math.ceil((area.bbox.east + MARGIN - tiff.originX) / step)
-    const j0 = Math.floor((tiff.originY - area.bbox.north - MARGIN) / step), j1 = Math.ceil((tiff.originY - area.bbox.south + MARGIN) / step)
+    const tiffs = []
+    for (const sq of SQUARES) tiffs.push(await openTiff(urlOf(sq), COPERNICUS_DEM))
+    const [first] = tiffs
+    const step = first.pixel
+    const i0 = Math.floor((area.bbox.west - MARGIN - first.originX) / step), i1 = Math.ceil((area.bbox.east + MARGIN - first.originX) / step)
+    const j0 = Math.floor((first.originY - area.bbox.north - MARGIN) / step), j1 = Math.ceil((first.originY - area.bbox.south + MARGIN) / step)
     const width = i1 - i0 + 1, height = j1 - j0 + 1
     const values = new Float32Array(width * height)
-    const T = tiff.tile
-    for (let ty = Math.floor(j0 / T); ty <= Math.floor(j1 / T); ty++)
-        for (let tx = Math.floor(i0 / T); tx <= Math.floor(i1 / T); tx++) {
-            const block = await readTile(tiff, 0, tx, ty)
-            for (let y = Math.max(j0, ty * T); y <= Math.min(j1, ty * T + T - 1); y++)
-                for (let x = Math.max(i0, tx * T); x <= Math.min(i1, tx * T + T - 1); x++)
-                    values[(y - j0) * width + (x - i0)] = block[(y - ty * T) * T + (x - tx * T)]
-        }
+    const T = first.tile
+    for (const tiff of tiffs) {
+        if (tiff.pixel !== step || tiff.tile !== T) throw new Error(`${tiff.url}: not on the same grid as the first square`)
+        // where this square's first pixel lies on the first square's grid (a whole number of pixels, or the squares don't line up)
+        const di = Math.round((tiff.originX - first.originX) / step), dj = Math.round((first.originY - tiff.originY) / step)
+        if (Math.abs(di * step - (tiff.originX - first.originX)) > 1e-9 || Math.abs(dj * step - (first.originY - tiff.originY)) > 1e-9) throw new Error(`${tiff.url}: not aligned with the first square`)
+        const [a0, a1, b0, b1] = [Math.max(i0, di), Math.min(i1, di + tiff.width - 1), Math.max(j0, dj), Math.min(j1, dj + tiff.height - 1)]
+        if (a0 > a1 || b0 > b1) continue
+        for (let ty = Math.floor((b0 - dj) / T); ty <= Math.floor((b1 - dj) / T); ty++)
+            for (let tx = Math.floor((a0 - di) / T); tx <= Math.floor((a1 - di) / T); tx++) {
+                const block = await readTile(tiff, 0, tx, ty)
+                for (let y = Math.max(b0, dj + ty * T); y <= Math.min(b1, dj + ty * T + T - 1, dj + tiff.height - 1); y++)
+                    for (let x = Math.max(a0, di + tx * T); x <= Math.min(a1, di + tx * T + T - 1, di + tiff.width - 1); x++)
+                        values[(y - j0) * width + (x - i0)] = block[(y - dj - ty * T) * T + (x - di - tx * T)]
+            }
+    }
     const head32 = Buffer.alloc(32)
     head32.write("CDM1", 0, "latin1")
     head32.writeUInt32LE(width, 4)
     head32.writeUInt32LE(height, 8)
     head32.writeFloatLE(step, 12)
-    head32.writeDoubleLE(tiff.originX + i0 * step, 16)
-    head32.writeDoubleLE(tiff.originY - j0 * step, 24)
-    return { body: Buffer.concat([head32, Buffer.from(values.buffer)]), width, height, west: tiff.originX + i0 * step, north: tiff.originY - j0 * step, step }
+    head32.writeDoubleLE(first.originX + i0 * step, 16)
+    head32.writeDoubleLE(first.originY - j0 * step, 24)
+    return { body: Buffer.concat([head32, Buffer.from(values.buffer)]), width, height, west: first.originX + i0 * step, north: first.originY - j0 * step, step }
 }
 
 const lock = !update && fs.existsSync(lockFile) ? JSON.parse(fs.readFileSync(lockFile, "utf8")) : null
 fs.mkdirSync(cache, { recursive: true })
 if (update || !fs.existsSync(file)) {
-    const source = await head()
-    if (lock && (source.etag !== lock.source.etag || source.bytes !== lock.source.bytes)) {
-        console.error(`${source.url} is not the pinned file (size or ETag differs from pipeline/ground.lock.json); run with --update to re-pin.`)
-        process.exit(1)
+    const sources = []
+    for (const sq of SQUARES) sources.push(await head(urlOf(sq)))
+    for (const source of sources) {
+        const pinned = lock?.sources.find(s => s.url === source.url)
+        if (lock && (!pinned || source.etag !== pinned.etag || source.bytes !== pinned.bytes)) {
+            console.error(`${source.url} is not the pinned file (size or ETag differs from pipeline/ground.lock.json); run with --update to re-pin.`)
+            process.exit(1)
+        }
     }
     console.log("reading the Copernicus DEM over the area")
     const r = await build()
@@ -82,7 +96,7 @@ if (update || !fs.existsSync(file)) {
         fetched: new Date().toISOString().slice(0, 10),
         bbox: area.bbox,
         crs: "EPSG:4326, pixels are points",
-        source,
+        sources,
         grid: { file: path.basename(file), step: r.step, width: r.width, height: r.height, west: r.west, north: r.north, format: "float32 metres, rows from the north", sha256: sha(r.body) },
     }
     if (update || !lock) fs.writeFileSync(lockFile, JSON.stringify(next, null, 2) + "\n")

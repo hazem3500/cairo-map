@@ -1,28 +1,36 @@
 {
   "dataset": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED, 2021 release), Digital Surface Model, metres above EGM2008",
   "licence": "Copernicus WorldDEM-30 licence (free, open; credit and no-liability notice required): see data/LICENSE.md",
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "bbox": {
-    "south": 30.024,
-    "west": 31.21,
-    "north": 30.07,
-    "east": 31.268
+    "south": 29.995,
+    "west": 31.19,
+    "north": 30.076,
+    "east": 31.284
   },
   "crs": "EPSG:4326, pixels are points",
-  "source": {
-    "url": "Copernicus_DSM_COG_10_N30_00_E031_00_DEM/Copernicus_DSM_COG_10_N30_00_E031_00_DEM.tif",
-    "bytes": 49536822,
-    "etag": "\"65da170d004a9089881b7cfbf399bb33\"",
-    "modified": "2022-05-09"
-  },
+  "sources": [
+    {
+      "url": "Copernicus_DSM_COG_10_N30_00_E031_00_DEM/Copernicus_DSM_COG_10_N30_00_E031_00_DEM.tif",
+      "bytes": 49536822,
+      "etag": "\"65da170d004a9089881b7cfbf399bb33\"",
+      "modified": "2022-05-09"
+    },
+    {
+      "url": "Copernicus_DSM_COG_10_N29_00_E031_00_DEM/Copernicus_DSM_COG_10_N29_00_E031_00_DEM.tif",
+      "bytes": 45238261,
+      "etag": "\"121e45e0522a40d0c5b4ddd3614f9250\"",
+      "modified": "2022-05-09"
+    }
+  ],
   "grid": {
     "file": "dsm.bin",
     "step": 0.0002777777777777778,
-    "width": 298,
-    "height": 254,
-    "west": 31.197777777777777,
-    "north": 30.08222222222222,
+    "width": 427,
+    "height": 380,
+    "west": 31.177777777777777,
+    "north": 30.088055555555556,
     "format": "float32 metres, rows from the north",
-    "sha256": "f2fe4950f83e4eac7df8cc62f54690bde7eb58b39a67bde5bffef6f44d8f1f40"
+    "sha256": "4c9200ca70f9e8d9e80900d1c65a34315ca352b44081f622e827f64fcd1b2d2c"
   }
 }

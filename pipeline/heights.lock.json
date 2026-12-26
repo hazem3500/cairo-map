@@ -1,13 +1,13 @@
 {
   "dataset": "Google Open Buildings 2.5D Temporal v1 (2023 raster)",
   "licence": "ODbL-1.0 (offered as CC-BY-4.0 or ODbL-1.0; ODbL chosen)",
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "imageryYear": 2023,
   "bbox": {
-    "south": 30.024,
-    "west": 31.21,
-    "north": 30.07,
-    "east": 31.268
+    "south": 29.995,
+    "west": 31.19,
+    "north": 30.076,
+    "east": 31.284
   },
   "crs": "EPSG:32636",
   "sources": [
@@ -29,11 +29,11 @@
   "grid": {
     "file": "heights.bin",
     "cell": 2,
-    "width": 2866,
-    "height": 2623,
-    "west": 327356,
-    "north": 3327924,
+    "width": 4632,
+    "height": 4590,
+    "west": 325376,
+    "north": 3328620,
     "bands": "height in half metres, then presence in hundredths",
-    "sha256": "3cc4cb78273d605f6ffce78e8dab7b6099e3f45c443737c8797db1c6a221aabd"
+    "sha256": "31bbe443b0b19e3883f937983eadbe6065e183bf125dfad4481b13e3c62a1dbb"
   }
 }
