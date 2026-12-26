@@ -1,4 +1,4 @@
-# The cairo-map format (version 1.3)
+# The cairo-map format (version 1.4)
 
 Everything lives in `data/`:
 
@@ -7,7 +7,7 @@ Everything lives in `data/`:
 | `manifest.json` | The map's description: origin, projection, tile list, districts, landmarks, credit, and the source counts |
 | `base.bin` | The layers that span the whole map: the Nile and other water, the river banks |
 | `ground.bin` | The ground under all of it, as a grid of heights (new in 1.1, with its own licence: see [The ground](#the-ground)) |
-| `tiles/<col>_<row>.bin` | Everything else, cut into 1 km squares: buildings, streets, parks and squares, poles |
+| `tiles/<col>_<row>.bin` | Everything else, cut into 1 km squares: buildings, streets, parks and squares, poles, and (1.4) street details, places, entrances and marks |
 | `stats.json` | How many buildings have real outlines and real heights (also in the manifest) |
 
 `loader/format.js` reads and writes it with no dependencies (`decodeTile(bytes)`), in browsers and in Node. If you'd
@@ -42,9 +42,27 @@ All numbers are little-endian.
 ```
 uint32   magic 0x31544d43 ("CMT1")
 uint32   header length L
-L bytes  UTF-8 JSON: { col, row, strings: [...], count: { buildings, roads, areas, poles } }
-         then the records, in this order: buildings, roads, areas, poles
+L bytes  UTF-8 JSON: { col, row, strings: [...], count: { buildings, roads, areas, poles, roadInfo?, pois?, entrances?, marks? } }
+         then the records, in this order: buildings, roads, areas, poles, (1.4:) roadInfo, pois, entrances, marks
 ```
+
+**Street level (1.4).** Four more record lists follow the poles; a count that is missing is 0, and a reader that stops after the
+poles (every 1.0 to 1.3 reader) never sees them. Every number is little-endian, positions are quarter metres as elsewhere, and
+names are indexes into `strings`.
+
+| List | Record | Meaning |
+| --- | --- | --- |
+| `roadInfo` | uint16 `road`, uint16 `width`, uint8 `lanes`, uint8 `surface`, uint8 `access`, uint8 `sidewalk`, uint8 `flags` | What OSM tags about one street, only for streets that have something. `road` is its index in this tile's roads; `width` decimetres from the `width` tag (0 none); `lanes` from `lanes` (0 none); `surface` 0 unknown, 1 asphalt, 2 concrete, 3 paving (paving stones), 4 cobble (sett, cobblestone), 5 paved (just "paved"), 6 unpaved (dirt, sand, gravel, ground), 7 wood; `access` 0 not tagged, 1 public, 2 destination, 3 customers, 4 private, 5 no, 6 pedestrian only (a pedestrian street, or foot allowed and vehicles not); `sidewalk` 0 not tagged, 1 left, 2 right, 3 both, 4 none, 5 separate; `flags` 1 lit, 2 is itself a sidewalk (`footway=sidewalk`), 4 is a crossing. `decodeTile` puts these on `road.info`. |
+| `pois` | uint8 `kind`, int32 `x`, int32 `z`, uint16 `sub`, uint16 `name`, uint16 `nameAr`, osm ref | A place: `kind` 0 shop, 1 cafe, 2 restaurant, 3 fast_food, 4 koshary, 5 bakery, 6 pharmacy, 7 bank (and ATMs), 8 market, 9 health, 10 mosque, 11 church, 12 kiosk, 13 metro (a station), 14 metro_entrance, 15 fuel, 16 education, 17 civic, 18 culture, 19 other. `sub` is the OSM value that decided it (`books`, `supermarket`, a cuisine, ...). Names are `name:en` or a Latin `name`, and `name:ar` or an Arabic `name`, as for buildings. A way or relation is placed at its centre. |
+| `entrances` | int32 `x`, int32 `z`, uint16 `building`, uint8 `kind` | A mapped `entrance=*` node. `building` is the index in this tile's buildings of the one whose outline is within 3 m (the entrance is stored in that building's tile), or 0xffff; `kind` 0 yes, 1 main, 2 secondary, 3 service, 4 exit, 5 emergency, 6 home. `decodeTile` also lists them on `building.entrances`. |
+| `marks` | int32 `x`, int32 `z`, uint8 `kind`, uint8 `angle` | A point on a street: `kind` 0 bump, 1 hump, 2 table, 3 cushion, 4 island, 5 chicane, 6 rumble, 7 crossing, 8 kerb; `angle` the direction of the nearest street, 0 to 255 for 0 to 180 degrees from east toward south. |
+
+Other changes in 1.4, none of which break a reader: a street's `half` width comes from its `width` tag, else from `lanes` (3.2 m
+each plus a strip at the kerbs), else the class default; `oneway` (flag 2) also covers `1`, `true`, roundabouts and motorways, and
+a street tagged `oneway=-1` is stored with its points reversed, so the flag always means "along the line"; trees are poles of
+kind 5 (`tree`) or 6 (`palm`, from `leaf_type=palm`), 0.2 m thick and 7 m tall unless OSM gives a `height` (a reader without 1.4
+draws them as thin posts); lamps (kind 1) are mapped `highway=street_lamp` nodes, 6.5 m tall, and the lamp rhythm the build
+used to invent along bridge decks is kept only where no mapped lamp stands within 25 m.
 
 **Paint (1.3).** When OSM says what a building looks like, the tile's JSON header has `paint: [[i, wall, roof, material], ...]`,
 one entry per such building: `i` its index among the tile's buildings, `wall` and `roof` the colour as 0xRRGGBB (as a JSON
@@ -103,7 +121,7 @@ Minarets, lamp posts, bridge piers and towers: upright cylinders.
 
 | Type | Field | Meaning |
 | --- | --- | --- |
-| uint8 | kind | 0 minaret, 1 lamp, 2 pier, 3 tower, 4 mast, 5 tree |
+| uint8 | kind | 0 minaret, 1 lamp, 2 pier, 3 tower, 4 mast, 5 tree, 6 palm (1.4) |
 | int32 ×2 | x, z | quarter metres |
 | int16 | y0 | bottom, decimetres |
 | uint16 | y1 | top, decimetres |
@@ -218,14 +236,14 @@ ground layer there:
 
 ## Versioning
 
-`manifest.format` is `cairo-map/1.3`. New fields go at the end of the JSON header or in new files, so version 1 readers
+`manifest.format` is `cairo-map/1.4`. New fields go at the end of the JSON header or in new files, so version 1 readers
 keep working; a change that breaks readers becomes `cairo-map/2`. 1.1 adds `ground.bin` and `manifest.ground` (an
 older reader ignores both and draws everything on the flat plane, as before) and drops the hand-made Citadel hill from
 `base.bin`, so with an older reader the Citadel now stands on flat ground like the rest. `manifest.credit` grew the
 Copernicus notice: show the whole string. 1.2 adds `manifest.far` and `manifest.farGround` (an older reader ignores both and
 draws the map without the pyramids). 1.3 gives
 `manifest.districts` real borders and a character each (below), and tiles the `paint` header key; the building record is
-unchanged, so an older reader still reads every tile (its district colours come from `style`, as before).
+unchanged, so an older reader still reads every tile (its district colours come from `style`, as before). 1.4 adds the street-level lists after the poles (above) and `manifest.stats.street` with their counts; the first four lists are unchanged, so an older reader reads every tile and draws the trees as posts.
 
 ## Districts
 

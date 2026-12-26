@@ -133,11 +133,38 @@ underpasses still lie on the surface.
 - **Mosque, round 6:** smooth pale ribbed domes, plain sandstone minarets, a window band on the drums. Still to do: carved
   wall panels, window surrounds, the mihrab apse and the interior.
 
-## 6. Street level, from what OSM already tags
+## 6. Street level, from what OSM already tags (done, mostly)
 
-Shops and their Arabic names, trees (`natural=tree`, `tree_row`), street lamps, metro stations and entrances, kiosks,
-building colours and materials (`building:colour`, `building:material`, `roof:colour`), and real street names in
-both languages everywhere.
+Format 1.4 carries what OSM tags at street level, and the loader draws it as cheap shapes. Six new layers in
+`pipeline/osm.lock.json` (same pinned date, with checksums): `trees`, `lamps`, `calming` (bumps, crossings), `entrances`,
+`metro` and `pois` (shops and amenities). The details are in [`docs/FORMAT.md`](docs/FORMAT.md).
+
+- **Streets:** width, lanes, one way (now also roundabouts, motorways and `oneway=-1`), surface (cobble, paving, asphalt,
+  unpaved), access and pedestrian-only, sidewalks, lit. A tagged width or lane count sets the drawn width; sidewalks are
+  drawn where mapped, cobbles and paving take their own colour. Names in both languages were already carried.
+- **Places** as a new record type, with category and both names: cafés, bakeries, pharmacies, koshary shops, fast food,
+  restaurants, banks, mosques, kiosks, metro stations and entrances, and shops. Not drawn unless asked (`showPois`); `city.pois(near, radius)`
+  lists them and `city.streetAt(position)` describes the street.
+- **Trees** (`natural=tree`, `tree_row`, palms by `leaf_type`) as two instanced shapes per tile; **street lamps** as mapped, with
+  the invented rhythm along bridge decks kept only where no real lamp stands; **building entrances** attached to their
+  buildings and drawn as doors; **metro entrance** signs; **speed bumps and zebra crossings**.
+- **Demo:** "Walk Talaat Harb Street" and "Walk Kasr El Nil Street" at eye height 1.7 m, and a "Show shops, cafés and other places" switch.
+
+| | Before | After |
+| --- | ---: | ---: |
+| Tile data | 3,348,294 bytes | 3,457,984 bytes (+3.3%) |
+| Trees | 0 | 1,530 (12 palms, 342 along 39 tree rows) |
+| Street lamps (mapped) | 0 (invented along bridge decks) | 280 (18 invented ones dropped) |
+| Places | 0 | 1,282 (114 mosques, 150 cafés, 16 bakeries, 27 pharmacies, 7 koshary, 56 metro stations and entrances) |
+| Entrances | 0 | 107 (82 on a building) |
+| Crossings and bumps | 0 | 282 |
+| Streets with width, lanes, surface or sidewalk tags | 0 | 1,228 of 10,015 (most only `lit`) |
+
+Still to do here: OSM has little of this in Cairo (6 streets with a width, 28 with a sidewalk, no `kerb` nodes, 7 koshary
+shops, 12 palms), so a walk looks bare until people map it ([`docs/osm-gaps.md`](docs/osm-gaps.md#street-level) says where);
+shops are not yet matched to the building or the storefront they stand in, doors carry no shop names, trees have one
+shape each (no species, no seasons), lamps have no arms or lit windows, there are no kerb heights, and the
+street-level view has no people, cars or street texture. Building colours and materials (`paint`) were done in step 5.
 
 ## 7. Grow outwards, tile by tile
 
@@ -149,11 +176,11 @@ loader already stream; growing is a bigger area in `pipeline/area.json` plus the
 Asked for by a ground-level ride through Cairo, folded into the steps above:
 
 - Streets: width, lanes, one-way, surface (asphalt, cobble, paving), pedestrian-only and access tags; kerbs and
-  sidewalks where mapped; speed bumps and other `traffic_calming` points (step 6).
+  sidewalks where mapped; speed bumps and other `traffic_calming` points (done in step 6, as far as OSM tags them).
 - Buildings: entrances, and shop or amenity hints from the building or the nearest node; floors and the source of
   each height, kept per building (done: `levels`, `heightFrom`).
 - Points of interest: mosques with each minaret's position, cafés, bakeries, koshary shops, pharmacies, street lamps,
-  trees (step 6).
+  trees (done in step 6, as far as OSM maps them).
 - Open Buildings 2.5D heights where OSM has none, flagged per building (step 3).
 - Coverage from the Nile through Zamalek and downtown to Al-Azhar Park and the Citadel first, then Giza (step 7).
 - Small, stable tile ids, a version and per-tile checksums for caching (done in 0.1).

@@ -20,7 +20,8 @@ cd cairo-map
 npm run demo
 ```
 
-Open http://localhost:8080 and drag to move, right-drag (or two fingers) to turn, scroll to zoom, WASD to fly. Click
+Open http://localhost:8080 and drag to move, right-drag (or two fingers) to turn, scroll to zoom, WASD to fly. "Walk Talaat Harb
+Street" drops you on the street at eye height (1.7 m): drag to look, WASD to walk, Esc to leave. Click
 a building to see where its outline and height came from, with a link to fix it in OpenStreetMap.
 
 ## Use it in your own scene
@@ -50,7 +51,12 @@ The map lies on the ground plane in metres: x east, z south, y up, with Tahrir S
 kilometres. Options: `radius` (metres kept loaded around the camera), `showFiller` (draw the invented blocks),
 `colourBySource`, `palette`, `ground: false` (lie everything on a flat plane). `city.ground.sample(x, z)` gives the
 height of the ground anywhere (metres above Tahrir Square's street), for putting a camera or a character on it.
-`city.pick(raycaster)` returns the building under the pointer. Prefer your own meshes?
+`city.pick(raycaster)` returns the building under the pointer.
+For street level, `await city.ready(camera)` and then `city.pois(camera.position, 100)` lists the shops, cafés, mosques and
+metro entrances within 100 m, nearest first, with both names (`{ kind, name, nameAr, x, y, z, distance }`; `{ kinds: ["cafe"] }`
+filters), and `city.streetAt(position)` gives the street under it: name in both languages, width, lanes, surface, one way.
+`showPois: true` draws a pin on the kerb in front of each place. Trees, lamps, doors, metro signs, zebra crossings and speed
+bumps are always drawn, as cheap shapes. Prefer your own meshes?
 `decodeTile()` from `cairo-map/format` gives plain arrays.
 
 ## What's real and what's guessed
@@ -69,6 +75,8 @@ Of the real heights, 310 are mapped or set by hand and 39,792 are read from the 
 OpenStreetMap as of 2026-12-01, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.
 
 **The ground** is the Copernicus DEM GLO-30 smoothed to bare ground on a 15 m grid: from the Nile, 7.2 m below Tahrir Square (its banks 5.1 m above the water), to 88 m above it at the Muqattam edge of the map. See [docs/FORMAT.md](docs/FORMAT.md#the-ground).
+
+**Street level** (format 1.4, from what OSM already tags): 1,530 trees (342 spaced along 39 mapped tree rows), 280 street lamps, 1,282 places (114 mosques, 150 cafés, 16 bakeries, 27 pharmacies, 7 koshary shops, 328 shops, 16 metro stations and 40 entrances), 107 building entrances, 282 zebra crossings and speed bumps. Of 10,015 street pieces, 6 say their width, 102 their lanes, 414 their surface and 28 their sidewalks: the rest take the class default. What is missing is listed in [docs/osm-gaps.md](docs/osm-gaps.md#street-level).
 <!-- stats:end -->
 
 ![The same view coloured by source: green real height, amber real outline with a guessed height, red invented](docs/images/cairo-sources.jpg)
@@ -105,6 +113,11 @@ The honest list of what's wrong or made up:
 - **Roofs are mostly flat** (right for most of Cairo); domes and pyramids only where OSM maps a roof shape. Villa
   districts (Garden City, Zamalek, Manial) get some hipped and pyramidal roofs on small untagged buildings.
 - **Most landmarks are still simple shapes.** The Citadel, the Cairo Tower, the Egyptian Museum, the Sultan Hassan and Al-Rifai mosques and the pyramids are hand-built models; the rest are OSM boxes.
+- **Street level shows what OSM tags, and OSM tags little of it here.** Streets, trees, lamps and shops are mapped
+  only here and there: a street's width is from its tags for 6 streets in 10,000 (the rest take a width by class, or from `lanes`
+  for about a hundred), sidewalks are mapped on a few dozen, and most trees, lamps and doors are simply not in OSM, so a walk
+  down Talaat Harb Street shows bare pavement with a few pins and signs. Nothing is invented to fill that in except the
+  spacing of trees along a mapped tree row; [`docs/osm-gaps.md`](docs/osm-gaps.md#street-level) lists what to map.
 - **The area is small**: about 5.6 by 5.1 km around Tahrir. The pyramids, Heliopolis and Maadi aren't in it.
 
 [`ROADMAP.md`](ROADMAP.md) ranks what makes it more real next, and [`docs/osm-gaps.md`](docs/osm-gaps.md) lists what
@@ -136,7 +149,7 @@ minute and has no dependencies beyond Node.
 
 `data/manifest.json` describes the map; `data/tiles/*.bin` hold 1 km squares of buildings (outline, height, base,
 roof shape, use, floors, names in Arabic and English, OSM id, and where the outline and height came from), streets
-and bridge decks, parks and squares, minarets and lamps; `data/base.bin` holds the Nile and its banks, and `data/ground.bin` the ground under all of it. It's a small
+and bridge decks, parks and squares, minarets, lamps and trees, and (1.4) the shops and other places, the entrances of buildings, speed bumps and crossings, and what each street is made of; `data/base.bin` holds the Nile and its banks, and `data/ground.bin` the ground under all of it. It's a small
 documented binary format: see [`docs/FORMAT.md`](docs/FORMAT.md).
 
 ## Contributing
