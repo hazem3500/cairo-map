@@ -182,7 +182,7 @@ export function buildTile(tile, manifest, opts = {}) {
     if (bm) bm.userData.ranges = ranges
     add(poles, "poles", true)
     trees(group, tile.poles, onGround)
-    if (opts.showPois) pins(group, tile.pois, onGround, pal)
+    if (opts.showPois) pins(group, tile, onGround, pal)
     return group
 }
 

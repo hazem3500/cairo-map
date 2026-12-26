@@ -113,7 +113,7 @@ const map = { buildings, roads: net.roads, areas, water, banks, poles, pois, mar
 writeHeightCheck(path.join(root, "docs", "height-check.md"), check, area.osmDate, real)
 const { manifest, stats } = writeData(path.join(root, "data"), map, { street, area, rect, kx, kz, districts, heightCheck: check.stats, ground, models, far, farGround: corr.farGround, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
 updateReadme(path.join(root, "README.md"), stats, area.osmDate)
-writeGaps(path.join(root, "docs", "osm-gaps.md"), map, { ...ctx.gaps, ...gaps, districts, date: area.osmDate })
+writeGaps(path.join(root, "docs", "osm-gaps.md"), map, { ...ctx.gaps, ...gaps, districts, districtAt, date: area.osmDate })
 
 const kb = manifest.tiles.reduce((a, t) => a + t.bytes, manifest.base.bytes) / 1024
 console.log(`${stats.total} buildings: ${stats.realOutlines} real outlines, ${stats.realHeights} real heights, ${stats.invented} invented`)

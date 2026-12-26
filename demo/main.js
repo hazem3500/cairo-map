@@ -58,8 +58,8 @@ export const views = {
     // Talaat Harb Street at street level, looking toward its square, to set beside a photograph of the street.
     talaatharb: { from: [84, 13, -22], target: [242, 12, -295], fov: 60, agl: true },
     // Street level: eye height 1.7 m on the street itself, looking along it (`walk`: x, z, compass heading in degrees).
-    street: { walk: [104, -45, 30] }, // Talaat Harb Street from the Tahrir end, toward Talaat Harb Square
-    qasrnil: { walk: [21.5, -253, 70] }, // Kasr El Nil Street from the Tahrir end, toward Talaat Harb Square
+    street: { walk: [152, -131, 30] }, // Talaat Harb Street toward Talaat Harb Square
+    qasrnil: { walk: [21.5, -253, 70] }, // Kasr El Nil Street toward Talaat Harb Square
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)
@@ -251,7 +251,7 @@ renderer.setAnimationLoop(() => {
     sun.target.position.copy(controls.target)
     renderer.render(scene, camera)
     // Names of the places within 70 m while they are shown and the view is at street level.
-    const near = walk && showPois.checked ? city.pois(camera.position, 70).filter(p => p.name || p.nameAr).slice(0, 14) : []
+    const near = walk && showPois.checked ? city.pois(camera.position, 110).filter(p => p.name || p.nameAr).slice(0, 14) : []
     while (placeTags.length < near.length) {
         const el = document.createElement("span")
         el.className = "place"

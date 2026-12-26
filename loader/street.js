@@ -83,7 +83,7 @@ function nearestRoad(roads, x, z, max, keep = () => true) {
             const dx = p[i + 2] - p[i], dz = p[i + 3] - p[i + 1], l2 = dx * dx + dz * dz || 1e-9
             const t = Math.max(0, Math.min(1, ((x - p[i]) * dx + (z - p[i + 1]) * dz) / l2))
             const d = Math.hypot(x - (p[i] + dx * t), z - (p[i + 1] + dz * t))
-            if (d <= max && (!best || d < best.d)) best = { road: r, d, angle: Math.atan2(dz, dx) }
+            if (d <= max && (!best || d < best.d)) best = { road: r, d, angle: Math.atan2(dz, dx), x: p[i] + dx * t, z: p[i + 1] + dz * t }
         }
     }
     return best
@@ -183,8 +183,16 @@ export function trees(group, poles, g) {
     instances(group, "palms", geo("palm", palmGeometry), list.palm, true)
 }
 
-/** A pin over each place (opts.showPois), coloured by kind. */
-export function pins(group, pois, g, pal) {
-    const list = pois.filter(p => p.kind !== "metro_entrance" && p.kind !== "metro").map(p => ({ x: p.x, y: (g ? g(p.x, p.z) : 0) + 0.5, z: p.z, sx: 1, sy: 1, sz: 1, col: rgb(pal.poi[p.kind] ?? pal.poi.other) }))
+/** A pin for each place (opts.showPois), coloured by kind. It stands on the kerb in front of the place, so a building does not hide it. */
+export function pins(group, tile, g, pal) {
+    const list = tile.pois.filter(p => p.kind !== "metro_entrance" && p.kind !== "metro").map(p => {
+        const near = nearestRoad(tile.roads, p.x, p.z, 45, r => r.cls !== "rail")
+        let [x, z] = [p.x, p.z]
+        if (near) {
+            const dx = p.x - near.x, dz = p.z - near.z, l = Math.hypot(dx, dz) || 1, front = Math.min(l, near.road.half + 0.6)
+            ;[x, z] = [near.x + (dx / l) * front, near.z + (dz / l) * front]
+        }
+        return { x, y: (g ? g(x, z) : 0) + 0.3, z, sx: 1.6, sy: 1.6, sz: 1.6, col: rgb(pal.poi[p.kind] ?? pal.poi.other) }
+    })
     instances(group, "places", geo("pin", pinGeometry), list, false)
 }
