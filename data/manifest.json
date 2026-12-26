@@ -2,7 +2,7 @@
  "format": "cairo-map/1.4",
  "version": "0.1.0",
  "name": "Central Cairo",
- "about": "About 5.6 by 5.1 km around Tahrir Square: Downtown, Garden City, Zamalek, Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo to the Citadel, and the Dokki bank.",
+ "about": "About 9.1 by 9.0 km around Tahrir Square: Downtown, Garden City, Zamalek and Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo, the Citadel and Al-Azhar Park, Dokki and Mohandessin, and Old Cairo with Roda and Fustat.",
  "credit": "© OpenStreetMap contributors · Open Buildings by Google · Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
  "licence": {
   "data": "ODbL-1.0",
@@ -22,27 +22,27 @@
   "note": "x = (lon - origin.lon) * metresPerDegreeLon, z = -(lat - origin.lat) * metresPerDegreeLat"
  },
  "bbox": {
-  "south": 30.024,
-  "west": 31.21,
-  "north": 30.07,
-  "east": 31.268
+  "south": 29.995,
+  "west": 31.19,
+  "north": 30.076,
+  "east": 31.284
  },
  "rect": {
-  "x0": -2476.5,
-  "z0": -2829.8,
-  "x1": 3112.5,
-  "z1": 2255
+  "x0": -4403.8,
+  "z0": -3493.1,
+  "x1": 4654.3,
+  "z1": 5460.7
  },
  "tileSize": 1000,
  "base": {
   "file": "base.bin",
-  "bytes": 6719,
-  "sha256": "7130c473be810d96ec52f942a1d0244916d0fc0a4dae5c933426652a1624b371"
+  "bytes": 13751,
+  "sha256": "c7980a5e9b9ae059b421592ceebe0b835e3e6f0c8e90a9e4f143e47c6013fa16"
  },
  "ground": {
   "file": "ground.bin",
-  "bytes": 254424,
-  "sha256": "7b6567b7f4139e6e876c81c0c1557b1de305dc88e23580259f1fd8b0fca923fd",
+  "bytes": 723684,
+  "sha256": "b39328f22cc8a1b0dd8bbbc07271b56cf6c87d90a564d49294a84aea8aa8299d",
   "cell": 15,
   "source": "Copernicus DEM GLO-30, smoothed to bare ground",
   "licence": "Copernicus WorldDEM-30 licence (not the ODbL): see LICENSE.md",
@@ -189,252 +189,585 @@
    "col": -1,
    "row": -1,
    "file": "tiles/-1_-1.bin",
-   "bytes": 49526,
-   "sha256": "59c0953422f1da39aee294f750ad6ec46a477a312b6e66c66ac412b0aa151fdf",
-   "buildings": 383
+   "bytes": 44406,
+   "sha256": "5339de3b87c5d165a8b714cd0361b4e2e553ec119128cf07fa04732e4fefa627",
+   "buildings": 334
   },
   {
    "id": "-1_-2",
    "col": -1,
    "row": -2,
    "file": "tiles/-1_-2.bin",
-   "bytes": 160974,
-   "sha256": "06b228e9257e329c29bab6e6789ee62de018f5c3741e2d9b1f1c892f1edb5d53",
-   "buildings": 2486
+   "bytes": 160038,
+   "sha256": "20fa354bc8ddfcfb4ba1178d00d6bb8465f7208d8f22e8b30a2c4c05cffcdeb9",
+   "buildings": 2466
   },
   {
    "id": "-1_-3",
    "col": -1,
    "row": -3,
    "file": "tiles/-1_-3.bin",
-   "bytes": 91176,
-   "sha256": "e918d5bf47ac929a73db9780adb469343f8468ac1af6868438793a739f1b813c",
-   "buildings": 1365
+   "bytes": 108015,
+   "sha256": "95a007db28a271cd30f4a7620d14164add19edbe33f67561eccd135301df2b46",
+   "buildings": 1614
+  },
+  {
+   "id": "-1_-4",
+   "col": -1,
+   "row": -4,
+   "file": "tiles/-1_-4.bin",
+   "bytes": 52420,
+   "sha256": "cd8fd73efb35fc6ec677ecb8e91cf41a4d42b7b6ba28c808e09695756828c0e5",
+   "buildings": 748
   },
   {
    "id": "-1_0",
    "col": -1,
    "row": 0,
    "file": "tiles/-1_0.bin",
-   "bytes": 44649,
-   "sha256": "5260487ae1044b836d6b74b3afc842d6840ff564c912edd30522986d11035153",
-   "buildings": 462
+   "bytes": 41325,
+   "sha256": "cccb46ca0122aa789399e2ddc4dc1ae41fe676a6d74ec645364d86d4716531d9",
+   "buildings": 423
   },
   {
    "id": "-1_1",
    "col": -1,
    "row": 1,
    "file": "tiles/-1_1.bin",
-   "bytes": 75625,
-   "sha256": "b5ef59868f425f3b53b9a76f751df4524bae32580a7bb68558e3082fd6c70d06",
-   "buildings": 920
+   "bytes": 69239,
+   "sha256": "94989d5c425fe38d358dec51c3b5e6b81b8553fcb7b5e48daa6a411c16eac3f5",
+   "buildings": 789
   },
   {
    "id": "-1_2",
    "col": -1,
    "row": 2,
    "file": "tiles/-1_2.bin",
-   "bytes": 27832,
-   "sha256": "d22f039a4e8c2264c98df52ec9c58b3a795e64f9364eaf09cab316f7fb995bf0",
-   "buildings": 414
+   "bytes": 85504,
+   "sha256": "ddad6cfc4db9a6fbce247985517126a002585f1a60e5569b97045d804171ba56",
+   "buildings": 1089
+  },
+  {
+   "id": "-1_3",
+   "col": -1,
+   "row": 3,
+   "file": "tiles/-1_3.bin",
+   "bytes": 101980,
+   "sha256": "6c0b44f4a2528d4d3410a2253ddb9d7bbe81758511f06051a11a5e100a03c8e8",
+   "buildings": 1394
+  },
+  {
+   "id": "-1_4",
+   "col": -1,
+   "row": 4,
+   "file": "tiles/-1_4.bin",
+   "bytes": 131211,
+   "sha256": "2cbee0cc87d9c366142b14acad283000c011dc969694706b5513e1c3515b365e",
+   "buildings": 1783
+  },
+  {
+   "id": "-1_5",
+   "col": -1,
+   "row": 5,
+   "file": "tiles/-1_5.bin",
+   "bytes": 48221,
+   "sha256": "e1d440bec8832ab9e42673567819e3669d6a48f16e8a865a06d6d768b90210da",
+   "buildings": 722
   },
   {
    "id": "-2_-1",
    "col": -2,
    "row": -1,
    "file": "tiles/-2_-1.bin",
-   "bytes": 37329,
-   "sha256": "612baa36ef8916e9ff9cd315a0e41290ee46a6a7ee9548728a966cede5b47a40",
-   "buildings": 401
+   "bytes": 34109,
+   "sha256": "efa97613ae013248e97021c58434c1e60597e3093fcc5707f21eaccbb65824c7",
+   "buildings": 347
   },
   {
    "id": "-2_-2",
    "col": -2,
    "row": -2,
    "file": "tiles/-2_-2.bin",
-   "bytes": 63961,
-   "sha256": "e517f936d430516779511d958a76c1276060ed9e968927677ae6935a06f33d3b",
-   "buildings": 751
+   "bytes": 41413,
+   "sha256": "998a6d0913e4994ad2007c08e49356ec46493fec61612aedc22eaabfaeedd773",
+   "buildings": 299
   },
   {
    "id": "-2_-3",
    "col": -2,
    "row": -3,
    "file": "tiles/-2_-3.bin",
-   "bytes": 61997,
-   "sha256": "b5c1bc5d6ad9113c06ded4b6a26f31da53452939bc28470661ede25c50fb80af",
-   "buildings": 803
+   "bytes": 54991,
+   "sha256": "235aae8a6e783928e0c695c4e74800202c19f51fceca39a4ad014608cf0d5c42",
+   "buildings": 591
+  },
+  {
+   "id": "-2_-4",
+   "col": -2,
+   "row": -4,
+   "file": "tiles/-2_-4.bin",
+   "bytes": 52172,
+   "sha256": "e8abedc12839a0fed0f225b82208911ef73e60031c014976b234cf23294eb7b9",
+   "buildings": 684
   },
   {
    "id": "-2_0",
    "col": -2,
    "row": 0,
    "file": "tiles/-2_0.bin",
-   "bytes": 56433,
-   "sha256": "c022b0c49f9e63e0e0776f4bea0d0dbcddb42a17a03eb002d891afd2c7da46c4",
-   "buildings": 762
+   "bytes": 52586,
+   "sha256": "54640959e240977ab7c20541959e9a4b928f38ab6f26ee737b00e66453bcd3b6",
+   "buildings": 704
   },
   {
    "id": "-2_1",
    "col": -2,
    "row": 1,
    "file": "tiles/-2_1.bin",
-   "bytes": 41762,
-   "sha256": "6f196c871b8f6b5966d4ca61e0fc26852dbd747bf33a33131b87bb1fd2d54b9d",
-   "buildings": 568
+   "bytes": 38714,
+   "sha256": "fb0228157d8a9d2955aa9c9d4ccd123c24caf75c589a0e9e97ef3de29794b9c9",
+   "buildings": 502
   },
   {
    "id": "-2_2",
    "col": -2,
    "row": 2,
    "file": "tiles/-2_2.bin",
-   "bytes": 15976,
-   "sha256": "616844e9474115d40d09144bf4ddc6900e72f6600baf1572ad26a5cc42a740fb",
-   "buildings": 246
+   "bytes": 30307,
+   "sha256": "311099f6bf12475671d2a19f013623a951ab7dd87a478378f73089a5e0d1b3d2",
+   "buildings": 369
+  },
+  {
+   "id": "-2_3",
+   "col": -2,
+   "row": 3,
+   "file": "tiles/-2_3.bin",
+   "bytes": 63144,
+   "sha256": "19070d2cc8b21604bdad0218b9ce58061cef34b3cbfc0c001dd0deb840eee866",
+   "buildings": 857
+  },
+  {
+   "id": "-2_4",
+   "col": -2,
+   "row": 4,
+   "file": "tiles/-2_4.bin",
+   "bytes": 38132,
+   "sha256": "f05d3e11fa62cfe5df5dbdc2eab0bb03b7c4c2c7bdbf8a18055eb16127adcd6c",
+   "buildings": 565
+  },
+  {
+   "id": "-2_5",
+   "col": -2,
+   "row": 5,
+   "file": "tiles/-2_5.bin",
+   "bytes": 20158,
+   "sha256": "4f694beab83e8e49ade74ee3f856e2363d59c55d4b0478d423ffec892bf63548",
+   "buildings": 250
   },
   {
    "id": "-3_-1",
    "col": -3,
    "row": -1,
    "file": "tiles/-3_-1.bin",
-   "bytes": 40561,
-   "sha256": "3060c6f8376ae68d89c4f22d14305aaf67eb4d47ebeac15a0000ada3b7baf293",
-   "buildings": 599
+   "bytes": 76269,
+   "sha256": "5f16abed5740250aa04708446b47edc8fb6184149028935d262f61203e2800b7",
+   "buildings": 1214
   },
   {
    "id": "-3_-2",
    "col": -3,
    "row": -2,
    "file": "tiles/-3_-2.bin",
-   "bytes": 36498,
-   "sha256": "ab323c43184952232e2826e793c36ffc884e385ed0faa5d5bddd1c4715347175",
-   "buildings": 527
+   "bytes": 72383,
+   "sha256": "ab07b755492c8475965af8db1f996ccb8d3ec87a58427192ba1a639ae0300ef0",
+   "buildings": 1098
   },
   {
    "id": "-3_-3",
    "col": -3,
    "row": -3,
    "file": "tiles/-3_-3.bin",
-   "bytes": 47655,
-   "sha256": "1ab89520eb341165b79b2fd7dcfc308f9c4b622f60512b3385dff8c1e8c2228e",
-   "buildings": 668
+   "bytes": 121240,
+   "sha256": "417707557d3edc343209b36a2fa5cc3574e8612647cda3c4bd5a6fba73cf7d85",
+   "buildings": 1794
+  },
+  {
+   "id": "-3_-4",
+   "col": -3,
+   "row": -4,
+   "file": "tiles/-3_-4.bin",
+   "bytes": 91098,
+   "sha256": "d83150f6f33094b65078d8f5d10938f477f19ed0d3d729c4fa876362558fda58",
+   "buildings": 1287
   },
   {
    "id": "-3_0",
    "col": -3,
    "row": 0,
    "file": "tiles/-3_0.bin",
-   "bytes": 58932,
-   "sha256": "65ee5b854dd62ae4f0837cdc0984b4cf95222704dea551e05b53deb76228b897",
-   "buildings": 808
+   "bytes": 108043,
+   "sha256": "a7591085ba416a02325cd506423334ac771acbeded4a0da135ed005b2e99e2ba",
+   "buildings": 1577
   },
   {
    "id": "-3_1",
    "col": -3,
    "row": 1,
    "file": "tiles/-3_1.bin",
-   "bytes": 32708,
-   "sha256": "91592d7b1bce1410f67a630943f742c064f1f5db745f189f29ed7c3d63c41322",
-   "buildings": 427
+   "bytes": 74216,
+   "sha256": "5590ee9ef523484d6439c880efce1193b0b3ef40e317ea2bdd41efe3f9d06817",
+   "buildings": 900
   },
   {
    "id": "-3_2",
    "col": -3,
    "row": 2,
    "file": "tiles/-3_2.bin",
-   "bytes": 8972,
-   "sha256": "9dc8e2c5a339e06f126d4dc426ef5a7cdc3b91a1461f391c2456738c19836adc",
-   "buildings": 73
+   "bytes": 54091,
+   "sha256": "ee6560f38f021a34fd50b7cc998f7ff8afc5249da03b2c721c09b13b152dc8bd",
+   "buildings": 717
+  },
+  {
+   "id": "-3_3",
+   "col": -3,
+   "row": 3,
+   "file": "tiles/-3_3.bin",
+   "bytes": 140960,
+   "sha256": "092c304ac6a80c65595c27449be0f21c13753ff4435b575d870524d734ccea50",
+   "buildings": 2081
+  },
+  {
+   "id": "-3_4",
+   "col": -3,
+   "row": 4,
+   "file": "tiles/-3_4.bin",
+   "bytes": 160538,
+   "sha256": "81e2ff9c83bdcf79c492b5847b4dcb3dd90f2a3139a4e94e4375cb330a709ad5",
+   "buildings": 2595
+  },
+  {
+   "id": "-3_5",
+   "col": -3,
+   "row": 5,
+   "file": "tiles/-3_5.bin",
+   "bytes": 86397,
+   "sha256": "15bc83a11bc963a412a675dae5bbd820255aca4cdfc3e3e0ea3524fd61a89672",
+   "buildings": 1371
+  },
+  {
+   "id": "-4_-1",
+   "col": -4,
+   "row": -1,
+   "file": "tiles/-4_-1.bin",
+   "bytes": 69263,
+   "sha256": "a3df0f512efd87c329aea3df5657bf85caa1187936f1e49ddd0451e8aa99f9e6",
+   "buildings": 1016
+  },
+  {
+   "id": "-4_-2",
+   "col": -4,
+   "row": -2,
+   "file": "tiles/-4_-2.bin",
+   "bytes": 104539,
+   "sha256": "8f4281fe26da1db373e82390e7efec36866580624933d86a995a315bc5d60cf7",
+   "buildings": 1531
+  },
+  {
+   "id": "-4_-3",
+   "col": -4,
+   "row": -3,
+   "file": "tiles/-4_-3.bin",
+   "bytes": 111869,
+   "sha256": "e1b80534a1a8b4b6fe0f028d4275661974830d47ecb788281ad0cdaefefcf6b7",
+   "buildings": 1651
+  },
+  {
+   "id": "-4_-4",
+   "col": -4,
+   "row": -4,
+   "file": "tiles/-4_-4.bin",
+   "bytes": 66291,
+   "sha256": "c9fcb770cc5aba40ab6781786a07034edc0da0ac1c386ad8be4571e97ec9c7b6",
+   "buildings": 1059
+  },
+  {
+   "id": "-4_0",
+   "col": -4,
+   "row": 0,
+   "file": "tiles/-4_0.bin",
+   "bytes": 91495,
+   "sha256": "930d9fcb6b4a133db06549b06c796f7cc153ac50d796491a0954126860102b51",
+   "buildings": 1423
+  },
+  {
+   "id": "-4_1",
+   "col": -4,
+   "row": 1,
+   "file": "tiles/-4_1.bin",
+   "bytes": 109971,
+   "sha256": "24f9e9e22c89c4bea1aa199fc0d3ba2afbb3cfd4dfb9ee49bc6d15fb2d22be89",
+   "buildings": 1674
+  },
+  {
+   "id": "-4_2",
+   "col": -4,
+   "row": 2,
+   "file": "tiles/-4_2.bin",
+   "bytes": 99888,
+   "sha256": "2330de67e5c416d7aeeaaf700d6bab7406ed2fc48f6cb0e7d0606651cd7fe8df",
+   "buildings": 1456
+  },
+  {
+   "id": "-4_3",
+   "col": -4,
+   "row": 3,
+   "file": "tiles/-4_3.bin",
+   "bytes": 144502,
+   "sha256": "df85636c81d11383cc360d00fbb9de217798529ac7d55d1982025842bd4b23e5",
+   "buildings": 2261
+  },
+  {
+   "id": "-4_4",
+   "col": -4,
+   "row": 4,
+   "file": "tiles/-4_4.bin",
+   "bytes": 99811,
+   "sha256": "f2c247e122653e887a36a455260dcae4f7db34d7f2a42c189e5fabc7b3288473",
+   "buildings": 1595
+  },
+  {
+   "id": "-4_5",
+   "col": -4,
+   "row": 5,
+   "file": "tiles/-4_5.bin",
+   "bytes": 80651,
+   "sha256": "c0b40d9dbd0b534c3f71b12b354430a871d449f8dbe94b4793f281e935235488",
+   "buildings": 1382
+  },
+  {
+   "id": "-5_-1",
+   "col": -5,
+   "row": -1,
+   "file": "tiles/-5_-1.bin",
+   "bytes": 41056,
+   "sha256": "9813af832c22188139da43645d8d9afc04a647c42e59ab294f3c499734a2b311",
+   "buildings": 609
+  },
+  {
+   "id": "-5_-2",
+   "col": -5,
+   "row": -2,
+   "file": "tiles/-5_-2.bin",
+   "bytes": 31406,
+   "sha256": "6aa9d7aa9996f0ec4fceedbd369139b8e5470d0992edb18f94b432f8d52ea18c",
+   "buildings": 482
+  },
+  {
+   "id": "-5_-3",
+   "col": -5,
+   "row": -3,
+   "file": "tiles/-5_-3.bin",
+   "bytes": 44258,
+   "sha256": "be4910e3267a34aa31be4d1481fd85373321da7c70641d7223e1a74489c65161",
+   "buildings": 598
+  },
+  {
+   "id": "-5_-4",
+   "col": -5,
+   "row": -4,
+   "file": "tiles/-5_-4.bin",
+   "bytes": 18392,
+   "sha256": "bcac2c0c70cccfaab3b326cb884b1b607db1b6d6dd73bebfb692a0864f828ad9",
+   "buildings": 125
+  },
+  {
+   "id": "-5_0",
+   "col": -5,
+   "row": 0,
+   "file": "tiles/-5_0.bin",
+   "bytes": 73086,
+   "sha256": "758bb912a80051ccf61386828a62d880998edab3158ed54c9a1bb747603d281d",
+   "buildings": 1137
+  },
+  {
+   "id": "-5_1",
+   "col": -5,
+   "row": 1,
+   "file": "tiles/-5_1.bin",
+   "bytes": 45858,
+   "sha256": "8bb9c06e6715c3f81b7835a44bc9d8d0f92ae7c895c02edc057a9b6aeda769a9",
+   "buildings": 786
+  },
+  {
+   "id": "-5_2",
+   "col": -5,
+   "row": 2,
+   "file": "tiles/-5_2.bin",
+   "bytes": 37902,
+   "sha256": "6a6dfbf1152015bfad082d114c938f0d70b352a17ac7ddb176c71b21aabcb53a",
+   "buildings": 607
+  },
+  {
+   "id": "-5_3",
+   "col": -5,
+   "row": 3,
+   "file": "tiles/-5_3.bin",
+   "bytes": 65602,
+   "sha256": "d4486c35d9373d422c8ba6cd9ae8f1894f6b8b730e6403fe8ed163a2e822d88e",
+   "buildings": 1114
+  },
+  {
+   "id": "-5_4",
+   "col": -5,
+   "row": 4,
+   "file": "tiles/-5_4.bin",
+   "bytes": 37181,
+   "sha256": "0060775f64d5ddd054436966f17f88a7f259e698284b1436a86789162c4d0015",
+   "buildings": 607
+  },
+  {
+   "id": "-5_5",
+   "col": -5,
+   "row": 5,
+   "file": "tiles/-5_5.bin",
+   "bytes": 32625,
+   "sha256": "16df4927d3d9cc0c8381baa7dd64b2ebef82a1e1edd3c24b31e263c37c01c620",
+   "buildings": 551
   },
   {
    "id": "0_-1",
    "col": 0,
    "row": -1,
    "file": "tiles/0_-1.bin",
-   "bytes": 91805,
-   "sha256": "5b4164393dfe603fa092e297821cb5d287753773a272925a8653bc654e396d94",
-   "buildings": 1117
+   "bytes": 91483,
+   "sha256": "7ccdfe2bce8b45173a52ed0325c131d08a8c503b32d8e5330af8c51b7305f54a",
+   "buildings": 1110
   },
   {
    "id": "0_-2",
    "col": 0,
    "row": -2,
    "file": "tiles/0_-2.bin",
-   "bytes": 128163,
-   "sha256": "74ec5e02f862c004dd0f60d84fe5ce1a2a78befdb237c63b36fafa62785e4ace",
-   "buildings": 1902
+   "bytes": 128853,
+   "sha256": "644d248dc9df791ec97de128e46384dcf00998456eb1f267f1d41ad68aa386a2",
+   "buildings": 1917
   },
   {
    "id": "0_-3",
    "col": 0,
    "row": -3,
    "file": "tiles/0_-3.bin",
-   "bytes": 131830,
-   "sha256": "18665cc923308bbb3d05f8e3c4a44ac7e1fbdae8f48ef65cadcfa91008c6fc51",
-   "buildings": 2115
+   "bytes": 161926,
+   "sha256": "d302dabfc22a47dbf6b1948dd17d173d1a16427826ed43ec253088ce22a3019f",
+   "buildings": 2615
+  },
+  {
+   "id": "0_-4",
+   "col": 0,
+   "row": -4,
+   "file": "tiles/0_-4.bin",
+   "bytes": 87535,
+   "sha256": "f6f8aba97ba89c28d208f7b042173e438bf0e87187e336132066880f6cf2ad52",
+   "buildings": 1396
   },
   {
    "id": "0_0",
    "col": 0,
    "row": 0,
    "file": "tiles/0_0.bin",
-   "bytes": 131293,
-   "sha256": "1afca2e1f3ddf4fe645ac0422d045a39fad00703c395c09f06ba24f5464a4c8c",
-   "buildings": 1935
+   "bytes": 130879,
+   "sha256": "6e48cd404d23fc98f56e334c776365a6208fe8bd85c897955746e51055e2f352",
+   "buildings": 1926
   },
   {
    "id": "0_1",
    "col": 0,
    "row": 1,
    "file": "tiles/0_1.bin",
-   "bytes": 161434,
-   "sha256": "ae047101cc68be307da094935f25491b475811f9166af53b6fe6d141fce1844e",
-   "buildings": 2459
+   "bytes": 161710,
+   "sha256": "1f2296bb0b1224373c2705cf4e0c42356a8ff7410a5f6524dc1ea949108dff9e",
+   "buildings": 2465
   },
   {
    "id": "0_2",
    "col": 0,
    "row": 2,
    "file": "tiles/0_2.bin",
-   "bytes": 36973,
-   "sha256": "18faf94b097a919eb6e1e1f96427b0e44589bcbfcf584111158116d854ddea3d",
-   "buildings": 569
+   "bytes": 110967,
+   "sha256": "6bd2b76183758d2b6fd48a9b02578e03f27979bb9504665d00a1c93174d238e8",
+   "buildings": 1735
+  },
+  {
+   "id": "0_3",
+   "col": 0,
+   "row": 3,
+   "file": "tiles/0_3.bin",
+   "bytes": 68133,
+   "sha256": "b381292c1265cc31346868557e022bd5ee52fba8e142e19cd1970b52a9c7029b",
+   "buildings": 701
+  },
+  {
+   "id": "0_4",
+   "col": 0,
+   "row": 4,
+   "file": "tiles/0_4.bin",
+   "bytes": 54135,
+   "sha256": "9774e7eb587f5a04dfbda16731d477d163d854962b4690ef452b67ade6de8954",
+   "buildings": 666
+  },
+  {
+   "id": "0_5",
+   "col": 0,
+   "row": 5,
+   "file": "tiles/0_5.bin",
+   "bytes": 99578,
+   "sha256": "0e75e422b959ca5552b7c07e21664d556c7b246a71aeb718ec780ce10a63a4c4",
+   "buildings": 1741
   },
   {
    "id": "1_-1",
    "col": 1,
    "row": -1,
    "file": "tiles/1_-1.bin",
-   "bytes": 160810,
-   "sha256": "33d51aaef91f0dcb19df5eec5f3fb738c36dc932a672d2138a45cd49ee0ae359",
-   "buildings": 2203
+   "bytes": 160902,
+   "sha256": "abf231a5ae5617adc657b18fd098e66bef057cfdd08b4f481cf134cbfd2c7755",
+   "buildings": 2205
   },
   {
    "id": "1_-2",
    "col": 1,
    "row": -2,
    "file": "tiles/1_-2.bin",
-   "bytes": 188136,
-   "sha256": "a518d2676d693cf8646d60ac46ef2413d43a2819e81109faf5ee94fa907a1d8e",
-   "buildings": 2846
+   "bytes": 188044,
+   "sha256": "e8f61d97485d73ec06e077dfe2822d903b10b5a92b55fa12d7c62e9b4d11b281",
+   "buildings": 2844
   },
   {
    "id": "1_-3",
    "col": 1,
    "row": -3,
    "file": "tiles/1_-3.bin",
-   "bytes": 112314,
-   "sha256": "f1d3a4d63d1d40b8cb7762e45791672a097cc847aada52f2baa11f3d2e313df1",
-   "buildings": 1703
+   "bytes": 143969,
+   "sha256": "b91dfacb9561a0877fd0b9c0dcd952b2b2f4ef5fd72b5cf62a76c24502134f12",
+   "buildings": 2279
+  },
+  {
+   "id": "1_-4",
+   "col": 1,
+   "row": -4,
+   "file": "tiles/1_-4.bin",
+   "bytes": 75652,
+   "sha256": "5beb56d583d2f32c49221fab9b79569f4e487103fdc2fb30564b8a582234f94e",
+   "buildings": 1254
   },
   {
    "id": "1_0",
    "col": 1,
    "row": 0,
    "file": "tiles/1_0.bin",
-   "bytes": 176735,
-   "sha256": "765a6cb7747441d175239ddea5291dd2fb3a7942f58e27b0c8dd0cab96604507",
-   "buildings": 2744
+   "bytes": 177195,
+   "sha256": "0ef65d49745be426328362a6531cd16816b58f1e1a47ce96110748f0a6b49d16",
+   "buildings": 2754
   },
   {
    "id": "1_1",
@@ -442,7 +775,7 @@
    "row": 1,
    "file": "tiles/1_1.bin",
    "bytes": 200061,
-   "sha256": "61a3a898655e13f1228a37c54131a0d190c1dc846e0f72155db2d5d9856133b6",
+   "sha256": "82843fb585b75f8a55ce1952ea8503cca7b2dbbeeb598e77794c10092b51ce24",
    "buildings": 3137
   },
   {
@@ -450,126 +783,306 @@
    "col": 1,
    "row": 2,
    "file": "tiles/1_2.bin",
-   "bytes": 51453,
-   "sha256": "769cd40561085e9657c1fcdd8ab4c6aa892d0c634eb8248940b60e527d336716",
-   "buildings": 808
+   "bytes": 147144,
+   "sha256": "ac7923ed824eda2b2a27a72b3cf6a898d42ae93cb84ee7cee8f53a3997ecd83b",
+   "buildings": 2596
+  },
+  {
+   "id": "1_3",
+   "col": 1,
+   "row": 3,
+   "file": "tiles/1_3.bin",
+   "bytes": 113471,
+   "sha256": "35f09778c939216db679f8c724b92f20d34fa7198ca462466359cd302c5ef499",
+   "buildings": 1563
+  },
+  {
+   "id": "1_4",
+   "col": 1,
+   "row": 4,
+   "file": "tiles/1_4.bin",
+   "bytes": 95456,
+   "sha256": "24c8c8004c1626598f603f90c57f92a6d289f6644db4d55decd398aba1a9cc02",
+   "buildings": 697
+  },
+  {
+   "id": "1_5",
+   "col": 1,
+   "row": 5,
+   "file": "tiles/1_5.bin",
+   "bytes": 72757,
+   "sha256": "78e286f7b5e674adcb109485778cfb7a51ba368f1f6bcfed37e074d78c7a0feb",
+   "buildings": 1239
   },
   {
    "id": "2_-1",
    "col": 2,
    "row": -1,
    "file": "tiles/2_-1.bin",
-   "bytes": 215667,
-   "sha256": "4ae28f5c467f955a1789ffb29c52232b404d1723a054650aef140792c682e478",
-   "buildings": 3240
+   "bytes": 214888,
+   "sha256": "026f03145dfdbd8a2fb7f8c42f013aa1648adfaf992a3feea9899d76086b2d0e",
+   "buildings": 3225
   },
   {
    "id": "2_-2",
    "col": 2,
    "row": -2,
    "file": "tiles/2_-2.bin",
-   "bytes": 194228,
-   "sha256": "0c73d706138dcdcd25e37bd466f3fcaeb3c1faab0f8b32e20be3d4d023719628",
-   "buildings": 3101
+   "bytes": 174914,
+   "sha256": "10fae5de8eba57812454d007836b0d3ee53eaa42ceea2de9758b9b491cb87f6b",
+   "buildings": 2694
   },
   {
    "id": "2_-3",
    "col": 2,
    "row": -3,
    "file": "tiles/2_-3.bin",
-   "bytes": 107451,
-   "sha256": "02b2c315f5a6da9a364a94d8fc80fa4e1a531be2c73edac8abc9ac3b6e815def",
-   "buildings": 1612
+   "bytes": 136766,
+   "sha256": "e265b04c708b28b7d03b9f7e00b1f7a64651b72832855e3b601236dd5501ae3e",
+   "buildings": 2145
   },
   {
    "id": "2_-4",
    "col": 2,
    "row": -4,
    "file": "tiles/2_-4.bin",
-   "bytes": 194,
-   "sha256": "abc29825526c225e52e8638340aed048d54192057de315356325f669551cb066",
-   "buildings": 0
+   "bytes": 74583,
+   "sha256": "dd44ab5ff2b29161f508fab22bd7753dc6435844921021d5e19fc55f5986199e",
+   "buildings": 1268
   },
   {
    "id": "2_0",
    "col": 2,
    "row": 0,
    "file": "tiles/2_0.bin",
-   "bytes": 185655,
-   "sha256": "5e155781a640932f9fd7aab7d688d9964633ca9428947a2cd596671e5e8280a3",
-   "buildings": 2691
+   "bytes": 194712,
+   "sha256": "4108ba3086e1b2a4874f9bbb9f28a0472f901e05232b1365e7ef725391bc6c0b",
+   "buildings": 2875
   },
   {
    "id": "2_1",
    "col": 2,
    "row": 1,
    "file": "tiles/2_1.bin",
-   "bytes": 110013,
-   "sha256": "11a70d3f44cfddf5e307bc5583e9ce966cf166e59d695026dd8e475cfa5e1acf",
-   "buildings": 1330
+   "bytes": 109795,
+   "sha256": "46b3fa665f3a0fe148b258106f82145fb38cebd0ab92c8f5306e87bf62e30590",
+   "buildings": 1325
   },
   {
    "id": "2_2",
    "col": 2,
    "row": 2,
    "file": "tiles/2_2.bin",
-   "bytes": 25024,
-   "sha256": "a40da8e52d39984492f6be9b76318ba52dbd94a0cff2c0c634a8b328a3788b17",
-   "buildings": 385
+   "bytes": 100914,
+   "sha256": "ca2e200b4174b23fb3d1c6bc3bdd541485d65fed0dee830280f77bd4fecde9f5",
+   "buildings": 1630
+  },
+  {
+   "id": "2_3",
+   "col": 2,
+   "row": 3,
+   "file": "tiles/2_3.bin",
+   "bytes": 117723,
+   "sha256": "6156edcc05cd4b533de0edba3f280d158a858b19ccbc639f31656e3d773a660a",
+   "buildings": 1946
+  },
+  {
+   "id": "2_4",
+   "col": 2,
+   "row": 4,
+   "file": "tiles/2_4.bin",
+   "bytes": 21761,
+   "sha256": "c0fd07eace6b70b76f2b2cabab7b58b501ee14e4134628944450bc6d92f450c1",
+   "buildings": 130
+  },
+  {
+   "id": "2_5",
+   "col": 2,
+   "row": 5,
+   "file": "tiles/2_5.bin",
+   "bytes": 13035,
+   "sha256": "03229a3b78a50c6b0905b43205d236d559a806a2a97dfc5ce36f2667ddfa972b",
+   "buildings": 110
   },
   {
    "id": "3_-1",
    "col": 3,
    "row": -1,
    "file": "tiles/3_-1.bin",
-   "bytes": 21369,
-   "sha256": "2e58ae462660313ff3dce648c6ca8fed7bbf4b4f48b868c2f7f2ae2129ab3d91",
-   "buildings": 315
+   "bytes": 124023,
+   "sha256": "83cbf5854d1bbf017b3fde39e7254e143a1d3235458f1172e2df8e00f86eb0c1",
+   "buildings": 2112
   },
   {
    "id": "3_-2",
    "col": 3,
    "row": -2,
    "file": "tiles/3_-2.bin",
-   "bytes": 33670,
-   "sha256": "929625116c3497098b937a042187ec22e7f73d90e02f515eb4d513c10e092eff",
-   "buildings": 646
+   "bytes": 68648,
+   "sha256": "7c1188f6258799555cbeb044889a1308f56c390f3a99595876225d4cbaa1f1c3",
+   "buildings": 1043
   },
   {
    "id": "3_-3",
    "col": 3,
    "row": -3,
    "file": "tiles/3_-3.bin",
-   "bytes": 16072,
-   "sha256": "29a4698a92782d95b8b5c4ca2b36bf81c525dff80ea435071ae2cc5b0acbfb8f",
-   "buildings": 239
+   "bytes": 162276,
+   "sha256": "4f4aa2a334be19863ef1dc2e65c1c5bfbaaf799ac7e04fbb73d99658b48159f6",
+   "buildings": 2566
+  },
+  {
+   "id": "3_-4",
+   "col": 3,
+   "row": -4,
+   "file": "tiles/3_-4.bin",
+   "bytes": 60079,
+   "sha256": "b3a0f1791dfcc4904a6a6ac0d4719bbe8ee3652c75f47df804bdbe0f0a4774d2",
+   "buildings": 842
   },
   {
    "id": "3_0",
    "col": 3,
    "row": 0,
    "file": "tiles/3_0.bin",
-   "bytes": 17988,
-   "sha256": "9a275a00638f15e0ac11e2793e8e8aa59b7b71b69dbce45a5f4ae73f451d04fa",
-   "buildings": 315
+   "bytes": 245321,
+   "sha256": "b305c95427ad519fd0525868d4f056f2fc217d1e409d3de46a3249fc116746da",
+   "buildings": 4660
   },
   {
    "id": "3_1",
    "col": 3,
    "row": 1,
    "file": "tiles/3_1.bin",
-   "bytes": 6540,
-   "sha256": "9c8a731a7a46157d9978e8de2c89476b834125d501e38129a18790b2b99eea49",
-   "buildings": 72
+   "bytes": 123509,
+   "sha256": "52045413b2767df96e2701731ce2a8bf7cf1a4cd077f0f7f0ed386f41d38bdd4",
+   "buildings": 2180
   },
   {
    "id": "3_2",
    "col": 3,
    "row": 2,
    "file": "tiles/3_2.bin",
-   "bytes": 540,
-   "sha256": "16c5b8ba575d2ae1f998c695dc043708d576d5866bba22461d41ee61d51bc182",
-   "buildings": 8
+   "bytes": 32263,
+   "sha256": "958d8d82da0e1307277baffbc4cb2db14cfb39fd91e3d794ba388e04604befda",
+   "buildings": 603
+  },
+  {
+   "id": "3_3",
+   "col": 3,
+   "row": 3,
+   "file": "tiles/3_3.bin",
+   "bytes": 29948,
+   "sha256": "e2f4fd3d44169971dcade84b05a1604dff24c833bcfe3e0020cdb5fe63b9483c",
+   "buildings": 397
+  },
+  {
+   "id": "3_4",
+   "col": 3,
+   "row": 4,
+   "file": "tiles/3_4.bin",
+   "bytes": 32484,
+   "sha256": "bbed85b9bc27933541b944da3e754e2bd2e0e75d27ddb96b03a91abe78fd9d71",
+   "buildings": 410
+  },
+  {
+   "id": "3_5",
+   "col": 3,
+   "row": 5,
+   "file": "tiles/3_5.bin",
+   "bytes": 32874,
+   "sha256": "19948281e047c060b8d0eabc3e9b96bf26c8ef6e10178c6502767679099b4287",
+   "buildings": 518
+  },
+  {
+   "id": "4_-1",
+   "col": 4,
+   "row": -1,
+   "file": "tiles/4_-1.bin",
+   "bytes": 143831,
+   "sha256": "dfb6085863549d37a06e4922b5f3c93cb46a158afeab3f917e3a248b27ca3b6c",
+   "buildings": 2642
+  },
+  {
+   "id": "4_-2",
+   "col": 4,
+   "row": -2,
+   "file": "tiles/4_-2.bin",
+   "bytes": 60508,
+   "sha256": "c86e091872007a80c0f743db5edf3078ddc86aab576bc6bf36d52d61f5da8832",
+   "buildings": 1045
+  },
+  {
+   "id": "4_-3",
+   "col": 4,
+   "row": -3,
+   "file": "tiles/4_-3.bin",
+   "bytes": 73248,
+   "sha256": "54257f1c66ebfedf845541d0590e05f87a34729e931b028c7396b872beadfed2",
+   "buildings": 1165
+  },
+  {
+   "id": "4_-4",
+   "col": 4,
+   "row": -4,
+   "file": "tiles/4_-4.bin",
+   "bytes": 42346,
+   "sha256": "8f2b52a090167e1b2b68658c250acc200943620cd671edb7050f38d91313634a",
+   "buildings": 525
+  },
+  {
+   "id": "4_0",
+   "col": 4,
+   "row": 0,
+   "file": "tiles/4_0.bin",
+   "bytes": 122205,
+   "sha256": "499cfdd662fd659f88c5268a4ad50987a166479c8890d970a944511802c25ed2",
+   "buildings": 2031
+  },
+  {
+   "id": "4_1",
+   "col": 4,
+   "row": 1,
+   "file": "tiles/4_1.bin",
+   "bytes": 18904,
+   "sha256": "aa743dbddba3546de401e967e69a08a61a0971aeb8146a8d35581b5bf3f2dc8d",
+   "buildings": 322
+  },
+  {
+   "id": "4_2",
+   "col": 4,
+   "row": 2,
+   "file": "tiles/4_2.bin",
+   "bytes": 23726,
+   "sha256": "ed28306063d2e6c8d45bd5f01baa2f80fc37b0f88bcc9fa3d05aaf2cf34c139a",
+   "buildings": 418
+  },
+  {
+   "id": "4_3",
+   "col": 4,
+   "row": 3,
+   "file": "tiles/4_3.bin",
+   "bytes": 33314,
+   "sha256": "43b358495f1158d308dd35d51964ea9e1c065670054661746598622e73f9f711",
+   "buildings": 544
+  },
+  {
+   "id": "4_4",
+   "col": 4,
+   "row": 4,
+   "file": "tiles/4_4.bin",
+   "bytes": 11348,
+   "sha256": "9bb234d71b779a5bea2ee88f7e08c94dc60546681ce14fe8edf1822cabebee72",
+   "buildings": 207
+  },
+  {
+   "id": "4_5",
+   "col": 4,
+   "row": 5,
+   "file": "tiles/4_5.bin",
+   "bytes": 8963,
+   "sha256": "f4b7b881062e31ee795869c1dd1e14d6fa9cc9fb4af27083fceaecd992c3fad7",
+   "buildings": 149
   }
  ],
  "districts": [
@@ -646,7 +1159,7 @@
    "material": "plaster",
    "border": {
     "source": "osm",
-    "note": "OSM island outline"
+    "note": "OSM island outline; the two small islands south of Roda (Geziret el Dahab and Geziret Ben Al Bahren) are listed with it"
    },
    "sources": [
     "https://en.wikipedia.org/wiki/Roda_Island"
@@ -896,6 +1409,171 @@
     "note": null
    },
    "sources": []
+  },
+  {
+   "id": "old-cairo",
+   "name": "Old Cairo, Fustat and Roda's south",
+   "ar": "مصر القديمة والفسطاط",
+   "style": "brick",
+   "height": [
+    10,
+    22
+   ],
+   "era": "From 641: Fustat, Egypt's first Muslim capital, beside the Roman Babylon fortress and the Coptic churches; today low and mid-rise brick and plaster blocks with tanneries and small workshops",
+   "about": "The historic area south of the old city that holds the Roman-era fortress, Coptic Cairo (the Hanging Church, the Coptic Museum, many churches) and the site of Fustat; few buildings remain from Fustat's days as a capital, and the modern district runs south to the Ring Road.",
+   "walls": [
+    "#c9a77c",
+    "#b8996d",
+    "#d2b48a",
+    "#b4654a",
+    "#a8603f"
+   ],
+   "roof": "#a89478",
+   "material": "brick",
+   "border": {
+    "source": "osm",
+    "note": "Thirteen polygons: Ein El Seirah, Fostat, Fustat Village, the tanneries (Abo Al So'oud and Al Madabegh), Al Anwar, Al Kofour, Al Khokha (the Coptic Cairo shiakhas), Athr Al Nabi, Kom Ghorab, Al Dayoura, the old Ein Al Seirah housing, the Arabesque compound and Roda's south (Al Roda and Al Mekyas)"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Old_Cairo",
+    "https://en.wikipedia.org/wiki/Coptic_Cairo",
+    "https://en.wikipedia.org/wiki/Fustat"
+   ]
+  },
+  {
+   "id": "muqattam",
+   "name": "Muqattam",
+   "ar": "المقطم",
+   "style": "modern",
+   "height": [
+    14,
+    32
+   ],
+   "era": "1970s onward: a new town built on the Mokattam plateau above the old city, in rows of mid-rise concrete blocks",
+   "about": "The name of an Eastern Desert plateau and of the district built over it, in the southern area of Cairo, above the Citadel and Al-Azhar Park.",
+   "walls": [
+    "#cdbf9f",
+    "#c4b494",
+    "#d6c9ab",
+    "#bdb08f"
+   ],
+   "roof": "#9a8f7a",
+   "material": "concrete",
+   "border": {
+    "source": "osm",
+    "note": "Four polygons on the plateau: El Mukkatam, District 1, Al Hadaba Al Wosta and Al Maadesa"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mokattam"
+   ]
+  },
+  {
+   "id": "manshiyat",
+   "name": "Manshiyat Nasir and the quarries",
+   "ar": "منشية ناصر",
+   "style": "brick",
+   "height": [
+    8,
+    18
+   ],
+   "era": "20th century onward: an informal settlement at the foot of the Mokattam hills, home to Cairo's garbage collectors (Zabbaleen)",
+   "about": "A district bordering the Mokattam district to the south and the historic city to the west, famous for the Garbage City quarter at the foot of the Mokattam hills; it has streets, shops and apartments but often lacks running water, sewers or electricity.",
+   "walls": [
+    "#a8805f",
+    "#9c7656",
+    "#b58a66",
+    "#8f6c50"
+   ],
+   "roof": "#8d7e69",
+   "material": "brick",
+   "border": {
+    "source": "osm",
+    "note": "Two polygons: Monsha'at Nasir and El Mahager (the quarries)"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Manshiyat_Naser"
+   ]
+  },
+  {
+   "id": "northern-cemetery",
+   "name": "Northern Cemetery (City of the Dead)",
+   "ar": "القرافة الشرقية",
+   "style": "plaster",
+   "height": [
+    6,
+    14
+   ],
+   "era": "From the 13th to 15th centuries: Mamluk mausoleums and domed tombs among low houses of the families who live and work among them",
+   "about": "Part of the Islamic-era necropolises that stretch north and south of the Citadel below the Mokattam hills, with the mausoleums of rulers and elites alongside the graves of ordinary Cairenes, and living inhabitants through its history.",
+   "walls": [
+    "#d6c39e",
+    "#cbb78f",
+    "#dccba8",
+    "#c0ac85"
+   ],
+   "roof": "#aa9068",
+   "material": "stone",
+   "border": {
+    "source": "osm",
+    "note": "Three polygons: Qaitbay, El Soltan Barkouk and Al Swary Blocks"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)"
+   ]
+  },
+  {
+   "id": "mohandessin",
+   "name": "Mohandessin",
+   "ar": "المهندسين",
+   "style": "modern",
+   "height": [
+    20,
+    42
+   ],
+   "era": "1940s onward: planned as Madinat al-Awqaf, then sold in plots to cooperatives such as the Engineers' Syndicate; mid- and high-rise concrete blocks on a street grid",
+   "about": "A major 1940s sub-division project originally named Madinat al-Awqaf, which made up most of the Wasat district of Giza before it was divided in 1997 into Agouza and Dokki; the name is now used for most of Agouza.",
+   "walls": [
+    "#b9b6ab",
+    "#c8c3b4",
+    "#aab0b2",
+    "#d2cebf"
+   ],
+   "roof": "#9a9588",
+   "material": "concrete",
+   "border": {
+    "source": "osm",
+    "note": "Four polygons: Al Mohandessin, Mit Okba, Al Arayes Housing and Ard Al Lwaa'"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mohandiseen"
+   ]
+  },
+  {
+   "id": "giza",
+   "name": "Giza, Imbaba and Omraneya",
+   "ar": "الجيزة",
+   "style": "plaster",
+   "height": [
+    16,
+    32
+   ],
+   "era": "20th century onward: the dense west bank south and north of Dokki, from the university and Bein al-Sarayat to the informal blocks of Omraneya, Bulaq al-Dakrur and Imbaba",
+   "about": "The city on the west bank of the Nile opposite central Cairo, one of the world's most densely populated cities with 45,300 inhabitants per square kilometre.",
+   "walls": [
+    "#c6b79c",
+    "#b9a98b",
+    "#d0c2a6",
+    "#a89a80"
+   ],
+   "roof": "#8f8672",
+   "material": "brick",
+   "border": {
+    "source": "osm",
+    "note": "Thirty-five polygons of the west bank outside Dokki and Mohandessin: Bein al-Sarayat and the university housing, Bulaq al-Dakrur, the Omraneya shiakhas, and Imbaba"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Giza"
+   ]
   }
  ],
  "landmarks": [
@@ -1061,90 +1739,92 @@
   }
  ],
  "stats": {
-  "total": 50024,
-  "realOutlines": 46875,
-  "realHeights": 40102,
-  "invented": 3149,
+  "total": 131226,
+  "realOutlines": 122152,
+  "realHeights": 85609,
+  "invented": 9074,
   "outline": {
-   "osm": 10162,
-   "open-buildings": 36713,
+   "osm": 30746,
+   "open-buildings": 91406,
    "by-hand": 0,
-   "filler": 3149
+   "filler": 9074
   },
   "height": {
-   "osm-height": 77,
-   "osm-levels": 233,
-   "open-buildings": 39792,
+   "osm-height": 531,
+   "osm-levels": 328,
+   "open-buildings": 84750,
    "by-hand": 0,
-   "guessed": 9922
+   "guessed": 45617
   },
   "street": {
-   "trees": 1530,
-   "palms": 12,
-   "treeRows": 39,
-   "treesFromRows": 342,
-   "lamps": 280,
-   "inventedLampsDropped": 18,
-   "pois": 1282,
+   "trees": 2886,
+   "palms": 96,
+   "treeRows": 57,
+   "treesFromRows": 529,
+   "lamps": 421,
+   "inventedLampsDropped": 64,
+   "pois": 2077,
    "poisByKind": {
-    "education": 57,
-    "mosque": 114,
-    "church": 26,
-    "cafe": 150,
-    "culture": 25,
-    "restaurant": 168,
-    "shop": 328,
-    "fuel": 24,
-    "bank": 102,
-    "fast_food": 67,
-    "health": 74,
-    "pharmacy": 27,
-    "civic": 21,
-    "bakery": 16,
-    "market": 4,
-    "kiosk": 16,
+    "education": 113,
+    "church": 50,
+    "mosque": 213,
+    "culture": 31,
+    "cafe": 202,
+    "restaurant": 221,
+    "shop": 545,
+    "health": 159,
+    "fuel": 47,
+    "bank": 138,
+    "fast_food": 102,
+    "civic": 45,
+    "pharmacy": 53,
+    "bakery": 24,
+    "market": 8,
+    "kiosk": 33,
     "koshary": 7,
-    "metro_entrance": 40,
-    "metro": 16
+    "metro_entrance": 47,
+    "metro": 39
    },
-   "entrances": 107,
-   "entrancesOnBuildings": 82,
-   "marks": 282,
+   "entrances": 527,
+   "entrancesOnBuildings": 495,
+   "marks": 648,
    "marksByKind": {
-    "crossing": 225,
-    "bump": 57
+    "crossing": 452,
+    "bump": 188,
+    "table": 2,
+    "rumble": 6
    },
-   "streetsWithDetails": 1228,
-   "withWidth": 6,
-   "withLanes": 102,
-   "withSurface": 414,
-   "withSidewalk": 28,
-   "oneWay": 1150,
-   "streets": 10015
+   "streetsWithDetails": 2497,
+   "withWidth": 48,
+   "withLanes": 189,
+   "withSurface": 669,
+   "withSidewalk": 46,
+   "oneWay": 2782,
+   "streets": 24592
   },
   "heightCheck": {
-   "known": 310,
-   "compared": 295,
-   "noSignal": 6,
-   "atCap": 9,
+   "known": 859,
+   "compared": 505,
+   "noSignal": 344,
+   "atCap": 10,
    "raster": {
-    "n": 295,
-    "mae": 6.9,
-    "median": 4.5,
-    "bias": 2.2
+    "n": 505,
+    "mae": 6.1,
+    "median": 3.8,
+    "bias": 0.3
    },
    "districtGuess": {
-    "n": 295,
-    "mae": 13.6,
+    "n": 505,
+    "mae": 12.6,
     "median": 8.8,
-    "bias": 0.5
+    "bias": 1.1
    }
   },
   "ground": {
    "min": -7.2,
-   "max": 87.9,
-   "waterLevel": -7.25,
-   "bankLevel": -2.15,
+   "max": 178.2,
+   "waterLevel": -7.24,
+   "bankLevel": -2.25,
    "cell": 15
   }
  }

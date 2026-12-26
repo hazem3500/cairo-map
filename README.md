@@ -64,19 +64,19 @@ bumps are always drawn, as cheap shapes. Prefer your own meshes?
 Every building in the tiles says where its outline and its height came from. Today:
 
 <!-- stats:start (written by npm run build, don't edit by hand) -->
-| Of 50,024 buildings | Count | Share |
+| Of 131,226 buildings | Count | Share |
 | --- | ---: | ---: |
-| Real outlines (OpenStreetMap, Open Buildings or added by hand) | 46,875 | 93.7% |
-| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 40,102 | 80.2% |
-| Invented (filler blocks along real streets) | 3,149 | 6.3% |
+| Real outlines (OpenStreetMap, Open Buildings or added by hand) | 122,152 | 93.1% |
+| Real heights (mapped in OpenStreetMap, set by hand, or read from Open Buildings' height raster) | 85,609 | 65.2% |
+| Invented (filler blocks along real streets) | 9,074 | 6.9% |
 
-Of the real heights, 310 are mapped or set by hand and 39,792 are read from the raster. **Checked against 295 Cairo buildings with a mapped height or floor count, the raster's heights are off by 6.9 m on average (median 4.5 m, bias +2.2 m); the district guess they replace was off by 13.6 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
+Of the real heights, 859 are mapped or set by hand and 84,750 are read from the raster. **Checked against 505 Cairo buildings with a mapped height or floor count, the raster's heights are off by 6.1 m on average (median 3.8 m, bias +0.3 m); the district guess they replace was off by 12.6 m.** Those mapped buildings lean toward big landmarks and offices, so small houses may do worse: see [docs/height-check.md](docs/height-check.md).
 
 OpenStreetMap as of 2026-12-01, Open Buildings v3 (outlines) and 2.5D Temporal 2023 (heights). Every building in the tiles says where its outline and its height came from.
 
-**The ground** is the Copernicus DEM GLO-30 smoothed to bare ground on a 15 m grid: from the Nile, 7.2 m below Tahrir Square (its banks 5.1 m above the water), to 88 m above it at the Muqattam edge of the map. See [docs/FORMAT.md](docs/FORMAT.md#the-ground).
+**The ground** is the Copernicus DEM GLO-30 smoothed to bare ground on a 15 m grid: from the Nile, 7.2 m below Tahrir Square (its banks 5.0 m above the water), to 178 m above it at the Muqattam edge of the map. See [docs/FORMAT.md](docs/FORMAT.md#the-ground).
 
-**Street level** (format 1.4, from what OSM already tags): 1,530 trees (342 spaced along 39 mapped tree rows), 280 street lamps, 1,282 places (114 mosques, 150 cafés, 16 bakeries, 27 pharmacies, 7 koshary shops, 328 shops, 16 metro stations and 40 entrances), 107 building entrances, 282 zebra crossings and speed bumps. Of 10,015 street pieces, 6 say their width, 102 their lanes, 414 their surface and 28 their sidewalks: the rest take the class default. What is missing is listed in [docs/osm-gaps.md](docs/osm-gaps.md#street-level).
+**Street level** (format 1.4, from what OSM already tags): 2,886 trees (529 spaced along 57 mapped tree rows), 421 street lamps, 2,077 places (213 mosques, 202 cafés, 24 bakeries, 53 pharmacies, 7 koshary shops, 545 shops, 39 metro stations and 47 entrances), 527 building entrances, 648 zebra crossings and speed bumps. Of 24,592 street pieces, 48 say their width, 189 their lanes, 669 their surface and 46 their sidewalks: the rest take the class default. What is missing is listed in [docs/osm-gaps.md](docs/osm-gaps.md#street-level).
 <!-- stats:end -->
 
 ![The same view coloured by source: green real height, amber real outline with a guessed height, red invented](docs/images/cairo-sources.jpg)
