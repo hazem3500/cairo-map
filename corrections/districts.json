@@ -99,9 +99,11 @@
       "border": {
         "source": "osm",
         "ways": [
-          24763856
+          24763856,
+          24685098,
+          200946548
         ],
-        "note": "OSM island outline"
+        "note": "OSM island outline; the two small islands south of Roda (Geziret el Dahab and Geziret Ben Al Bahren) are listed with it"
       },
       "walls": [
         "#ece0c8",
@@ -633,6 +635,309 @@
       ],
       "fill": 0.8,
       "rows": 1
+    },
+    {
+      "id": "old-cairo",
+      "name": "Old Cairo, Fustat and Roda's south",
+      "ar": "مصر القديمة والفسطاط",
+      "style": "brick",
+      "era": "From 641: Fustat, Egypt's first Muslim capital, beside the Roman Babylon fortress and the Coptic churches; today low and mid-rise brick and plaster blocks with tanneries and small workshops",
+      "about": "The historic area south of the old city that holds the Roman-era fortress, Coptic Cairo (the Hanging Church, the Coptic Museum, many churches) and the site of Fustat; few buildings remain from Fustat's days as a capital, and the modern district runs south to the Ring Road.",
+      "sources": [
+        {
+          "title": "Old Cairo",
+          "url": "https://en.wikipedia.org/wiki/Old_Cairo",
+          "licence": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Coptic Cairo",
+          "url": "https://en.wikipedia.org/wiki/Coptic_Cairo",
+          "licence": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Fustat",
+          "url": "https://en.wikipedia.org/wiki/Fustat",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "border": {
+        "source": "osm",
+        "ways": [
+          701035910,
+          990530550,
+          211855711,
+          708917288,
+          708917287,
+          703331980,
+          703331979,
+          711258159,
+          708482674,
+          712056707,
+          400425239,
+          989399681,
+          701261157
+        ],
+        "note": "Thirteen polygons: Ein El Seirah, Fostat, Fustat Village, the tanneries (Abo Al So'oud and Al Madabegh), Al Anwar, Al Kofour, Al Khokha (the Coptic Cairo shiakhas), Athr Al Nabi, Kom Ghorab, Al Dayoura, the old Ein Al Seirah housing, the Arabesque compound and Roda's south (Al Roda and Al Mekyas)"
+      },
+      "walls": [
+        "#c9a77c",
+        "#b8996d",
+        "#d2b48a",
+        "#b4654a",
+        "#a8603f"
+      ],
+      "roof": "#a89478",
+      "material": "brick",
+      "roofs": {
+        "flat": 1
+      },
+      "height": [
+        10,
+        22
+      ],
+      "fill": 1,
+      "rows": 2,
+      "tight": true
+    },
+    {
+      "id": "muqattam",
+      "name": "Muqattam",
+      "ar": "المقطم",
+      "style": "modern",
+      "era": "1970s onward: a new town built on the Mokattam plateau above the old city, in rows of mid-rise concrete blocks",
+      "about": "The name of an Eastern Desert plateau and of the district built over it, in the southern area of Cairo, above the Citadel and Al-Azhar Park.",
+      "sources": [
+        {
+          "title": "Mokattam",
+          "url": "https://en.wikipedia.org/wiki/Mokattam",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "border": {
+        "source": "osm",
+        "ways": [
+          714742689,
+          310062498,
+          310196059,
+          706722523
+        ],
+        "note": "Four polygons on the plateau: El Mukkatam, District 1, Al Hadaba Al Wosta and Al Maadesa"
+      },
+      "walls": [
+        "#cdbf9f",
+        "#c4b494",
+        "#d6c9ab",
+        "#bdb08f"
+      ],
+      "roof": "#9a8f7a",
+      "material": "concrete",
+      "roofs": {
+        "flat": 1
+      },
+      "height": [
+        14,
+        32
+      ],
+      "fill": 0.9,
+      "rows": 1
+    },
+    {
+      "id": "manshiyat",
+      "name": "Manshiyat Nasir and the quarries",
+      "ar": "منشية ناصر",
+      "style": "brick",
+      "era": "20th century onward: an informal settlement at the foot of the Mokattam hills, home to Cairo's garbage collectors (Zabbaleen)",
+      "about": "A district bordering the Mokattam district to the south and the historic city to the west, famous for the Garbage City quarter at the foot of the Mokattam hills; it has streets, shops and apartments but often lacks running water, sewers or electricity.",
+      "sources": [
+        {
+          "title": "Manshiyat Naser",
+          "url": "https://en.wikipedia.org/wiki/Manshiyat_Naser",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "border": {
+        "source": "osm",
+        "ways": [
+          309248507,
+          704265257
+        ],
+        "note": "Two polygons: Monsha'at Nasir and El Mahager (the quarries)"
+      },
+      "walls": [
+        "#a8805f",
+        "#9c7656",
+        "#b58a66",
+        "#8f6c50"
+      ],
+      "roof": "#8d7e69",
+      "material": "brick",
+      "roofs": {
+        "flat": 1
+      },
+      "height": [
+        8,
+        18
+      ],
+      "fill": 1,
+      "rows": 2,
+      "tight": true
+    },
+    {
+      "id": "northern-cemetery",
+      "name": "Northern Cemetery (City of the Dead)",
+      "ar": "القرافة الشرقية",
+      "style": "plaster",
+      "era": "From the 13th to 15th centuries: Mamluk mausoleums and domed tombs among low houses of the families who live and work among them",
+      "about": "Part of the Islamic-era necropolises that stretch north and south of the Citadel below the Mokattam hills, with the mausoleums of rulers and elites alongside the graves of ordinary Cairenes, and living inhabitants through its history.",
+      "sources": [
+        {
+          "title": "City of the Dead (Cairo)",
+          "url": "https://en.wikipedia.org/wiki/City_of_the_Dead_(Cairo)",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "border": {
+        "source": "osm",
+        "ways": [
+          711028738,
+          710691968,
+          711968064
+        ],
+        "note": "Three polygons: Qaitbay, El Soltan Barkouk and Al Swary Blocks"
+      },
+      "walls": [
+        "#d6c39e",
+        "#cbb78f",
+        "#dccba8",
+        "#c0ac85"
+      ],
+      "roof": "#aa9068",
+      "material": "stone",
+      "roofs": {
+        "flat": 1
+      },
+      "height": [
+        6,
+        14
+      ],
+      "fill": 0.7,
+      "rows": 1
+    },
+    {
+      "id": "mohandessin",
+      "name": "Mohandessin",
+      "ar": "المهندسين",
+      "style": "modern",
+      "era": "1940s onward: planned as Madinat al-Awqaf, then sold in plots to cooperatives such as the Engineers' Syndicate; mid- and high-rise concrete blocks on a street grid",
+      "about": "A major 1940s sub-division project originally named Madinat al-Awqaf, which made up most of the Wasat district of Giza before it was divided in 1997 into Agouza and Dokki; the name is now used for most of Agouza.",
+      "sources": [
+        {
+          "title": "Mohandiseen",
+          "url": "https://en.wikipedia.org/wiki/Mohandiseen",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "border": {
+        "source": "osm",
+        "ways": [
+          723065148,
+          723998471,
+          776009874,
+          723190403
+        ],
+        "note": "Four polygons: Al Mohandessin, Mit Okba, Al Arayes Housing and Ard Al Lwaa'"
+      },
+      "walls": [
+        "#b9b6ab",
+        "#c8c3b4",
+        "#aab0b2",
+        "#d2cebf"
+      ],
+      "roof": "#9a9588",
+      "material": "concrete",
+      "roofs": {
+        "flat": 1
+      },
+      "height": [
+        20,
+        42
+      ],
+      "fill": 0.9,
+      "rows": 1
+    },
+    {
+      "id": "giza",
+      "name": "Giza, Imbaba and Omraneya",
+      "ar": "الجيزة",
+      "style": "plaster",
+      "era": "20th century onward: the dense west bank south and north of Dokki, from the university and Bein al-Sarayat to the informal blocks of Omraneya, Bulaq al-Dakrur and Imbaba",
+      "about": "The city on the west bank of the Nile opposite central Cairo, one of the world's most densely populated cities with 45,300 inhabitants per square kilometre.",
+      "sources": [
+        {
+          "title": "Giza",
+          "url": "https://en.wikipedia.org/wiki/Giza",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "border": {
+        "source": "osm",
+        "ways": [
+          98343216,
+          201088304,
+          776009857,
+          776009858,
+          776009863,
+          986694824,
+          1223416203,
+          725415222,
+          725415223,
+          727388925,
+          727419084,
+          776284134,
+          727212945,
+          726176413,
+          721579975,
+          722945517,
+          728024460,
+          725128044,
+          724065696,
+          724078199,
+          723729645,
+          723528482,
+          723360577,
+          723183193,
+          726120686,
+          25006904,
+          723767701,
+          723778672,
+          723834671,
+          725898665,
+          774724712,
+          775753388,
+          775753389,
+          775753390,
+          740139776
+        ],
+        "note": "Thirty-five polygons of the west bank outside Dokki and Mohandessin: Bein al-Sarayat and the university housing, Bulaq al-Dakrur, the Omraneya shiakhas, and Imbaba"
+      },
+      "walls": [
+        "#c6b79c",
+        "#b9a98b",
+        "#d0c2a6",
+        "#a89a80"
+      ],
+      "roof": "#8f8672",
+      "material": "brick",
+      "roofs": {
+        "flat": 1
+      },
+      "height": [
+        16,
+        32
+      ],
+      "fill": 1,
+      "rows": 2,
+      "tight": true
     }
   ]
 }
