@@ -95,7 +95,9 @@ async function download() {
         if (!(conf >= MIN_CONFIDENCE) || !inside(lat, lon)) return
         const ring = ringOfWkt(f[head.geometry])
         // keep the finished line, not the parsed ring: the area is big enough now for the arrays to fill the heap
-        if (ring) rows.push({ plus: f[head.full_plus_code] ?? "", a: ring[0][0], b: ring[0][1], line: JSON.stringify([conf, Number(f[head.area_in_meters]), f[head.full_plus_code] ?? "", ring]) })
+        // The plus code is copied out of the line: a slice would keep the whole 64 KB chunk it came from alive for every kept row.
+        const plus = Buffer.from(f[head.full_plus_code] ?? "").toString()
+        if (ring) rows.push({ plus, a: ring[0][0], b: ring[0][1], line: JSON.stringify([conf, Number(f[head.area_in_meters]), plus, ring]) })
     }
     for await (const chunk of text) {
         const lines = (tail + chunk).split("\n")
