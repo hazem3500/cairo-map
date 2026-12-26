@@ -109,11 +109,25 @@ function offsetLine(p, d) {
     return out
 }
 
-/** A raised paving strip along each side where OSM maps a sidewalk (sidewalk=both, left or right). */
+const PAVED = new Set(["primary", "secondary", "tertiary", "unclassified", "residential", "living_street"])
+
+/**
+ * A raised paving strip along each side of a street, with a kerb. Where OSM maps a sidewalk (sidewalk=both, left or right)
+ * it is drawn as mapped; on a wider town street with no sidewalk tag, both sides get one (nothing is drawn where it says "no"
+ * or "separate": a lane, a ramp or a street with its own footway). The mesher's `kind` is set to paving for the strip.
+ */
 export function sidewalks(mesher, r, pal, g) {
-    const s = r.info?.sidewalk
+    let s = r.info?.sidewalk
+    if (!s && PAVED.has(r.cls) && r.half >= 3) s = "both"
     if (!s || s === "no" || s === "separate" || r.deck || r.cls === "footway" || r.cls === "rail") return
-    for (const [side, d] of [["left", -1], ["right", 1]]) if (s === "both" || s === side) mesher.ribbon(offsetLine(r.pts, d * (r.half + 0.9)), 0.9, 0.3, rgb(pal.sidewalk), g)
+    const kind = mesher.kind
+    for (const [side, d] of [["left", -1], ["right", 1]]) {
+        if (s !== "both" && s !== side) continue
+        mesher.kind = 2
+        mesher.ribbon(offsetLine(r.pts, d * (r.half + 0.9)), 0.9, 0.3, rgb(pal.sidewalk), g)
+        mesher.kerb(offsetLine(r.pts, d * r.half), 0.2 + r.half * 0.01, 0.3, d, rgb(pal.kerb), g)
+    }
+    mesher.kind = kind
 }
 
 /** Zebra crossings and speed bumps, lying across the street they are mapped on. */

@@ -4,21 +4,27 @@
 import * as THREE from "three"
 
 export class Mesher {
-    constructor() {
+    /** With `kinds`, every vertex also gets the surface kind in `this.kind` (see surface.js), as the attribute aKind. */
+    constructor(kinds = false) {
         this.p = []
         this.c = []
+        this.kinds = kinds
+        this.kind = 0
+        this.k = []
         this.fv = [] // facade records (see walls): [first vertex, face, wall, length] for each wall quad
     }
     get triangles() { return this.p.length / 9 }
     tri(a, b, c, col) {
         this.p.push(...a, ...b, ...c)
         for (let i = 0; i < 3; i++) this.c.push(col[0], col[1], col[2])
+        if (this.kinds) this.k.push(this.kind, this.kind, this.kind)
     }
     /** Two triangles; `shade` darkens the bottom edge (a, b) a little, like light under a street wall. */
     quad(a, b, c, d, col, shade = 1) {
         const low = [col[0] * shade, col[1] * shade, col[2] * shade]
         this.p.push(...a, ...b, ...c, ...a, ...c, ...d)
         for (const k of [low, low, col, low, col, col]) this.c.push(k[0], k[1], k[2])
+        if (this.kinds) for (let i = 0; i < 6; i++) this.k.push(this.kind)
     }
     /**
      * A polygon at height y, facing up. `ring` is a flat [x0, z0, x1, z1, ...] array or a list of [x, z]. With `g`
@@ -110,8 +116,20 @@ export class Mesher {
                 const b0 = [pbx + ex * sb + nx, yb, pbz + ez * sb + nz], b1 = [pbx + ex * sb - nx, yb, pbz + ez * sb - nz]
                 this.p.push(...a1, ...a0, ...b0, ...a1, ...b0, ...b1)
                 for (let k = 0; k < 6; k++) this.c.push(col[0], col[1], col[2])
+                if (this.kinds) for (let k = 0; k < 6; k++) this.k.push(this.kind)
             }
         }
+    }
+    /** The vertical face of a kerb along a line (a flat [x, z, ...] array) from y0 up to y1, plus a light strip on top; `side` is -1 or 1 for which way the pavement lies. */
+    kerb(pts, y0, y1, side, col, g = null) {
+        for (let i = 0; i + 3 < pts.length; i += 2) {
+            const [ax, az, bx, bz] = [pts[i], pts[i + 1], pts[i + 2], pts[i + 3]]
+            const [ya, yb] = g ? [g(ax, az), g(bx, bz)] : [0, 0]
+            const a0 = [ax, y0 + ya, az], b0 = [bx, y0 + yb, bz], b1 = [bx, y1 + yb, bz], a1 = [ax, y1 + ya, az]
+            this.quad(a0, b0, b1, a1, col, 0.8)
+            this.quad(a1, b1, b0, a0, col, 0.8)
+        }
+        this.ribbon(pts, 0.1, y1 + 0.02, col.map(v => Math.min(1, v * 1.1)), g)
     }
     geometry() {
         const g = new THREE.BufferGeometry()
@@ -119,6 +137,7 @@ export class Mesher {
         g.setAttribute("color", new THREE.Float32BufferAttribute(this.c, 3))
         g.computeVertexNormals()
         g.computeBoundingSphere()
+        if (this.kinds) g.setAttribute("aKind", new THREE.Uint8BufferAttribute(this.k, 1))
         if (this.fv.length) {
             // Per vertex, in 16 bits: [style, floor height cm, base y, top y (cm, +200 m)] and [along the wall cm, wall length cm, shop, seed per mille].
             const n = this.p.length / 3, face = new Uint16Array(n * 4), wall = new Uint16Array(n * 4)

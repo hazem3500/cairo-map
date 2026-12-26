@@ -4,6 +4,7 @@
 import * as THREE from "three"
 import { PoiKind as PoiKinds } from "./format.js"
 import { Mesher, footprintArea } from "./mesh.js"
+import { Surface, surfaceMaterial } from "./surface.js"
 import { FacadeStyle, facadeMaterial, facadeStyle, floorsOf } from "./facade.js"
 import { doors, metroSigns, pins, roadColour, sidewalks, streetMarks, trees } from "./street.js"
 
@@ -27,7 +28,7 @@ export const defaultPalette = {
     pole: { minaret: 0xefe3cc, lamp: 0x4a4744, pier: 0x9b8f80, tower: 0xd9cdb5, mast: 0x777777, tree: 0x5e7a3c },
     /** Street level (1.4): what OSM says a street is made of, its sidewalks, zebra stripes, speed bumps, doors, metro signs and the pins for places. */
     surface: { cobble: 0x8e8579, paving: 0xa89d8a, unpaved: 0xb5a07c, concrete: 0x8b8883, wood: 0x8d7455 },
-    sidewalk: 0xb8ad9b, stripe: 0xe9e4d8, bump: 0xd9aa28, metro: 0xcc2f2a,
+    sidewalk: 0xb8ad9b, kerb: 0xc9c2b4, stripe: 0xe9e4d8, bump: 0xd9aa28, metro: 0xcc2f2a,
     door: { main: 0x4a3a2c, other: 0x5a4a3a },
     poi: { shop: 0xd9822b, cafe: 0x8a5a3a, restaurant: 0xc9483a, fast_food: 0xe0a33a, koshary: 0xb83a52, bakery: 0xd8b25a, pharmacy: 0x3aa86a, bank: 0x3a6fb0, market: 0x7aa83a, health: 0x2a9fb0, mosque: 0x2e8a6a, church: 0x7a5ab0, kiosk: 0xc07a3a, fuel: 0x777777, education: 0x5a7ad0, civic: 0x6a6a8a, culture: 0xb05a9a, other: 0x888888 },
     ground: 0xd2bf9c,
@@ -54,28 +55,37 @@ function roofSteps(shape, rise) {
     }
 }
 
-/** `shops(a, b, length)`: 0, or 1 + the kind of the nearest place (shop, café, bank, ...) within 6 m of the wall from a to b (points with x and y = z). */
+/**
+ * `shops(building)`: a function (a, b) -> 0, or 1 + the kind of the place (shop, café, bank, ...) whose nearest wall is the one from a to b.
+ * A place counts for the wall nearest to it within 8 m; most are mapped as a point just inside the shop's front.
+ */
 function shopIndex(pois) {
     const shop = new Set(["shop", "cafe", "restaurant", "fast_food", "koshary", "bakery", "pharmacy", "bank", "market", "kiosk"])
     const list = (pois ?? []).filter(p => shop.has(p.kind))
-    if (!list.length) return () => 0
     const cell = 24, grid = new Map()
     for (const p of list) {
         const k = `${Math.floor(p.x / cell)},${Math.floor(p.z / cell)}`
         if (!grid.has(k)) grid.set(k, [])
         grid.get(k).push(p)
     }
-    return (a, b) => {
-        const dx = b.x - a.x, dz = b.y - a.y, l2 = dx * dx + dz * dz || 1e-9
-        let best = 0, bestD = 6
-        for (let gx = Math.floor((Math.min(a.x, b.x) - 6) / cell); gx <= Math.floor((Math.max(a.x, b.x) + 6) / cell); gx++)
-            for (let gz = Math.floor((Math.min(a.y, b.y) - 6) / cell); gz <= Math.floor((Math.max(a.y, b.y) + 6) / cell); gz++)
-                for (const p of grid.get(`${gx},${gz}`) ?? []) {
-                    const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.y) * dz) / l2))
-                    const d = Math.hypot(p.x - (a.x + dx * t), p.z - (a.y + dz * t))
-                    if (d < bestD) [best, bestD] = [1 + PoiKinds.indexOf(p.kind), d]
+    const key = (a, b) => (a.x < b.x || (a.x === b.x && a.y < b.y) ? `${a.x},${a.y},${b.x},${b.y}` : `${b.x},${b.y},${a.x},${a.y}`)
+    return b => {
+        if (!list.length) return () => 0
+        const n = b.pts.length / 2, p = b.pts, found = new Map()
+        let [x0, z0, x1, z1] = [Infinity, Infinity, -Infinity, -Infinity]
+        for (let i = 0; i < n; i++) [x0, z0, x1, z1] = [Math.min(x0, p[i * 2]), Math.min(z0, p[i * 2 + 1]), Math.max(x1, p[i * 2]), Math.max(z1, p[i * 2 + 1])]
+        for (let gx = Math.floor((x0 - 8) / cell); gx <= Math.floor((x1 + 8) / cell); gx++)
+            for (let gz = Math.floor((z0 - 8) / cell); gz <= Math.floor((z1 + 8) / cell); gz++)
+                for (const q of grid.get(`${gx},${gz}`) ?? []) {
+                    let best = null, bestD = 8
+                    for (let i = 0; i < n; i++) {
+                        const j = (i + 1) % n, ax = p[i * 2], az = p[i * 2 + 1], dx = p[j * 2] - ax, dz = p[j * 2 + 1] - az, l2 = dx * dx + dz * dz || 1e-9
+                        const t = Math.max(0, Math.min(1, ((q.x - ax) * dx + (q.z - az) * dz) / l2)), d = Math.hypot(q.x - (ax + dx * t), q.z - (az + dz * t))
+                        if (d < bestD && l2 > 12) [best, bestD] = [[i, j], d]
+                    }
+                    if (best) found.set(key({ x: p[best[0] * 2], y: p[best[0] * 2 + 1] }, { x: p[best[1] * 2], y: p[best[1] * 2 + 1] }), 1 + PoiKinds.indexOf(q.kind))
                 }
-        return best
+        return found.size ? (a, c) => found.get(key(a, c)) ?? 0 : () => 0
     }
 }
 
@@ -100,17 +110,20 @@ export function buildTile(tile, manifest, opts = {}) {
     const onDeck = G ? (x, z) => G.deck(x, z) : null
     const group = new THREE.Group()
     group.name = `tile ${tile.col}_${tile.row}`
-    const walls = new Mesher(), ground = new Mesher(), poles = new Mesher()
+    const walls = new Mesher(), ground = new Mesher(true), poles = new Mesher()
     const ranges = []
 
     for (const a of tile.areas) {
         const col = rgb(pal.area[a.type] ?? pal.area.square)
+        ground.kind = { square: Surface.paving, grass: Surface.grass, park: Surface.grass, pitch: Surface.grass, wood: Surface.grass, cemetery: Surface.sand }[a.type] ?? Surface.plain
         if (a.line) ground.ribbon(a.pts, a.type === "rail" ? 2.2 : 0.8, 0.12, col, onGround)
         else if (G && a.type === "water") ground.cap(a.pts, Math.min(...Array.from({ length: a.pts.length / 2 }, (_, i) => G.sample(a.pts[i * 2], a.pts[i * 2 + 1]))) + 0.05, col)
         else ground.cap(a.pts, a.type === "square" ? 0.1 : 0.05, col, onGround)
     }
     for (const r of tile.roads) {
         const col = rgb(pal.road[r.cls] ?? pal.road.other)
+        const sf = r.info?.surface
+        ground.kind = r.cls === "footway" || r.cls === "pedestrian" || r.info?.access === "pedestrian" || sf === "paving" ? Surface.paving : sf === "cobble" ? Surface.cobble : sf === "unpaved" ? Surface.sand : Surface.asphalt
         if (r.deck) {
             ground.ribbon(r.pts, r.half + 1, r.deck, rgb(pal.deck), onDeck)
             ground.ribbon(r.pts, r.half, r.deck + 0.05, col, onDeck)
@@ -119,10 +132,11 @@ export function buildTile(tile, manifest, opts = {}) {
             sidewalks(ground, r, pal, onGround)
         }
     }
+    ground.kind = Surface.plain
     streetMarks(ground, tile, pal, onGround)
 
     const character = characterOf(manifest)
-    const shops = shopIndex(tile.pois)
+    const shopsOf = shopIndex(tile.pois)
     const sourceCol = b => rgb(b.outline === "filler" ? pal.source.filler : b.heightFrom === "guessed" ? pal.source.guessed : pal.source.real)
     for (const b of tile.buildings) {
         if (b.outline === "filler" && opts.showFiller === false) continue
@@ -164,8 +178,9 @@ export function buildTile(tile, manifest, opts = {}) {
         const fstyle = opts.facades === false || b.flags & 2 ? 0 : facadeStyle(style, b.paint?.material, b.use)
         const ground = b.base > 0 ? y0 : y0 + 0.6
         const fl = fstyle && top - ground > 3.5 ? floorsOf(fstyle, top - ground, b.levels) : null
+        const shops = fl && shopsOf(b)
         const seed = hash(Math.round(b.pts[1] * 10) ^ 0x1234)
-        walls.walls(b.pts, y0, top, col, b.base > 0 ? 0.9 : 0.72, fl && ((a, c, len) => ({ face: [fstyle, fl.height, ground, top], shop: len > 3.5 ? shops(a, c, len) : 0, seed })))
+        walls.walls(b.pts, y0, top, col, b.base > 0 ? 0.9 : 0.72, fl && ((a, c, len) => ({ face: [fstyle, fl.height, ground, top], shop: shops(a, c), seed })))
         if (steps) walls.shrinkRoof(b.pts, top, roofSteps(b.roof, rise), vary(b.roof === "dome" || b.roof === "onion" ? rgb(pal.dome) : roofBase, t))
         else walls.cap(b.pts, top, vary(opts.colourBySource ? base : roofBase, t, 0.06))
         ranges.push({ end: walls.triangles, building: b, start })
@@ -204,7 +219,7 @@ export function buildTile(tile, manifest, opts = {}) {
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true })
     const add = (m, name, cast) => {
         if (!m.triangles) return null
-        const mesh = new THREE.Mesh(m.geometry(), name === "buildings" ? facadeMaterial() : mat)
+        const mesh = new THREE.Mesh(m.geometry(), name === "buildings" ? facadeMaterial() : name === "ground" ? surfaceMaterial() : mat)
         mesh.name = name
         mesh.castShadow = cast
         mesh.receiveShadow = true
@@ -249,6 +264,7 @@ function groundMesh(G, pal) {
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3))
     g.setAttribute("color", new THREE.BufferAttribute(colours, 3))
     g.setIndex(new THREE.BufferAttribute(index, 1))
+    g.setAttribute("aKind", new THREE.Uint8BufferAttribute(new Uint8Array(cols * rows).fill(Surface.sand), 1))
     g.computeVertexNormals()
     g.computeBoundingSphere()
     return g
@@ -274,7 +290,7 @@ export function buildBase(base, manifest, opts = {}) {
     const group = new THREE.Group()
     group.name = "base"
     const add = (geometry, name) => {
-        const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true }))
+        const mesh = new THREE.Mesh(geometry, name === "ground" ? surfaceMaterial() : new THREE.MeshLambertMaterial({ vertexColors: true }))
         mesh.name = name
         mesh.receiveShadow = true
         group.add(mesh)
