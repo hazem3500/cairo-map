@@ -1,20 +1,64 @@
 {
-  "total": 49946,
-  "realOutlines": 46831,
-  "realHeights": 40089,
-  "invented": 3115,
+  "total": 50024,
+  "realOutlines": 46875,
+  "realHeights": 40102,
+  "invented": 3149,
   "outline": {
     "osm": 10162,
-    "open-buildings": 36669,
+    "open-buildings": 36713,
     "by-hand": 0,
-    "filler": 3115
+    "filler": 3149
   },
   "height": {
     "osm-height": 77,
     "osm-levels": 233,
-    "open-buildings": 39779,
+    "open-buildings": 39792,
     "by-hand": 0,
-    "guessed": 9857
+    "guessed": 9922
+  },
+  "street": {
+    "trees": 1530,
+    "palms": 12,
+    "treeRows": 39,
+    "treesFromRows": 342,
+    "lamps": 280,
+    "inventedLampsDropped": 18,
+    "pois": 1282,
+    "poisByKind": {
+      "education": 57,
+      "mosque": 114,
+      "church": 26,
+      "cafe": 150,
+      "culture": 25,
+      "restaurant": 168,
+      "shop": 328,
+      "fuel": 24,
+      "bank": 102,
+      "fast_food": 67,
+      "health": 74,
+      "pharmacy": 27,
+      "civic": 21,
+      "bakery": 16,
+      "market": 4,
+      "kiosk": 16,
+      "koshary": 7,
+      "metro_entrance": 40,
+      "metro": 16
+    },
+    "entrances": 107,
+    "entrancesOnBuildings": 82,
+    "marks": 282,
+    "marksByKind": {
+      "crossing": 225,
+      "bump": 57
+    },
+    "streetsWithDetails": 1228,
+    "withWidth": 6,
+    "withLanes": 102,
+    "withSurface": 414,
+    "withSidewalk": 28,
+    "oneWay": 1150,
+    "streets": 10015
   },
   "heightCheck": {
     "known": 310,

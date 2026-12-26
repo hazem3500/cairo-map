@@ -32,6 +32,7 @@ Here the map invents plain blocks. Drawing the real buildings along these street
 | Ramsis Street | 64 | [w28848135](https://www.openstreetmap.org/way/28848135) |
 | 26th July Street | 50 | [w174550363](https://www.openstreetmap.org/way/174550363) |
 | Port Said Street | 40 | [w25026332](https://www.openstreetmap.org/way/25026332) |
+| Al Nil Street | 35 | [w153834046](https://www.openstreetmap.org/way/153834046) |
 | Al Sabteya Street | 35 | [w305775077](https://www.openstreetmap.org/way/305775077) |
 | Salah Salem Street | 33 | [w49714707](https://www.openstreetmap.org/way/49714707) |
 | Helwan Street | 32 | [w29974749](https://www.openstreetmap.org/way/29974749) |
@@ -41,10 +42,10 @@ Here the map invents plain blocks. Drawing the real buildings along these street
 | Mahmasha Street | 27 | [w699682922](https://www.openstreetmap.org/way/699682922) |
 | Mahmoud Khalil Al Hosary Street | 27 | [w305790194](https://www.openstreetmap.org/way/305790194) |
 | Al Gala' Street | 26 | [w29181336](https://www.openstreetmap.org/way/29181336) |
-| Al Nil Street | 26 | [w153834046](https://www.openstreetmap.org/way/153834046) |
 | Ahmed Helmy Street | 24 | [w28822171](https://www.openstreetmap.org/way/28822171) |
 | Salah Al Din Eastern Street | 24 | [w24690615](https://www.openstreetmap.org/way/24690615) |
 | Al Sheikh Al Maraghy Street | 24 | [w32125232](https://www.openstreetmap.org/way/32125232) |
+| Al Tahrir Street | 23 | [w24749289](https://www.openstreetmap.org/way/24749289) |
 | Al Sharikat Street | 23 | [w361257796](https://www.openstreetmap.org/way/361257796) |
 | Al Markz Al Hadary Street | 21 | [w47513679](https://www.openstreetmap.org/way/47513679) |
 | Al Mansoureya Street | 20 | [w53224232](https://www.openstreetmap.org/way/53224232) |
@@ -53,7 +54,6 @@ Here the map invents plain blocks. Drawing the real buildings along these street
 | Gawhar Al Qa'ed Street | 18 | [w24748900](https://www.openstreetmap.org/way/24748900) |
 | Kornish Al Nil Street | 17 | [w29183957](https://www.openstreetmap.org/way/29183957) |
 | Zain Ibn Hatem Street | 17 | [w47513626](https://www.openstreetmap.org/way/47513626) |
-| Al Tahrir Street | 16 | [w24749289](https://www.openstreetmap.org/way/24749289) |
 
 ## Street names
 

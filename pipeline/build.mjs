@@ -24,6 +24,7 @@ import { applyHeights, readGrid } from "./heights.mjs"
 import { utm } from "./utm.mjs"
 import { checkHeights, writeHeightCheck } from "./height-check.mjs"
 import { buildGround, readDsm } from "./ground.mjs"
+import { buildEntrances, buildLamps, buildMarks, buildPois, buildTrees } from "./street.mjs"
 import { buildFar, buildModels, clearRing } from "./models.mjs"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -70,8 +71,23 @@ for (const ring of ctx.clear) ctx.grid.fill([ring], Bit.building) // nothing inv
 const filler = buildFiller(net.roads, ctx)
 const places = buildLandmarks(osm, net.roads, ctx)
 
-const poles = [...net.poles, ...bld.poles]
 const real = [...bld.buildings, ...open.buildings]
+// Street level: mapped lamps replace the invented rhythm along bridge decks, trees, places, entrances and marks come from OSM.
+const lit = buildLamps(osm, ctx, net.roads, net.poles)
+const planted = buildTrees(osm, ctx)
+const pois = buildPois(osm, ctx)
+const marks = buildMarks(osm, ctx, net.roads)
+const entrances = buildEntrances(osm, ctx, real)
+const poles = [...lit.poles, ...lit.lamps, ...planted.trees, ...bld.poles]
+const count = (list, f) => list.reduce((m, x) => ((m[f(x)] = (m[f(x)] ?? 0) + 1), m), {})
+const street = {
+    trees: planted.trees.length, palms: planted.stat.palms, treeRows: planted.stat.rows, treesFromRows: planted.stat.inRows, lamps: lit.lamps.length, inventedLampsDropped: lit.dropped,
+    pois: pois.length, poisByKind: count(pois, p => p.kind), entrances: entrances.length, entrancesOnBuildings: entrances.filter(e => e.building).length,
+    marks: marks.length, marksByKind: count(marks, m => m.kind), streetsWithDetails: net.roads.filter(r => r.info).length,
+    withWidth: net.roads.filter(r => r.info?.width).length, withLanes: net.roads.filter(r => r.info?.lanes).length, withSurface: net.roads.filter(r => r.info?.surface).length,
+    withSidewalk: net.roads.filter(r => r.info?.sidewalk && r.info.sidewalk !== "no").length, oneWay: net.roads.filter(r => r.flags & 2).length, streets: net.roads.length,
+}
+console.log(`Street level: ${street.trees} trees (${street.palms} palms, ${street.treesFromRows} along ${street.treeRows} rows), ${street.lamps} lamps (${street.inventedLampsDropped} invented ones dropped), ${street.pois} places, ${street.entrances} entrances (${street.entrancesOnBuildings} on a building), ${street.marks} street marks, ${street.streetsWithDetails} streets with details`)
 const grid = readGrid(root, JSON.parse(fs.readFileSync(path.join(here, "heights.lock.json"), "utf8")))
 const toUtm = (x, z) => utm(...unproject(x, z))
 const check = checkHeights(real, grid, { toUtm, districts })
@@ -93,9 +109,9 @@ if (gaps.slips.length) console.warn(`  ${gaps.slips.length} OSM buildings have m
 for (const id of corr.features.keys()) if (!corr.used.has(id)) console.warn(`  correction for ${id} matched nothing in this area`)
 const models = buildModels(corr.models, { root, dir: path.join(root, "data"), project: (lat, lon) => project(lat, lon), groundData: ground })
 const far = buildFar(corr.far, { root, dir: path.join(root, "data"), project: (lat, lon) => project(lat, lon) })
-const map = { buildings, roads: net.roads, areas, water, banks, poles, landmarks: places.landmarks }
+const map = { buildings, roads: net.roads, areas, water, banks, poles, pois, marks, entrances, landmarks: places.landmarks }
 writeHeightCheck(path.join(root, "docs", "height-check.md"), check, area.osmDate, real)
-const { manifest, stats } = writeData(path.join(root, "data"), map, { area, rect, kx, kz, districts, heightCheck: check.stats, ground, models, far, farGround: corr.farGround, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
+const { manifest, stats } = writeData(path.join(root, "data"), map, { street, area, rect, kx, kz, districts, heightCheck: check.stats, ground, models, far, farGround: corr.farGround, version: JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version })
 updateReadme(path.join(root, "README.md"), stats, area.osmDate)
 writeGaps(path.join(root, "docs", "osm-gaps.md"), map, { ...ctx.gaps, ...gaps, districts, date: area.osmDate })
 

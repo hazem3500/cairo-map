@@ -1,5 +1,5 @@
 {
- "format": "cairo-map/1.3",
+ "format": "cairo-map/1.4",
  "version": "0.1.0",
  "name": "Central Cairo",
  "about": "About 5.6 by 5.1 km around Tahrir Square: Downtown, Garden City, Zamalek, Gezira, Bulaq, Abdeen, Sayyida Zeinab, Islamic Cairo to the Citadel, and the Dokki bank.",
@@ -189,62 +189,62 @@
    "col": -1,
    "row": -1,
    "file": "tiles/-1_-1.bin",
-   "bytes": 41376,
-   "sha256": "3ab0ea26166426156819207029098423859c21c62d5d124aa34997c55d30cc65",
-   "buildings": 377
+   "bytes": 49526,
+   "sha256": "59c0953422f1da39aee294f750ad6ec46a477a312b6e66c66ac412b0aa151fdf",
+   "buildings": 383
   },
   {
    "id": "-1_-2",
    "col": -1,
    "row": -2,
    "file": "tiles/-1_-2.bin",
-   "bytes": 158693,
-   "sha256": "6a7678b973685cc268e0f5770dc8e815ee6d2abc5a05249455ce5c1dd2317ef2",
-   "buildings": 2483
+   "bytes": 160974,
+   "sha256": "06b228e9257e329c29bab6e6789ee62de018f5c3741e2d9b1f1c892f1edb5d53",
+   "buildings": 2486
   },
   {
    "id": "-1_-3",
    "col": -1,
    "row": -3,
    "file": "tiles/-1_-3.bin",
-   "bytes": 89652,
-   "sha256": "86124b67544125e6eafc6f3eaf00f043f71e8ecc02beff77203ab2f0652b7d0e",
-   "buildings": 1361
+   "bytes": 91176,
+   "sha256": "e918d5bf47ac929a73db9780adb469343f8468ac1af6868438793a739f1b813c",
+   "buildings": 1365
   },
   {
    "id": "-1_0",
    "col": -1,
    "row": 0,
    "file": "tiles/-1_0.bin",
-   "bytes": 39934,
-   "sha256": "1d85a5e4da6f67ca31c8b0dc3215bfbc01406a7ac05e60bf08339e057cbc8f86",
-   "buildings": 457
+   "bytes": 44649,
+   "sha256": "5260487ae1044b836d6b74b3afc842d6840ff564c912edd30522986d11035153",
+   "buildings": 462
   },
   {
    "id": "-1_1",
    "col": -1,
    "row": 1,
    "file": "tiles/-1_1.bin",
-   "bytes": 71465,
-   "sha256": "05ea8f27813c7d496529e6f935b64f08a0393080bf0b916fcca250265a91da84",
-   "buildings": 910
+   "bytes": 75625,
+   "sha256": "b5ef59868f425f3b53b9a76f751df4524bae32580a7bb68558e3082fd6c70d06",
+   "buildings": 920
   },
   {
    "id": "-1_2",
    "col": -1,
    "row": 2,
    "file": "tiles/-1_2.bin",
-   "bytes": 27166,
-   "sha256": "24c62d0bebe469a6c563539dc37ade61e38126d547ef6642e81eecf25d7b97f6",
-   "buildings": 416
+   "bytes": 27832,
+   "sha256": "d22f039a4e8c2264c98df52ec9c58b3a795e64f9364eaf09cab316f7fb995bf0",
+   "buildings": 414
   },
   {
    "id": "-2_-1",
    "col": -2,
    "row": -1,
    "file": "tiles/-2_-1.bin",
-   "bytes": 34729,
-   "sha256": "8ff72b9d333515cdd189ac97d5548759a5d8ff667ac9d6084bd4746074369cdc",
+   "bytes": 37329,
+   "sha256": "612baa36ef8916e9ff9cd315a0e41290ee46a6a7ee9548728a966cede5b47a40",
    "buildings": 401
   },
   {
@@ -252,53 +252,53 @@
    "col": -2,
    "row": -2,
    "file": "tiles/-2_-2.bin",
-   "bytes": 56835,
-   "sha256": "1b60b1c1ab0cd949b37469dc15a278968c57d791e241998d11ae44bb01ca2f5a",
-   "buildings": 754
+   "bytes": 63961,
+   "sha256": "e517f936d430516779511d958a76c1276060ed9e968927677ae6935a06f33d3b",
+   "buildings": 751
   },
   {
    "id": "-2_-3",
    "col": -2,
    "row": -3,
    "file": "tiles/-2_-3.bin",
-   "bytes": 54338,
-   "sha256": "4e501e930ba6c48c03fe3ff6923139752ec32c3b973820f836e58528d7c4af4c",
-   "buildings": 802
+   "bytes": 61997,
+   "sha256": "b5c1bc5d6ad9113c06ded4b6a26f31da53452939bc28470661ede25c50fb80af",
+   "buildings": 803
   },
   {
    "id": "-2_0",
    "col": -2,
    "row": 0,
    "file": "tiles/-2_0.bin",
-   "bytes": 52430,
-   "sha256": "630e087371a966e775720b2dafe2a1f9021bb275c49f9df12d475af3e11a5af1",
-   "buildings": 749
+   "bytes": 56433,
+   "sha256": "c022b0c49f9e63e0e0776f4bea0d0dbcddb42a17a03eb002d891afd2c7da46c4",
+   "buildings": 762
   },
   {
    "id": "-2_1",
    "col": -2,
    "row": 1,
    "file": "tiles/-2_1.bin",
-   "bytes": 38733,
-   "sha256": "db00b06dccaf9d30e1954095c6f22ef20adc6e6ad66f8dbec35344d17a24f205",
-   "buildings": 554
+   "bytes": 41762,
+   "sha256": "6f196c871b8f6b5966d4ca61e0fc26852dbd747bf33a33131b87bb1fd2d54b9d",
+   "buildings": 568
   },
   {
    "id": "-2_2",
    "col": -2,
    "row": 2,
    "file": "tiles/-2_2.bin",
-   "bytes": 14851,
-   "sha256": "73330e61d9f96248aefbdbb016b6915ff4c558211d02c2033641ebe1ac23dc15",
-   "buildings": 235
+   "bytes": 15976,
+   "sha256": "616844e9474115d40d09144bf4ddc6900e72f6600baf1572ad26a5cc42a740fb",
+   "buildings": 246
   },
   {
    "id": "-3_-1",
    "col": -3,
    "row": -1,
    "file": "tiles/-3_-1.bin",
-   "bytes": 39107,
-   "sha256": "6c956f845d491ae72b803d68ca7098ec783c9131d9b5f44fc9bcf8ec41d4d453",
+   "bytes": 40561,
+   "sha256": "3060c6f8376ae68d89c4f22d14305aaf67eb4d47ebeac15a0000ada3b7baf293",
    "buildings": 599
   },
   {
@@ -306,8 +306,8 @@
    "col": -3,
    "row": -2,
    "file": "tiles/-3_-2.bin",
-   "bytes": 35288,
-   "sha256": "2a4c317eb04b0fe8c06da1e070a31931e7f16eeaa3f5addbb6e48a2b53ad005a",
+   "bytes": 36498,
+   "sha256": "ab323c43184952232e2826e793c36ffc884e385ed0faa5d5bddd1c4715347175",
    "buildings": 527
   },
   {
@@ -315,8 +315,8 @@
    "col": -3,
    "row": -3,
    "file": "tiles/-3_-3.bin",
-   "bytes": 46790,
-   "sha256": "9bbce294bea4e734ca25a7cd052cc9ebe0404818d2f301bf32f6df193ac0f024",
+   "bytes": 47655,
+   "sha256": "1ab89520eb341165b79b2fd7dcfc308f9c4b622f60512b3385dff8c1e8c2228e",
    "buildings": 668
   },
   {
@@ -324,35 +324,35 @@
    "col": -3,
    "row": 0,
    "file": "tiles/-3_0.bin",
-   "bytes": 56342,
-   "sha256": "0aaa821a3b9263e72f1ee1c14fc88abcefbc1a92618020a8df31f9815a2c951e",
-   "buildings": 806
+   "bytes": 58932,
+   "sha256": "65ee5b854dd62ae4f0837cdc0984b4cf95222704dea551e05b53deb76228b897",
+   "buildings": 808
   },
   {
    "id": "-3_1",
    "col": -3,
    "row": 1,
    "file": "tiles/-3_1.bin",
-   "bytes": 30265,
-   "sha256": "2b6cfb23e4272f4dc8e9e1a7422582c2b2e470b62ac756dcffbad84a6e899b4d",
-   "buildings": 423
+   "bytes": 32708,
+   "sha256": "91592d7b1bce1410f67a630943f742c064f1f5db745f189f29ed7c3d63c41322",
+   "buildings": 427
   },
   {
    "id": "-3_2",
    "col": -3,
    "row": 2,
    "file": "tiles/-3_2.bin",
-   "bytes": 8301,
-   "sha256": "116f11a3429ece5432fb78b8c9c806f5be9a37317931d8e8fbe6a32af5c19530",
-   "buildings": 71
+   "bytes": 8972,
+   "sha256": "9dc8e2c5a339e06f126d4dc426ef5a7cdc3b91a1461f391c2456738c19836adc",
+   "buildings": 73
   },
   {
    "id": "0_-1",
    "col": 0,
    "row": -1,
    "file": "tiles/0_-1.bin",
-   "bytes": 81256,
-   "sha256": "d4636bb40cfb848c4de7e75877215dd5489004b34c76837c3dd70bd0f1351008",
+   "bytes": 91805,
+   "sha256": "5b4164393dfe603fa092e297821cb5d287753773a272925a8653bc654e396d94",
    "buildings": 1117
   },
   {
@@ -360,8 +360,8 @@
    "col": 0,
    "row": -2,
    "file": "tiles/0_-2.bin",
-   "bytes": 124582,
-   "sha256": "cdffde3ad22d05d196142c418fc217adb44e481d542b975fd9db08e0ad3fcb74",
+   "bytes": 128163,
+   "sha256": "74ec5e02f862c004dd0f60d84fe5ce1a2a78befdb237c63b36fafa62785e4ace",
    "buildings": 1902
   },
   {
@@ -369,8 +369,8 @@
    "col": 0,
    "row": -3,
    "file": "tiles/0_-3.bin",
-   "bytes": 130936,
-   "sha256": "9c1d67b403a85eb556cc0ca1d2e0ed96b3891ccfd4f981daa41b29e17761b6da",
+   "bytes": 131830,
+   "sha256": "18665cc923308bbb3d05f8e3c4a44ac7e1fbdae8f48ef65cadcfa91008c6fc51",
    "buildings": 2115
   },
   {
@@ -378,26 +378,26 @@
    "col": 0,
    "row": 0,
    "file": "tiles/0_0.bin",
-   "bytes": 127267,
-   "sha256": "f5be553de7dd1ffcb244befd7cf2f5e8bf97a6e1f9d249076615ea69bfeb4185",
-   "buildings": 1932
+   "bytes": 131293,
+   "sha256": "1afca2e1f3ddf4fe645ac0422d045a39fad00703c395c09f06ba24f5464a4c8c",
+   "buildings": 1935
   },
   {
    "id": "0_1",
    "col": 0,
    "row": 1,
    "file": "tiles/0_1.bin",
-   "bytes": 159316,
-   "sha256": "c247bcecd37af434a3ec41cd3b555633597087c54f7b8582c3aa2da3a45980cd",
-   "buildings": 2458
+   "bytes": 161434,
+   "sha256": "ae047101cc68be307da094935f25491b475811f9166af53b6fe6d141fce1844e",
+   "buildings": 2459
   },
   {
    "id": "0_2",
    "col": 0,
    "row": 2,
    "file": "tiles/0_2.bin",
-   "bytes": 36775,
-   "sha256": "45cb6560c5c1d15ec8083671bdf9ed2693763381a724c7c68d5b3c17ad74a384",
+   "bytes": 36973,
+   "sha256": "18faf94b097a919eb6e1e1f96427b0e44589bcbfcf584111158116d854ddea3d",
    "buildings": 569
   },
   {
@@ -405,8 +405,8 @@
    "col": 1,
    "row": -1,
    "file": "tiles/1_-1.bin",
-   "bytes": 155812,
-   "sha256": "2724edadeab12671e9703a173d52737f70b08e68869738b9648f1c9e2467af06",
+   "bytes": 160810,
+   "sha256": "33d51aaef91f0dcb19df5eec5f3fb738c36dc932a672d2138a45cd49ee0ae359",
    "buildings": 2203
   },
   {
@@ -414,8 +414,8 @@
    "col": 1,
    "row": -2,
    "file": "tiles/1_-2.bin",
-   "bytes": 184840,
-   "sha256": "528d9ba7bbee6de8b82d0fe1442ef06340710900d1d3eeb00e228d09cc34c843",
+   "bytes": 188136,
+   "sha256": "a518d2676d693cf8646d60ac46ef2413d43a2819e81109faf5ee94fa907a1d8e",
    "buildings": 2846
   },
   {
@@ -423,8 +423,8 @@
    "col": 1,
    "row": -3,
    "file": "tiles/1_-3.bin",
-   "bytes": 110489,
-   "sha256": "602b85c396fa6b79bc3c2d447893e4006a73f5e79f90b7a9ec8b6d2bd88d5f8a",
+   "bytes": 112314,
+   "sha256": "f1d3a4d63d1d40b8cb7762e45791672a097cc847aada52f2baa11f3d2e313df1",
    "buildings": 1703
   },
   {
@@ -432,8 +432,8 @@
    "col": 1,
    "row": 0,
    "file": "tiles/1_0.bin",
-   "bytes": 174368,
-   "sha256": "2624e2222008e7bd2946256a4105ace00364edb51d8652189eb85dd224575afc",
+   "bytes": 176735,
+   "sha256": "765a6cb7747441d175239ddea5291dd2fb3a7942f58e27b0c8dd0cab96604507",
    "buildings": 2744
   },
   {
@@ -441,8 +441,8 @@
    "col": 1,
    "row": 1,
    "file": "tiles/1_1.bin",
-   "bytes": 198755,
-   "sha256": "165f3ebfa72ab155e079dafefc416aebe1f4b5b9d9794341a5e8c8889ff92cee",
+   "bytes": 200061,
+   "sha256": "61a3a898655e13f1228a37c54131a0d190c1dc846e0f72155db2d5d9856133b6",
    "buildings": 3137
   },
   {
@@ -450,8 +450,8 @@
    "col": 1,
    "row": 2,
    "file": "tiles/1_2.bin",
-   "bytes": 51413,
-   "sha256": "552a19ca00ca537541fe5fc1b122371e26020eb8060637e0200e07367487a056",
+   "bytes": 51453,
+   "sha256": "769cd40561085e9657c1fcdd8ab4c6aa892d0c634eb8248940b60e527d336716",
    "buildings": 808
   },
   {
@@ -459,8 +459,8 @@
    "col": 2,
    "row": -1,
    "file": "tiles/2_-1.bin",
-   "bytes": 212378,
-   "sha256": "cc8ef01ed4117041ddad251750cc55fd963efa025186da4c824a8628fe281046",
+   "bytes": 215667,
+   "sha256": "4ae28f5c467f955a1789ffb29c52232b404d1723a054650aef140792c682e478",
    "buildings": 3240
   },
   {
@@ -468,8 +468,8 @@
    "col": 2,
    "row": -2,
    "file": "tiles/2_-2.bin",
-   "bytes": 193074,
-   "sha256": "019efff599392dbe0cc1408ae1cec44dd7b8fd299a4ef08e0c289a7311c524f4",
+   "bytes": 194228,
+   "sha256": "0c73d706138dcdcd25e37bd466f3fcaeb3c1faab0f8b32e20be3d4d023719628",
    "buildings": 3101
   },
   {
@@ -477,8 +477,8 @@
    "col": 2,
    "row": -3,
    "file": "tiles/2_-3.bin",
-   "bytes": 106355,
-   "sha256": "e127cfad29a891a9aa27c2c640778dc06aabb12410d99e8ac1fe9e2c567845f0",
+   "bytes": 107451,
+   "sha256": "02b2c315f5a6da9a364a94d8fc80fa4e1a531be2c73edac8abc9ac3b6e815def",
    "buildings": 1612
   },
   {
@@ -495,8 +495,8 @@
    "col": 2,
    "row": 0,
    "file": "tiles/2_0.bin",
-   "bytes": 176945,
-   "sha256": "faa3a6f8978db3306b78cbaa2b1dc703f33a6f295e55e03bbf037dfee12d10b5",
+   "bytes": 185655,
+   "sha256": "5e155781a640932f9fd7aab7d688d9964633ca9428947a2cd596671e5e8280a3",
    "buildings": 2691
   },
   {
@@ -504,8 +504,8 @@
    "col": 2,
    "row": 1,
    "file": "tiles/2_1.bin",
-   "bytes": 108206,
-   "sha256": "4fd0b9faed0c7b1c2bfc42740a6d0dcad5d3b938fda5a495b9fda468edba99de",
+   "bytes": 110013,
+   "sha256": "11a70d3f44cfddf5e307bc5583e9ce966cf166e59d695026dd8e475cfa5e1acf",
    "buildings": 1330
   },
   {
@@ -513,8 +513,8 @@
    "col": 2,
    "row": 2,
    "file": "tiles/2_2.bin",
-   "bytes": 24797,
-   "sha256": "b2a7ff118fb440b4e181094c8d75d6977e258aa5876bae26cce68973b77faf33",
+   "bytes": 25024,
+   "sha256": "a40da8e52d39984492f6be9b76318ba52dbd94a0cff2c0c634a8b328a3788b17",
    "buildings": 385
   },
   {
@@ -522,8 +522,8 @@
    "col": 3,
    "row": -1,
    "file": "tiles/3_-1.bin",
-   "bytes": 21059,
-   "sha256": "3a93f61fea2ac13fd1126c1831dafd721be65f12a91c91dda8cd06723c50a118",
+   "bytes": 21369,
+   "sha256": "2e58ae462660313ff3dce648c6ca8fed7bbf4b4f48b868c2f7f2ae2129ab3d91",
    "buildings": 315
   },
   {
@@ -531,8 +531,8 @@
    "col": 3,
    "row": -2,
    "file": "tiles/3_-2.bin",
-   "bytes": 33564,
-   "sha256": "c47674efa6d8fe144e103da5cd9d2211f48708e7ad1a61d7a8343292c4998966",
+   "bytes": 33670,
+   "sha256": "929625116c3497098b937a042187ec22e7f73d90e02f515eb4d513c10e092eff",
    "buildings": 646
   },
   {
@@ -540,8 +540,8 @@
    "col": 3,
    "row": -3,
    "file": "tiles/3_-3.bin",
-   "bytes": 16009,
-   "sha256": "346ce33f51dfa1683aa53629f59756cdfeec26df6aaa189aef539945964795ce",
+   "bytes": 16072,
+   "sha256": "29a4698a92782d95b8b5c4ca2b36bf81c525dff80ea435071ae2cc5b0acbfb8f",
    "buildings": 239
   },
   {
@@ -549,8 +549,8 @@
    "col": 3,
    "row": 0,
    "file": "tiles/3_0.bin",
-   "bytes": 16979,
-   "sha256": "d6e713771f9caabfb126180e80450aa1013cac693a3ef162fac97bffd921c68c",
+   "bytes": 17988,
+   "sha256": "9a275a00638f15e0ac11e2793e8e8aa59b7b71b69dbce45a5f4ae73f451d04fa",
    "buildings": 315
   },
   {
@@ -558,9 +558,9 @@
    "col": 3,
    "row": 1,
    "file": "tiles/3_1.bin",
-   "bytes": 6090,
-   "sha256": "a4b3d8a689ff181adcc9df81609d9cc523c47c1df01d4cc167d7bc683e5b2305",
-   "buildings": 68
+   "bytes": 6540,
+   "sha256": "9c8a731a7a46157d9978e8de2c89476b834125d501e38129a18790b2b99eea49",
+   "buildings": 72
   },
   {
    "id": "3_2",
@@ -1061,22 +1061,66 @@
   }
  ],
  "stats": {
-  "total": 49946,
-  "realOutlines": 46831,
-  "realHeights": 40089,
-  "invented": 3115,
+  "total": 50024,
+  "realOutlines": 46875,
+  "realHeights": 40102,
+  "invented": 3149,
   "outline": {
    "osm": 10162,
-   "open-buildings": 36669,
+   "open-buildings": 36713,
    "by-hand": 0,
-   "filler": 3115
+   "filler": 3149
   },
   "height": {
    "osm-height": 77,
    "osm-levels": 233,
-   "open-buildings": 39779,
+   "open-buildings": 39792,
    "by-hand": 0,
-   "guessed": 9857
+   "guessed": 9922
+  },
+  "street": {
+   "trees": 1530,
+   "palms": 12,
+   "treeRows": 39,
+   "treesFromRows": 342,
+   "lamps": 280,
+   "inventedLampsDropped": 18,
+   "pois": 1282,
+   "poisByKind": {
+    "education": 57,
+    "mosque": 114,
+    "church": 26,
+    "cafe": 150,
+    "culture": 25,
+    "restaurant": 168,
+    "shop": 328,
+    "fuel": 24,
+    "bank": 102,
+    "fast_food": 67,
+    "health": 74,
+    "pharmacy": 27,
+    "civic": 21,
+    "bakery": 16,
+    "market": 4,
+    "kiosk": 16,
+    "koshary": 7,
+    "metro_entrance": 40,
+    "metro": 16
+   },
+   "entrances": 107,
+   "entrancesOnBuildings": 82,
+   "marks": 282,
+   "marksByKind": {
+    "crossing": 225,
+    "bump": 57
+   },
+   "streetsWithDetails": 1228,
+   "withWidth": 6,
+   "withLanes": 102,
+   "withSurface": 414,
+   "withSidewalk": 28,
+   "oneWay": 1150,
+   "streets": 10015
   },
   "heightCheck": {
    "known": 310,

@@ -4,6 +4,7 @@ import { area, ringOf, runs, simplify, simplifyRing } from "./geo.mjs"
 import { Bit } from "./raster.mjs"
 import { riverRings } from "./river.mjs"
 import { names } from "./buildings.mjs"
+import { onewayOf, streetInfo } from "./street.mjs"
 
 // OSM highway -> [class, half width in metres].
 const ROAD = {
@@ -73,9 +74,12 @@ export function buildRoads(osm, ctx) {
             const overWater = bridge && pts.some(([x, z]) => wet(x, z))
             // Ramps of the elevated roads are drawn on the ground; their decks over the city and the river ride high.
             const deck = bridge && !(link && !overWater) && spec[1] >= 3 ? (overWater ? 10.5 : 10) : 0
-            const road = { cls: spec[0], half: spec[1], flags: (deck ? 1 : 0) | (t.oneway === "yes" ? 2 : 0), deck, pts, osm: ref(e), ...names(t) }
+            // What the street's own tags say (width, lanes, surface, sidewalks, access) replaces the class default.
+            const { half: tagged, info } = streetInfo(t, spec[0])
+            const half = tagged ?? spec[1], way = onewayOf(t, spec[0])
+            const road = { cls: spec[0], half, flags: (deck ? 1 : 0) | (way ? 2 : 0), deck, pts: way < 0 ? pts.slice().reverse() : pts, osm: ref(e), ...(info ? { info } : {}), ...names(t) }
             roads.push(road)
-            if (!deck) grid.stroke(pts, spec[1] + (spec[1] < 5 ? 0.5 : 1.5), Bit.road)
+            if (!deck) grid.stroke(pts, half + (half < 5 ? 0.5 : 1.5), Bit.road)
             else addBridgeFurniture(road, overWater, poles)
         }
     }

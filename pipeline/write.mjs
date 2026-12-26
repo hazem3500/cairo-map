@@ -33,7 +33,7 @@ export function writeData(dir, map, meta) {
     const tile = k => {
         if (!tiles.has(k)) {
             const [col, row] = k.split("_").map(Number)
-            tiles.set(k, { col, row, buildings: [], roads: [], areas: [], poles: [] })
+            tiles.set(k, { col, row, buildings: [], roads: [], areas: [], poles: [], pois: [], entrances: [], marks: [] })
         }
         return tiles.get(k)
     }
@@ -44,6 +44,16 @@ export function writeData(dir, map, meta) {
     }
     for (const r of map.roads) for (const run of splitByTile(r.pts, keyOf)) tile(run.k).roads.push({ ...r, pts: run.pts })
     for (const p of map.poles) tile(keyOf(p.x, p.z)).poles.push(p)
+    for (const p of map.pois ?? []) tile(keyOf(p.x, p.z)).pois.push(p)
+    for (const m of map.marks ?? []) tile(keyOf(m.x, m.z)).marks.push(m)
+    // An entrance lives in the tile of its building and names it by its place in that tile.
+    for (const e of map.entrances ?? []) {
+        if (!e.building) tile(keyOf(e.x, e.z)).entrances.push({ ...e, building: null })
+        else {
+            const t = tile(keyOf(...centroid(e.building.pts)))
+            t.entrances.push({ ...e, building: t.buildings.indexOf(e.building) })
+        }
+    }
 
     fs.rmSync(path.join(dir, "tiles"), { recursive: true, force: true })
     fs.mkdirSync(path.join(dir, "tiles"), { recursive: true })
@@ -59,7 +69,7 @@ export function writeData(dir, map, meta) {
     fs.writeFileSync(path.join(dir, "ground.bin"), ground)
 
     const gs = meta.ground.stats
-    const stats = { ...countSources(map.buildings), heightCheck: meta.heightCheck, ground: { min: +gs.min.toFixed(1), max: +gs.max.toFixed(1), waterLevel: meta.ground.waterLevel, bankLevel: meta.ground.bankLevel, cell: meta.ground.cell } }
+    const stats = { ...countSources(map.buildings), street: meta.street, heightCheck: meta.heightCheck, ground: { min: +gs.min.toFixed(1), max: +gs.max.toFixed(1), waterLevel: meta.ground.waterLevel, bankLevel: meta.ground.bankLevel, cell: meta.ground.cell } }
     const manifest = {
         format: FORMAT,
         version: meta.version,
