@@ -166,6 +166,32 @@ shops are not yet matched to the building or the storefront they stand in, doors
 shape each (no species, no seasons), lamps have no arms or lit windows, there are no kerb heights, and the
 street-level view has no people, cars or street texture. Building colours and materials (`paint`) were done in step 5.
 
+### 6b. Street level, how it looks (done, first pass)
+
+The walk was blank walls, one flat ground colour and big smeared shadows. Judged against Vyacheslav Argenberg's photo of
+Talaat Harb Street ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cairo,_Talaat_Harb_Street,_Egypt.jpg), CC BY 4.0):
+
+- **Shadows:** the sun's shadow map is fitted to the camera: about 220 m wide when walking (10 cm texels), up to the whole
+  view from above, moved in whole texels so edges don't crawl, with a normal bias. No more smears at street level.
+- **Facades** (`loader/facade.js`): floors, window rows, balconies, cornices and shopfronts drawn in the building shader from
+  numbers on each wall (no textures, no extra triangles). Floors come from the mapped `levels` when they fit the height,
+  else from the style's floor height. The style comes from the district: Khedivial (tall windows with lintels, a balcony
+  on every second floor, string courses, cornice), old city (small scattered openings, shutters, timber screens), modern
+  (glass bands), villa (shuttered windows) and plain blocks. A shop, café, bank or similar within 8 m of a wall (nearest
+  wall wins) gets a shopfront: display window, sign board, sometimes an awning. Soot streaks and dirt at the foot. Faded out
+  beyond about 360 m, so the aerial views are as before.
+- **Ground** (`loader/surface.js`): kerbs and pavements on both sides of town streets 6 m wide or more where OSM has no
+  sidewalk tag (and as mapped where it has), a greyer asphalt, paving slabs, cobbles, sand and grass grain, dashed centre
+  lines on two-way streets. The grain fades with how big a pixel is on the ground, so from above it is a quiet tone variation.
+- **Cost:** draw calls unchanged (56 to 83 per view); triangles up about 25% (pavements, kerbs, lane dashes). In software
+  rendering a frame takes about 30 to 40% longer from above (the shaders), more at street level; on a GPU the shaders are small.
+  `tools/shots.sh` prints draw calls, triangles and frame time, with and without the shaders.
+
+Still to do: weathered grey-brown walls like the photo (ours are the district's pale palette), trees along streets (OSM
+maps few), parked cars and people, lane lines that follow lanes and arrows, signs with real shop names (the Arabic names are
+in the tiles), arched ground floors, rustication by the real building, window rows that follow the real building's bays,
+and roofs: a rooftop clutter of water tanks and aerials.
+
 ## 7. Grow outwards, tile by tile
 
 Zamalek and Dokki complete, then Old Cairo, Heliopolis, Maadi, and Giza out to the pyramids. The tiles and the
