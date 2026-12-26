@@ -58,8 +58,8 @@ export const views = {
     // Talaat Harb Street at street level, looking toward its square, to set beside a photograph of the street.
     talaatharb: { from: [84, 13, -22], target: [242, 12, -295], fov: 60, agl: true },
     // Street level: eye height 1.7 m on the street itself, looking along it (`walk`: x, z, compass heading in degrees).
-    street: { walk: [100, -47, 30] }, // Talaat Harb Street from the Tahrir end, toward Talaat Harb Square
-    qasrnil: { walk: [20, -257, 70] }, // Kasr El Nil Street from the Tahrir end, toward Talaat Harb Square
+    street: { walk: [104, -45, 30] }, // Talaat Harb Street from the Tahrir end, toward Talaat Harb Square
+    qasrnil: { walk: [21.5, -253, 70] }, // Kasr El Nil Street from the Tahrir end, toward Talaat Harb Square
     bulaq: { from: [-330, 260, -900], target: [-640, 0, -1500] }, // Bulaq's packed blocks, where footprints drift most
 }
 const query = new URLSearchParams(location.search)
@@ -275,7 +275,7 @@ renderer.setAnimationLoop(() => {
         const gy = t.l.y ?? groundAt(t.l.x, t.l.z)
         t.v.set(t.l.x, gy + (t.l.far ? 400 : 40), t.l.z).project(camera)
         const far = camera.position.distanceTo(new THREE.Vector3(t.l.x, gy, t.l.z))
-        const show = t.v.z < 1 && Math.abs(t.v.x) < 1.1 && Math.abs(t.v.y) < 1.1 && far < (t.l.far ?? 2600)
+        const show = t.v.z < 1 && Math.abs(t.v.x) < 1.1 && Math.abs(t.v.y) < 1.1 && far < (t.l.far ?? (walk ? 260 : 2600))
         t.el.style.display = show ? "" : "none"
         if (show) t.el.style.transform = `translate(${((t.v.x + 1) / 2) * innerWidth}px, ${((1 - t.v.y) / 2) * innerHeight}px) translate(-50%, -100%)`
     }
