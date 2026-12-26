@@ -11,9 +11,18 @@ const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--ena
 for (const v of views) {
     const page = await browser.newPage({ viewport: size })
     page.on("pageerror", e => console.error(`${v}: ${e.message}`))
+    const t0 = Date.now()
     await page.goto(`${base}?view=${v}${process.env.SHOT_QUERY ?? ""}`)
     await page.waitForFunction(() => window.cairoReady, null, { timeout: 60000 })
     await page.evaluate(() => window.cairoReady)
+    // What the first view cost: time from navigation to the map being ready, and the map files it fetched (tiles, base, ground, models).
+    const load = await page.evaluate(() => {
+        const got = performance.getEntriesByType("resource").filter(r => /\/data\//.test(r.name))
+        const tiles = got.filter(r => /\/tiles\/[^/]+\.bin/.test(r.name))
+        const bytes = list => list.reduce((a, r) => a + (r.encodedBodySize || r.decodedBodySize || 0), 0)
+        return { tiles: tiles.length, tileKB: Math.round(bytes(tiles) / 1024), files: got.length, allKB: Math.round(bytes(got) / 1024) }
+    })
+    console.log(`${v}: ready in ${((Date.now() - t0) / 1000).toFixed(1)} s, ${load.tiles} tiles (${load.tileKB} KB) and ${load.files} map files (${load.allKB} KB) fetched`)
     await page.waitForTimeout(500)
     // Cost of the view: draw calls and triangles of one frame, and the mean time of 6 frames (software rendering here, so
     // compare runs, not absolute numbers), then the same with plain vertex-colour materials: the gap is the shaders' share.
